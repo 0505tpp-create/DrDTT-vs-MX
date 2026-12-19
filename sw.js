@@ -1,4 +1,4 @@
-const CACHE = 'drdtt-furry-fire-v18';
+const CACHE = 'drdtt-furry-fire-v37';
 const ASSETS = [
   './',
   './index.html',

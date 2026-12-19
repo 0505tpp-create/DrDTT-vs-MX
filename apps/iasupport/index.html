@@ -1,0 +1,1114 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0284c7"><meta name="description" content="Công cụ hỗ trợ tính toán điện giải, bicarbonate và độ thanh thải Creatinin (Cockcroft-Gault) theo công thức tham khảo.">
+<title>iASupport by Dr.DTT</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{--navy:#0b4f6c;--blue:#0284c7;--blue-deep:#0369a1;--cyan:#06b6d4;--teal:#dcf7fc;--bg:#f0f9ff;--card:#ffffff;--ink:#0f2942;--muted:#466378;--line:#bae0f0;--red:#c62828;--amber:#fff7d6;--green:#dcfce7;--shadow:0 10px 28px rgba(2,132,199,.10)}*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#e6f6ff 0%,#f5fbff 42%,#eef8fc 100%);min-height:100vh;color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer}.top{background:linear-gradient(115deg,#0b4f6c 0%,#0284c7 58%,#06b6d4 100%);color:#ffffff;padding:18px max(18px,calc((100vw - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px;box-shadow:0 6px 20px rgba(2,132,199,.22);border-bottom:1px solid rgba(255,255,255,.22)}.brand{display:flex;align-items:center;gap:12px;flex-shrink:0}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#ffffff38,#ffffff18);display:grid;place-items:center;font-weight:800;font-size:20px;border:1.5px solid rgba(255,255,255,.65);box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}.brand h1{font-size:20px;margin:0;letter-spacing:.2px;font-weight:800}.top-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.wrap{max-width:1180px;margin:22px auto;padding:0 16px 44px}.notice{border:1.5px solid #f59e0b;background:linear-gradient(90deg,#fffbeb,#fef3c7);color:#78350f;border-radius:12px;padding:12px 14px;font-size:13px;margin-bottom:18px}.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:18px;align-items:start}.panel,.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}.side{padding:14px;position:sticky;top:12px}.side-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.side h2,.card h2{font-size:16px;margin:0}.patient-list{display:grid;gap:7px;max-height:55vh;overflow:auto}.patient{width:100%;text-align:left;border:1px solid #d6ecf6;background:#f7fcff;border-radius:11px;padding:10px 12px;color:var(--ink);transition:.15s}.patient:hover{border-color:#38bdf8;background:#eef9ff}.patient.active{background:linear-gradient(135deg,#e0f7fa,#e0f2fe);border-color:#0284c7;box-shadow:0 0 0 2px rgba(2,132,199,.14)}.patient strong{display:block;font-size:14px}.patient small{color:var(--muted)}.empty{color:var(--muted);font-size:13px;padding:12px 4px}.main{display:grid;gap:16px}.card{padding:18px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.section-head p{margin:3px 0 0;color:var(--muted);font-size:12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:grid;gap:5px}.field label{font-size:12px;font-weight:700;color:#0f3b52}.field input,.field select{width:100%;border:1.5px solid #93c5fd;border-radius:10px;background:#f0f9ff;padding:10px 12px;min-height:42px;color:var(--ink);outline:none;transition:.15s}.unit-row{display:grid;grid-template-columns:1fr 118px;gap:8px;align-items:stretch}.mode-pills{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.pill{border:1.5px solid #bae6fd;border-radius:999px;padding:6px 12px;background:#f0f9ff;color:#0369a1;font-weight:700;font-size:12px}.pill.active{background:linear-gradient(135deg,#0284c7,#06b6d4);color:#fff;border-color:#0284c7}.ref-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:10px}.ref-table th,.ref-table td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.ref-table tr.active-row{background:#e0f2fe;font-weight:600}.field input:disabled{background:#e8f1f6;color:#526d7d}.field input:not(:disabled):focus,.field select:focus{background:#ffffff;border-color:#0284c7}.field input:focus,.field select:focus{border-color:#0284c7;box-shadow:0 0 0 3px rgba(14,165,233,.22)}.hint{font-size:11px;color:var(--muted)}.btn{border:0;border-radius:10px;padding:9px 14px;font-weight:700;font-size:13px;background:linear-gradient(135deg,#0284c7,#06b6d4);color:#ffffff;box-shadow:0 3px 10px rgba(2,132,199,.22);transition:.15s}.btn:hover{background:linear-gradient(135deg,#0369a1,#0891b2)}.btn.secondary{background:#ffffff;color:#0b4f6c;border:1.5px solid #bae6fd;box-shadow:0 2px 6px rgba(2,132,199,.08)}.btn.secondary:hover{background:#e0f2fe;border-color:#0284c7}.btn.ghost{background:#ffffff;color:#0b4f6c;border:1.5px solid var(--line);box-shadow:none}.btn.danger{background:#ffe4e6;color:#be123c;border:1.5px solid #fda4af;box-shadow:none}.btn.danger:hover{background:#fecdd3}.btn.small{padding:7px 10px;font-size:12px}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}.tab{border:1.5px solid #bae6fd;border-radius:999px;padding:8px 15px;background:#f0f9ff;color:#0369a1;font-weight:700;font-size:13px;transition:.15s}.tab:hover{background:#e0f2fe;border-color:#0284c7}.tab.active{background:linear-gradient(135deg,#0284c7,#06b6d4);border-color:#0284c7;color:#ffffff;box-shadow:0 4px 12px rgba(2,132,199,.25)}.calc{border:1.5px solid #bae6fd;background:linear-gradient(180deg,#ffffff 0%,#f7fcff 100%);border-radius:14px;padding:16px;margin-top:10px}.calc h3{margin:0 0 12px;font-size:16px;color:#0b4f6c}.result{background:linear-gradient(135deg,#e0f7fa,#e0f2fe);border:1.5px solid #38bdf8;border-radius:12px;padding:14px;margin-top:12px}.result .big{font-size:26px;font-weight:800;color:#0369a1;letter-spacing:-.5px}.result .unit{font-size:12px;color:var(--muted)}.result-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.metric{background:#ffffff;border:1.5px solid #7dd3fc;border-radius:10px;padding:10px;box-shadow:0 2px 6px rgba(2,132,199,.06)}.metric small{display:block;color:var(--muted);font-size:11px}.metric strong{font-size:16px}.warning{background:linear-gradient(90deg,#fffbeb,#fef3c7);border:1.5px solid #f59e0b;color:#78350f;border-radius:11px;padding:10px 13px;font-size:12px;margin-top:10px;font-weight:500}.error{background:#ffe4e6;border:1.5px solid #fb7185;border-radius:10px;padding:9px 12px;color:#9f1239;font-weight:600;font-size:12px;margin-top:8px}.muted{color:var(--muted);font-size:12px}.divider{height:1px;background:var(--line);margin:14px 0}.foot{font-size:11px;color:var(--muted);text-align:center;margin-top:18px}.hidden{display:none!important}.modal-back{position:fixed;inset:0;background:#0b2634a8;display:grid;place-items:center;padding:16px;z-index:10}.modal{width:min(520px,100%);background:white;border-radius:16px;padding:20px;box-shadow:0 20px 60px #0003}.modal h2{margin:0 0 14px;font-size:18px}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}.yearbox{display:flex;align-items:center;gap:8px}.yearbox input{width:90px}.tooltip{font-size:11px;color:var(--muted);margin-top:6px}.inline-help{border:1.5px solid #7dd3fc;border-radius:10px;padding:9px 10px;background:#f0f9ff;min-height:38px}.inline-help summary,.tooltip summary{cursor:pointer;font-weight:700;color:#0369a1;font-size:12px}.help-heading{font-size:12px!important;font-weight:700!important;color:#0369a1!important}.inline-help p{margin:8px 0}.k-details{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}.k-details .field{max-width:360px;margin-top:8px}.patient .status-line{font-size:11px;display:block;margin-top:4px;color:var(--blue);font-weight:650}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.side{position:static}.patient-list{display:flex;overflow-x:auto;max-height:none;padding-bottom:3px}.patient{min-width:160px}.top{padding:14px 16px}.wrap{margin:14px auto}.card{padding:14px}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.top{align-items:flex-start}.brand h1{font-size:17px}.top-actions{justify-content:flex-end}.result-grid{grid-template-columns:1fr 1fr}.section-head{align-items:flex-start}}
+.toast{position:fixed;bottom:20px;right:20px;background:#0f2942;color:#fff;padding:11px 16px;border-radius:12px;font-size:13px;font-weight:600;box-shadow:0 12px 30px rgba(2,132,199,.3);z-index:30;border:1.5px solid #38bdf8}#yearBtn{white-space:nowrap}
+.crcl-top{display:flex;justify-content:flex-end;margin-bottom:10px}
+.bmi-pill{display:inline-flex;align-items:center;padding:5px 12px;border-radius:999px;background:#e0f2fe;color:#0369a1;border:1.5px solid #38bdf8;font-size:12px;font-weight:700}
+.crcl-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.crcl-kpi{background:#ffffff;color:var(--ink);border-radius:12px;padding:12px 14px;border:1.5px solid #7dd3fc;box-shadow:0 2px 6px rgba(2,132,199,.06)}
+.crcl-kpi small{display:block;color:var(--muted);font-size:12px}
+.crcl-kpi strong{display:block;font-size:22px;line-height:1.25;margin:4px 0 2px;color:#0369a1;font-variant-numeric:tabular-nums}
+.crcl-kpi span{display:block;color:var(--muted);font-size:12px}
+.crcl-stage{background:linear-gradient(135deg,#e0f7fa,#e0f2fe);color:var(--ink);border-radius:14px;padding:14px 16px;border:1.5px solid #38bdf8;margin-bottom:12px}
+.crcl-stage-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.crcl-stage-head h4{margin:0;font-size:15px;font-weight:700;color:#0b4f6c}
+.crcl-stage-head span{color:var(--muted);font-size:12px}
+.crcl-table{width:100%;border-collapse:collapse;font-size:13px;background:#ffffff;border-radius:10px;overflow:hidden;border:1.5px solid #7dd3fc}
+.crcl-table th,.crcl-table td{padding:9px 11px;border-bottom:1px solid #bae6fd;text-align:left}
+.crcl-table th{background:#f0f9ff;color:#0b4f6c;font-weight:700}
+.crcl-table tr.active-row{background:#bae6fd;color:#0f2942;font-weight:700}
+.crcl-note{color:#0f3b52;font-size:12px;margin-top:10px;font-weight:500}
+.guide-bar{margin-top:10px}
+.ref-details{margin-top:10px;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;background:#f8fcff}
+.ref-details summary{cursor:pointer;font-weight:700;color:#0369a1;font-size:13px}
+.ref-details p{margin:8px 0;font-size:12px;line-height:1.55;color:var(--ink)}
+@media(max-width:700px){.crcl-kpis{grid-template-columns:1fr}}
+
+.missing-box{border:1.5px dashed #0284c7;background:#f0f9ff;border-radius:12px;padding:13px 14px;margin-top:12px}
+.missing-box h4{margin:0 0 8px;font-size:13px;color:#0369a1}
+.missing-box .grid{margin-top:6px}
+.inf-wrap{display:grid;gap:12px}
+.inf-top{background:linear-gradient(125deg,#0b4f6c 0%,#0284c7 65%,#06b6d4 100%);color:#fff;border-radius:14px;padding:14px 16px;box-shadow:0 6px 18px rgba(2,132,199,.18)}
+.inf-top-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.inf-top-title{font-size:15px;font-weight:800;letter-spacing:.2px;display:flex;align-items:center;gap:8px}
+.inf-gear{width:34px;height:34px;border-radius:999px;border:1.5px solid rgba(255,255,255,.45);background:rgba(255,255,255,.16);color:#fff;display:grid;place-items:center;font-size:16px;transition:.15s}
+.inf-gear:hover{background:rgba(255,255,255,.28)}
+.inf-wt-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.inf-wt-val{display:flex;align-items:baseline;gap:8px}
+.inf-wt-input{width:105px;font-size:28px;font-weight:800;color:#fff;background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.42);border-radius:10px;padding:4px 10px;outline:none;font-variant-numeric:tabular-nums}
+.inf-wt-input:focus{background:rgba(255,255,255,.26);border-color:#fff}
+.inf-step-btns{display:flex;gap:8px;align-items:center}
+.inf-circle-btn{width:36px;height:36px;border-radius:999px;border:1.5px solid rgba(255,255,255,.45);background:rgba(255,255,255,.18);color:#fff;font-size:18px;font-weight:700;display:grid;place-items:center;line-height:1;transition:.15s}
+.inf-circle-btn:hover{background:rgba(255,255,255,.32)}
+.inf-card-btn{width:36px;height:36px;border-radius:999px;border:1.5px solid #bae6fd;background:#f0f9ff;color:#0369a1;font-size:18px;font-weight:700;display:grid;place-items:center;line-height:1;transition:.15s}
+.inf-card-btn:hover{background:#e0f2fe;border-color:#0284c7}
+.inf-slider-box{margin-top:10px}
+.inf-range{width:100%;accent-color:#0284c7;cursor:pointer;height:6px;border-radius:999px}
+.inf-top .inf-range{accent-color:#ffffff}
+.inf-ticks{display:flex;justify-content:space-between;font-size:11px;opacity:.88;margin-top:2px;font-variant-numeric:tabular-nums}
+.inf-drug-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.22)}
+.inf-dtab{border:1.5px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;border-radius:11px;padding:8px 10px;text-align:center;font-weight:700;font-size:13px;transition:.15s;display:flex;flex-direction:column;gap:2px;align-items:center}
+.inf-dtab:hover{background:rgba(255,255,255,.22)}
+.inf-dtab.active{background:#ffffff;color:#0b4f6c;border-color:#ffffff;box-shadow:0 4px 12px rgba(11,79,108,.22)}
+.inf-dtab small{font-size:11px;font-weight:600;opacity:.85;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.inf-drug-name-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#f0f9ff;border:1.5px solid #bae6fd;border-radius:12px;padding:10px 12px}
+.inf-drug-name-bar label{font-size:12px;font-weight:700;color:#0b4f6c;white-space:nowrap}
+.inf-drug-name-bar input{flex:1;min-width:160px;border:1.5px solid #93c5fd;border-radius:9px;background:#fff;padding:7px 10px;font-size:13px;font-weight:600;color:var(--ink);outline:none}
+.inf-drug-name-bar input:focus{border-color:#0284c7;box-shadow:0 0 0 3px rgba(14,165,233,.18)}
+.inf-card{background:#ffffff;border:1.5px solid #bae6fd;border-radius:14px;padding:14px 16px;box-shadow:0 3px 10px rgba(2,132,199,.06)}
+.inf-card-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.inf-card-label{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800;color:#0b4f6c}
+.inf-icon{width:28px;height:28px;border-radius:8px;background:#e0f2fe;color:#0284c7;display:grid;place-items:center;font-size:15px}
+.inf-mini-actions{display:flex;gap:6px;align-items:center}
+.inf-pill-btn{border:1.5px solid #bae6fd;background:#f0f9ff;color:#0369a1;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:4px;transition:.15s}
+.inf-pill-btn:hover{background:#e0f2fe;border-color:#0284c7}
+.inf-pill-btn.active{background:linear-gradient(135deg,#0284c7,#06b6d4);color:#fff;border-color:#0284c7}
+.inf-main-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.inf-val-group{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.inf-num-input{width:130px;font-size:24px;font-weight:800;color:#0f2942;background:#f0f9ff;border:1.5px solid #93c5fd;border-radius:10px;padding:6px 10px;font-variant-numeric:tabular-nums;outline:none}
+.inf-num-input:focus{background:#fff;border-color:#0284c7;box-shadow:0 0 0 3px rgba(14,165,233,.2)}
+.inf-unit-select{border:1.5px solid #93c5fd;border-radius:10px;background:#f0f9ff;color:#0369a1;font-weight:700;font-size:13px;padding:8px 10px;min-height:40px;outline:none;cursor:pointer}
+.inf-unit-select:focus{border-color:#0284c7;background:#fff}
+.inf-readonly-box{background:linear-gradient(135deg,#e0f7fa,#e0f2fe);border:1.5px solid #38bdf8;border-radius:14px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.inf-readonly-val{font-size:26px;font-weight:800;color:#0369a1;font-variant-numeric:tabular-nums}
+.inf-readonly-unit{font-size:14px;font-weight:700;color:#0b4f6c}
+.inf-swap-btn{width:42px;height:42px;border-radius:999px;border:1.5px solid #0284c7;background:#ffffff;color:#0284c7;font-size:18px;font-weight:800;display:grid;place-items:center;box-shadow:0 3px 10px rgba(2,132,199,.16);transition:.15s}
+.inf-swap-btn:hover{background:#0284c7;color:#ffffff}
+.inf-sub-row{margin-top:10px;padding-top:10px;border-top:1px dashed #bae6fd}
+.inf-presets{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.inf-preset-chip{display:inline-flex;align-items:center;gap:4px;border:1px solid #bae6fd;background:#f8fcff;color:#0369a1;border-radius:999px;padding:3px 6px 3px 10px;font-size:11px;font-weight:700}
+.inf-preset-chip:hover{background:#e0f2fe;border-color:#0284c7}
+.inf-preset-apply{border:0;background:transparent;color:inherit;font:inherit;padding:1px 2px;cursor:pointer}
+.inf-preset-del{width:18px;height:18px;border:0;border-radius:999px;background:#fee2e2;color:#be123c;font-size:12px;line-height:1;font-weight:800;display:grid;place-items:center;padding:0;cursor:pointer;transition:.15s}
+.inf-preset-del:hover{background:#fda4af;color:#881337}
+.inf-settings-grid{display:grid;gap:10px;margin-top:10px}
+.inf-setting-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#f8fcff;font-size:13px}
+
+.guard-note{border:1.5px solid #bae6fd;background:#f8fcff;color:#0f3b52;border-radius:12px;padding:12px 14px;font-size:13px;margin-top:10px}
+</style><style id="ember-glass-theme">
+
+  :root {
+    --ember-void: #050302;
+    --ember-glass: rgba(12, 14, 20, 0.54);
+    --ember-glass-strong: rgba(12, 14, 20, 0.68);
+    --ember-glass-soft: rgba(var(--gem-hi-rgb, 224, 36, 60), 0.08);
+    --ember-glass-hover: rgba(var(--gem-mid-rgb, 155, 17, 30), 0.24);
+    --ember-border: rgba(var(--gem-hi-rgb, 224, 36, 60), 0.30);
+    --ember-border-bright: rgba(var(--gem-hi-rgb, 224, 36, 60), 0.58);
+    --ember-gold: var(--gem-hi, #E0243C);
+    --ember-orange: var(--gem-mid, #9B111E);
+    --ember-deep: var(--gem-sh, #4A040C);
+    --ember-ink: #f8fafc;
+    --ember-muted: rgba(241, 245, 249, 0.82);
+    --ember-dim: rgba(226, 232, 240, 0.64);
+    --ember-shadow: 0 12px 36px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(var(--gem-hi-rgb, 224, 36, 60), 0.16);
+  }
+  html, body {
+    background: transparent !important;
+    background-color: transparent !important;
+    color: var(--ember-ink) !important;
+    color-scheme: dark;
+  }
+  ::-webkit-scrollbar { width: 7px; height: 7px; }
+  ::-webkit-scrollbar-track { background: rgba(var(--gem-sh-rgb, 10, 6, 10), 0.25); }
+  ::-webkit-scrollbar-thumb { background: rgba(var(--gem-hi-rgb, 224, 36, 60), 0.32); border-radius: 999px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(var(--gem-mid-rgb, 155, 17, 30), 0.62); }
+
+  :root {
+    --navy: #f8fafc !important;
+    --blue: var(--gem-mid, #9B111E) !important;
+    --blue-deep: var(--gem-sh, #4A040C) !important;
+    --cyan: #e2e8f0 !important;
+    --teal: rgba(var(--gem-mid-rgb, 155, 17, 30), 0.16) !important;
+    --bg: transparent !important;
+    --card: rgba(var(--gem-sh-rgb, 16, 8, 12), 0.45) !important;
+    --ink: var(--ember-ink) !important;
+    --muted: rgba(255, 255, 255, 0.74) !important;
+    --line: rgba(var(--gem-hi-rgb, 224, 36, 60), 0.24) !important;
+    --red: #fca5a5 !important;
+    --amber: rgba(var(--gem-hi-rgb, 224, 36, 60), 0.16) !important;
+    --green: rgba(52, 211, 153, 0.16) !important;
+    --shadow: var(--ember-shadow) !important;
+  }
+  .top {
+    background: linear-gradient(115deg, rgba(var(--gem-sh-rgb, 24, 8, 12), 0.58) 0%, rgba(var(--gem-sh-rgb, 74, 4, 12), 0.46) 55%, rgba(var(--gem-mid-rgb, 155, 17, 30), 0.36) 100%) !important;
+    backdrop-filter: blur(16px) saturate(150%) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(150%) !important;
+    border-bottom: 1px solid var(--ember-border) !important;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45) !important;
+    color: var(--ember-ink) !important;
+  }
+  .logo {
+    background: linear-gradient(135deg, rgba(var(--gem-hi-rgb, 224, 36, 60), 0.32), rgba(var(--gem-mid-rgb, 155, 17, 30), 0.22)) !important;
+    border-color: var(--ember-border-bright) !important;
+    color: #f8fafc !important;
+  }
+  .panel, .card, .inf-card, .modal, .result, .metric, .crcl-kpi, .crcl-stage, .inf-slider-box, .inf-readonly-box {
+    background: var(--ember-glass) !important;
+    backdrop-filter: blur(14px) saturate(145%) !important;
+    -webkit-backdrop-filter: blur(14px) saturate(145%) !important;
+    border: 1px solid var(--ember-border) !important;
+    box-shadow: var(--ember-shadow) !important;
+    color: var(--ember-ink) !important;
+  }
+  .modal-back {
+    background: rgba(5, 3, 2, 0.68) !important;
+    backdrop-filter: blur(8px) !important;
+  }
+  .modal {
+    background: rgba(var(--gem-sh-rgb, 20, 8, 12), 0.84) !important;
+  }
+  .notice, .guard-note, .missing-box, .crcl-note, .inline-help, .k-details, .ref-details {
+    background: rgba(var(--gem-mid-rgb, 155, 17, 30), 0.14) !important;
+    backdrop-filter: blur(12px) !important;
+    border: 1px solid rgba(var(--gem-hi-rgb, 224, 36, 60), 0.36) !important;
+    color: #ffedd5 !important;
+  }
+  .patient, .inf-setting-item, .inf-drug-name-bar {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(var(--gem-hi-rgb, 224, 36, 60), 0.18) !important;
+    color: var(--ember-ink) !important;
+  }
+  .patient:hover {
+    background: rgba(var(--gem-mid-rgb, 155, 17, 30), 0.16) !important;
+    border-color: var(--ember-border-bright) !important;
+  }
+  .patient.active {
+    background: linear-gradient(135deg, rgba(var(--gem-mid-rgb, 155, 17, 30), 0.28), rgba(var(--gem-hi-rgb, 224, 36, 60), 0.18)) !important;
+    border-color: var(--ember-gold) !important;
+    box-shadow: 0 0 0 2px rgba(var(--gem-hi-rgb, 224, 36, 60), 0.2) !important;
+  }
+  .field label, .inf-card-label, .inf-top-title, .section-head h2, .side h2, .card h2, h1, h2, h3, h4 {
+    color: #ffedd5 !important;
+  }
+  .field input, .field select, input, select, textarea, .inf-num-input, .inf-unit-select, .inf-wt-input {
+    background: rgba(var(--gem-sh-rgb, 10, 6, 10), 0.48) !important;
+    border: 1px solid rgba(var(--gem-hi-rgb, 224, 36, 60), 0.30) !important;
+    color: var(--ember-ink) !important;
+  }
+  .field input:focus, .field select:focus, input:focus, select:focus {
+    border-color: var(--ember-gold) !important;
+    box-shadow: 0 0 0 2px rgba(var(--gem-hi-rgb, 224, 36, 60), 0.22) !important;
+  }
+  select option {
+    background: #1a0e08 !important;
+    color: var(--ember-ink) !important;
+  }
+  .btn, .pill, .tab, .inf-dtab, .inf-pill-btn, .inf-card-btn, .inf-preset-chip, .inf-circle-btn, .inf-swap-btn, .secondary, .ghost {
+    background: rgba(255, 255, 255, 0.07) !important;
+    border: 1px solid rgba(var(--gem-hi-rgb, 224, 36, 60), 0.26) !important;
+    color: #f8fafc !important;
+    backdrop-filter: blur(8px) !important;
+  }
+  .btn:hover, .pill:hover, .tab:hover, .inf-dtab:hover, .inf-pill-btn:hover, .inf-card-btn:hover, .inf-preset-chip:hover, .inf-circle-btn:hover, .inf-swap-btn:hover {
+    background: rgba(var(--gem-mid-rgb, 155, 17, 30), 0.25) !important;
+    border-color: var(--ember-gold) !important;
+    color: var(--ember-ink) !important;
+  }
+  .btn.active, .pill.active, .tab.active, .inf-dtab.active, .btn.primary, .calc {
+    background: linear-gradient(135deg, var(--gem-mid, #9B111E), var(--gem-sh, #4A040C)) !important;
+    border-color: #f8fafc !important;
+    color: var(--ember-ink) !important;
+    box-shadow: 0 4px 16px rgba(var(--gem-mid-rgb, 155, 17, 30), 0.35) !important;
+  }
+  .btn.danger {
+    background: rgba(220, 38, 38, 0.28) !important;
+    border-color: rgba(248, 113, 113, 0.5) !important;
+    color: #fecaca !important;
+  }
+  .ref-table th, .crcl-table th, table th {
+    background: rgba(var(--gem-mid-rgb, 155, 17, 30), 0.16) !important;
+    color: #f8fafc !important;
+    border-bottom: 1px solid var(--ember-border) !important;
+  }
+  .ref-table td, .crcl-table td, table td {
+    border-bottom: 1px solid rgba(var(--gem-hi-rgb, 224, 36, 60), 0.14) !important;
+    color: var(--ember-ink) !important;
+  }
+  .active-row {
+    background: rgba(var(--gem-hi-rgb, 224, 36, 60), 0.18) !important;
+  }
+  .warning {
+    background: rgba(var(--gem-mid-rgb, 155, 17, 30), 0.20) !important;
+    border-color: rgba(var(--gem-hi-rgb, 224, 36, 60), 0.5) !important;
+    color: #f8fafc !important;
+  }
+  .error {
+    background: rgba(220, 38, 38, 0.24) !important;
+    border-color: rgba(248, 113, 113, 0.55) !important;
+    color: #fecaca !important;
+  }
+  .bmi-pill {
+    background: rgba(var(--gem-hi-rgb, 224, 36, 60), 0.18) !important;
+    border: 1px solid rgba(var(--gem-hi-rgb, 224, 36, 60), 0.4) !important;
+    color: #f8fafc !important;
+  }
+  .foot, .muted, small {
+    color: var(--ember-muted) !important;
+  }
+
+  /* Unified High-Contrast Typography + Subtle Character Edition Signature Accents */
+  body, p, span, div, label, li, td, th, input, textarea, select,
+  h1, h2, h3, h4, strong, b, small, .muted, .foot, .section-head h2, .result-title h3, .field-heading {
+    color: #f8fafc !important;
+  }
+  small, .muted, .foot, .brand span, header > small, .intro small, .dish small, .row small {
+    color: rgba(226, 232, 240, 0.82) !important;
+  }
+  input::placeholder, textarea::placeholder {
+    color: rgba(203, 213, 225, 0.58) !important;
+  }
+  /* Keep signature character edition color on borders, active tabs, primary buttons, badges & subtle edge glow */
+  .topbar, header {
+    border-bottom: 1px solid rgba(var(--gem-hi-rgb, 224, 36, 60), 0.45) !important;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.42), inset 0 -1px 0 rgba(var(--gem-hi-rgb, 224, 36, 60), 0.25) !important;
+  }
+  .panel, .card, .result-card, .quick-add-box, .library-table-wrap, .dropzone, .image-wrap, .box {
+    background: rgba(12, 14, 20, 0.54) !important;
+    border: 1px solid rgba(var(--gem-hi-rgb, 224, 36, 60), 0.34) !important;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(var(--gem-hi-rgb, 224, 36, 60), 0.22) !important;
+  }
+  .btn-primary, .lib-tab.active, .tab.active, .pill.active, .bchip.active, .preset-btn.active {
+    background: linear-gradient(145deg, rgba(var(--gem-hi-rgb, 224, 36, 60), 0.82), rgba(var(--gem-mid-rgb, 155, 17, 30), 0.88)) !important;
+    border: 1px solid rgba(255, 255, 255, 0.32) !important;
+    color: #ffffff !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+  }
+  .step, .badge, .unit-tag, .bmi-pill {
+    background: rgba(var(--gem-mid-rgb, 155, 17, 30), 0.36) !important;
+    border: 1px solid rgba(var(--gem-hi-rgb, 224, 36, 60), 0.52) !important;
+    color: #f8fafc !important;
+  }
+  input:focus, textarea:focus, select:focus {
+    border-color: var(--gem-hi, #E0243C) !important;
+    box-shadow: 0 0 0 2px rgba(var(--gem-hi-rgb, 224, 36, 60), 0.26) !important;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(var(--gem-hi-rgb, 224, 36, 60), 0.45) !important;
+  }
+
+  /* Fix all remaining light/white surfaces so white text is always crisp & easy to read */
+  .patient, .field input, .field select, .pill, .tab, .metric, .modal,
+  .inline-help, .crcl-kpi, .crcl-table, .crcl-table th, .ref-details,
+  .missing-box, .inf-card-btn, .inf-dtab, .inf-dtab.active, .inf-drug-name-bar,
+  .inf-drug-name-bar input, .inf-card, .inf-icon, .inf-pill-btn, .inf-num-input,
+  .inf-unit-select, .inf-swap-btn, .inf-preset-chip, .inf-result-box, .inf-summary,
+  .inf-note, .inf-table, .inf-table th, .btn.secondary, .btn.ghost,
+  .summary-card, .calc-box, .result-box, .card-sub, .note-box {
+    background: rgba(14, 17, 24, 0.68) !important;
+    border-color: rgba(var(--gem-hi-rgb, 224, 36, 60), 0.30) !important;
+    color: #f8fafc !important;
+  }
+  .patient:hover, .tab:hover, .btn.secondary:hover, .btn.ghost:hover,
+  .inf-card-btn:hover, .inf-pill-btn:hover, .inf-preset-chip:hover {
+    background: rgba(var(--gem-mid-rgb, 155, 17, 30), 0.34) !important;
+    border-color: rgba(var(--gem-hi-rgb, 224, 36, 60), 0.55) !important;
+    color: #ffffff !important;
+  }
+  .field input:not(:disabled):focus, .field select:focus,
+  .inf-drug-name-bar input:focus, .inf-num-input:focus, .inf-unit-select:focus {
+    background: rgba(10, 12, 18, 0.88) !important;
+    border-color: var(--gem-hi, #E0243C) !important;
+    color: #ffffff !important;
+  }
+  .field input:disabled, input:disabled, select:disabled {
+    background: rgba(30, 36, 48, 0.58) !important;
+    color: rgba(226, 232, 240, 0.72) !important;
+  }
+  .ref-table tr.active-row, .crcl-table tr.active-row {
+    background: rgba(var(--gem-mid-rgb, 155, 17, 30), 0.32) !important;
+  }
+  .btn.danger, .error {
+    background: rgba(185, 28, 28, 0.34) !important;
+    border-color: rgba(248, 113, 113, 0.55) !important;
+    color: #fee2e2 !important;
+  }
+  .btn.danger:hover {
+    background: rgba(220, 38, 38, 0.50) !important;
+  }
+  .warning, .alert, .warn-box {
+    background: rgba(180, 83, 9, 0.30) !important;
+    border-color: rgba(251, 191, 36, 0.55) !important;
+    color: #fef3c7 !important;
+  }
+  .success, .ok-box {
+    background: rgba(4, 120, 87, 0.30) !important;
+    border-color: rgba(52, 211, 153, 0.55) !important;
+    color: #d1fae5 !important;
+  }
+  .inf-dtab.active, .tab.active, .btn.primary {
+    background: linear-gradient(145deg, rgba(var(--gem-hi-rgb, 224, 36, 60), 0.82), rgba(var(--gem-mid-rgb, 155, 17, 30), 0.88)) !important;
+    border-color: rgba(255, 255, 255, 0.32) !important;
+    color: #ffffff !important;
+  }
+  select option {
+    background: #111520 !important;
+    color: #f8fafc !important;
+  }
+</style>
+</head>
+<body>
+<header class="top"><div class="brand"><div class="logo">iA</div><div><h1>iASupport by Dr.DTT</h1></div></div><div class="top-actions"><button class="btn secondary" id="yearBtn">Năm: <span id="yearLabel"></span></button><button class="btn secondary" id="exportBtn">Xuất dữ liệu</button><button class="btn secondary" id="importBtn">Nhập dữ liệu</button><input type="file" id="importFile" accept="application/json" class="hidden"></div></header>
+<main class="wrap">
+<div class="layout"><aside class="panel side"><div class="side-head"><h2>Bệnh nhân</h2><button class="btn small" id="addPatient">+ Thêm</button></div><div id="patientList" class="patient-list"></div><div class="divider"></div><div class="muted">Hồ sơ được lưu tự động</div></aside>
+<section class="main"><section class="card"><div class="section-head"><div><h2>Thông tin bệnh nhân</h2><p>Nhập hồ sơ một lần; các phép tính cập nhật tự động khi thay đổi dữ liệu.</p></div><button class="btn danger small" id="deletePatient">Xóa hồ sơ</button></div><div id="profileEmpty" class="empty">Chọn hoặc tạo hồ sơ bệnh nhân để bắt đầu.</div><div id="profileFields" class="grid hidden">
+<div class="field"><label for="pName">Tên / mã bệnh nhân</label><input id="pName" placeholder="Tên hoặc mã hồ sơ"></div>
+<div class="field"><label for="pSex">Giới tính</label><select id="pSex"><option value="">-- Chọn giới tính --</option><option value="male">Nam</option><option value="female">Nữ</option></select></div>
+<div class="field"><label for="pAge">Tuổi (năm) hoặc năm sinh</label><input id="pAge" type="number" min="0" max="2200" step="1" placeholder="Nhập tuổi hoặc năm sinh"></div>
+<div class="field"><label for="pWeight">Cân nặng (kg)</label><input id="pWeight" type="number" min="0.1" step="0.1" placeholder="kg"></div>
+<div class="field"><label for="pHeight">Chiều cao (cm)</label><input id="pHeight" type="number" min="50" max="250" step="0.5" placeholder="Ví dụ: 168"></div>
+<div class="field"><label for="pNa">Natri máu (mEq/L)</label><input id="pNa" type="number" min="1" step="0.1" placeholder="Nhập Na⁺ máu"></div>
+<div class="field"><label for="pScr">Creatinin máu (μmol/L)</label><div class="unit-row"><input id="pScr" type="number" min="0.01" step="any" placeholder="Ví dụ: 88.4 hoặc 1.0"><select id="pScrUnit" aria-label="Đơn vị Creatinin máu"><option value="umol_l" selected>μmol/L</option><option value="mg_dl">mg/dL</option></select></div><span id="scrConvertedHint" class="hint">Quy đổi: —</span></div>
+<div class="field"><label for="pHco">HCO₃⁻ khí máu (mmol/L)</label><input id="pHco" type="number" min="0.1" step="0.1" placeholder="Nhập HCO₃⁻"></div>
+</div>
+<details class="tooltip k-details"><summary>Thông tin hệ số K / TBW</summary>
+<div class="muted">Nhóm đối tượng và hệ số K được xác định tự động theo tuổi, giới tính.</div>
+<div class="field"><label>Nhóm đối tượng / hệ số K</label><input id="groupDisplay" disabled placeholder="Tự xác định theo tuổi và giới"></div></details>
+</section>
+<section class="card"><div class="section-head"><div><h2>Thông số xét nghiệm & tính toán</h2><p>Kết quả được cập nhật trực tiếp khi nhập liệu.</p></div></div><div class="tabs"><button class="tab active" data-tab="f1">1 · Hạ Na⁺</button><button class="tab" data-tab="f2">2 · Tăng Na⁺</button><button class="tab" data-tab="f3">3 · Bù NaHCO₃</button><button class="tab" data-tab="f4">4 · CrCl</button><button class="tab" data-tab="f5">5 · Tính dịch truyền</button></div>
+<div id="activeMissingBox"></div>
+<div id="naGuardNotice" class="guard-note hidden"></div>
+<div id="f1" class="feature"><div class="calc"><h3>Tính tốc độ bù Natri trong hạ Natri máu</h3><div class="grid"><div class="field"><label for="f1Fluid">Dịch truyền</label><select id="f1Fluid"><option value="154,0">NaCl 0,9% · Na⁺ 154</option><option value="513,0">NaCl 3% · Na⁺ 513</option><option value="131,5">Ringer Lactate · Na⁺ 131 / K⁺ 5</option></select></div><div class="field"><label for="f1Rate">Mục tiêu tăng Na⁺ (mEq/L/giờ, tối đa 12)</label><input id="f1Rate" type="number" min="0.01" max="12" step="0.05" value="0.5"></div><div class="field"><label for="f1Volume">Tổng thể tích dịch dự kiến truyền (mL)</label><input id="f1Volume" type="number" min="1" step="10" value="500"></div><div class="field"><label for="f1DropFactor">Hệ số giọt (giọt/mL - không có máy truyền dịch)</label><input id="f1DropFactor" type="number" min="1" step="1" value="20"></div></div><div id="f1Result"></div>
+<details class="tooltip"><summary class="help-heading">Lựa chọn dịch truyền thích hợp trong hạ Natri máu</summary>
+<table style="width:100%;border-collapse:collapse;font-size:12px;margin:8px 0"><thead><tr><th style="text-align:left;padding:7px;border-bottom:1px solid var(--line)">Tình trạng</th><th style="text-align:left;padding:7px;border-bottom:1px solid var(--line)">Lựa chọn dịch/biện pháp phù hợp</th></tr></thead><tbody>
+<tr><td style="padding:7px;border-bottom:1px solid var(--line)">Giảm thể tích (Hypovolemia)</td><td style="padding:7px;border-bottom:1px solid var(--line)">NaCl 0,9% hoặc dịch tinh thể đẳng trương phù hợp</td></tr>
+<tr><td style="padding:7px;border-bottom:1px solid var(--line)">Đẳng thể tích (Euvolemia)</td><td style="padding:7px;border-bottom:1px solid var(--line)">Hạn chế dịch, điều trị nguyên nhân; đặc biệt trong SIADH</td></tr>
+<tr><td style="padding:7px">Tăng thể tích (Hypervolemia)</td><td style="padding:7px">Hạn chế dịch và muối, cân nhắc lợi tiểu quai, điều trị bệnh nền</td></tr>
+</tbody></table>
+<p>Đánh giá tình trạng thể tích dịch dựa trên lâm sàng, xét nghiệm máu và nước tiểu (Hct, Protein máu, áp lực thẩm thấu huyết thanh, áp lực thẩm thấu nước tiểu, Na⁺ niệu), kết hợp siêu âm và chỉ số huyết động khi cần.</p>
+<p><strong>+ Giảm thể tích (Hypovolemia):</strong> Hct có thể tăng, sụt cân, da niêm mạc khô, tĩnh mạch cổ xẹp, nhịp tim nhanh, tụt huyết áp tư thế... Thường gặp trong mất dịch tiêu hóa, thận hoặc khoang thứ ba.</p>
+<p>→ <strong>Lựa chọn NaCl 0,9% hoặc dịch tinh thể đẳng trương phù hợp</strong> nhằm phục hồi thể tích tuần hoàn và điều chỉnh thiếu Natri. Theo dõi sát Na⁺ máu và lượng nước tiểu để tránh điều chỉnh quá nhanh.</p>
+<p><strong>+ Đẳng thể tích (Euvolemia):</strong> Không có biểu hiện thiếu hoặc thừa dịch ngoại bào, thường không phù ngoại vi, Hct và Protein máu có thể bình thường. Nguyên nhân thường gặp là SIADH, suy giáp, suy tuyến thượng thận...</p>
+<p>→ <strong>Hạn chế dịch</strong> là biện pháp ban đầu thường được lựa chọn trong SIADH. Đồng thời điều trị nguyên nhân. Có thể cân nhắc Urea đường uống hoặc phối hợp NaCl đường uống với lợi tiểu quai trong một số trường hợp không đáp ứng điều trị ban đầu.</p>
+<p><strong>+ Tăng thể tích (Hypervolemia):</strong> Có thể phù ngoại vi, tăng cân, tĩnh mạch cổ nổi, cổ trướng, ran phổi... Thường gặp trong suy tim, xơ gan, hội chứng thận hư và suy thận.</p>
+<p>→ <strong>Hạn chế dịch, hạn chế Natri và cân nhắc lợi tiểu quai</strong> nhằm giảm ứ dịch, đồng thời điều trị bệnh nền. Trường hợp suy thận nặng có thể cần điều trị thay thế thận khi có chỉ định.</p>
+<div class="warning" style="background:linear-gradient(90deg,#ffe4e6,#fecdd3);border:1.5px solid #e11d48;color:#881337"><strong>Lưu ý:</strong> Trong hạ Natri máu có triệu chứng thần kinh nặng (co giật, hôn mê, rối loạn ý thức nặng), cần sử dụng NaCl ưu trương 3% theo phác đồ cấp cứu, không phụ thuộc tình trạng thể tích dịch ban đầu. Theo dõi sát Na⁺ máu để tránh điều chỉnh quá nhanh, hạn chế nguy cơ hội chứng hủy myelin do thẩm thấu.</div>
+
+<details class="tooltip"><summary class="help-heading">Note</summary>
+<p><strong>Tốc độ truyền dịch (mL/giờ)</strong> = 1000 × Tốc độ thay đổi Natri máu (mEq/L/giờ) / Δ[Na⁺].</p>
+<p>Thay đổi nồng độ Natri máu khi truyền cho bệnh nhân 1 lít dịch có thể được ước tính bằng phương trình Adrogue-Madias:<br>Δ[Na⁺] = [Na⁺(dịch truyền) + K⁺(dịch truyền) − Na⁺(máu)] / [Tổng lượng nước cơ thể ước tính + 1].</p>
+<p><strong>Nồng độ Natri và Kali dịch truyền:</strong></p>
+<ul><li>NaCl 0,9%: Na⁺ 154 mEq/L</li><li>NaCl 3%: Na⁺ 513 mEq/L</li><li>Ringer lactate: Na⁺ 131 mEq/L, K⁺ 5 mEq/L</li></ul>
+<p><strong>Tổng lượng nước cơ thể ước tính</strong> = K × Cân nặng (kg). K phụ thuộc giới tính và độ tuổi:</p>
+<table style="width:100%;border-collapse:collapse;font-size:12px;margin:6px 0"><thead><tr><th style="text-align:left;padding:5px;border-bottom:1px solid var(--line)">Tuổi</th><th style="text-align:left;padding:5px;border-bottom:1px solid var(--line)">Nam</th><th style="text-align:left;padding:5px;border-bottom:1px solid var(--line)">Nữ</th></tr></thead><tbody><tr><td style="padding:5px;border-bottom:1px solid var(--line)">Trẻ em &lt; 16 tuổi</td><td style="padding:5px;border-bottom:1px solid var(--line)">0.6</td><td style="padding:5px;border-bottom:1px solid var(--line)">0.6</td></tr><tr><td style="padding:5px;border-bottom:1px solid var(--line)">Người lớn 16–60</td><td style="padding:5px;border-bottom:1px solid var(--line)">0.6</td><td style="padding:5px;border-bottom:1px solid var(--line)">0.5</td></tr><tr><td style="padding:5px">Người già &gt; 60</td><td style="padding:5px">0.5</td><td style="padding:5px">0.45</td></tr></tbody></table>
+<p><strong>Tốc độ dịch truyền cần bù</strong> = Tốc độ để thay đổi Na⁺ máu (mL/giờ) + Tốc độ đang mất tiếp diễn (mL/giờ) − Tốc độ nước đang bù khác (mL/giờ).</p>
+<p><strong>Theo dõi:</strong></p>
+<ul><li>Điện giải đồ 6 giờ/lần, áp lực thẩm thấu máu và niệu 1 lần/ngày cho đến khi Natri máu về bình thường.</li><li>Áp lực thẩm thấu máu (mmol/L) = 2 × (Na⁺ + K⁺) + Glucose + Urea.</li><li>Kiểm soát đường huyết.</li><li>Theo dõi sát dịch nhập và xuất của bệnh nhân.</li></ul>
+</details>
+</details></div></div>
+<div id="f2" class="feature hidden"><div class="calc"><h3>Tính tốc độ điều chỉnh tăng Natri máu</h3><div class="grid">
+<div class="field"><label for="f2Fluid">Dịch truyền</label><select id="f2Fluid"><option value="77,0">NaCl 0,45% · Na⁺ 77</option><option value="154,0">NaCl 0,9% · Na⁺ 154</option><option value="131,5">Ringer Lactate · Na⁺ 131 / K⁺ 5</option><option value="145,4">Ringerfundin · Na⁺ 145 / K⁺ 4</option><option value="0,0">Glucose 5% · Na⁺ 0</option></select>
+<details class="tooltip inline-help"><summary class="help-heading">Lựa chọn dịch truyền thích hợp</summary>
+<p>Đánh giá Hct, Protein máu kết hợp đặc điểm lâm sàng để xác định tình trạng thể tích:</p>
+<p><strong>+ Giảm thể tích:</strong> Hct tăng, Protein máu tăng, sụt cân, da niêm mạc khô, tĩnh mạch cổ xẹp, CVP giảm, nhịp tim nhanh, cIVC ≥50%, dIVC ≥15–18%... → <strong>nên lựa chọn NaCl 0,9%</strong> để khôi phục lượng nước thiếu hụt.</p>
+<p><strong>+ Tăng thể tích:</strong> Hct giảm, Protein máu giảm, tăng cân, không có dấu hiệu thiếu dịch ngoại bào, phù ngoại vi, tĩnh mạch cổ nổi, CVP tăng, cIVC ≤50%, dIVC ≤15–18%... → <strong>nên sử dụng Glucose 5%</strong> để làm giảm áp lực thẩm thấu máu. Lợi tiểu quai có thể tăng đào thải Natri qua thận. Trong tăng Natri máu nặng và suy thận nặng, cân nhắc lọc máu ngắt quãng theo chỉ định. Đái tháo nhạt trung ương có thể cần dung dịch truyền phù hợp kết hợp desmopressin acetate (Minirin).</p>
+<p><strong>+ Đẳng thể tích:</strong> Hct, Protein máu bình thường, không có biểu hiện như trên → <strong>nên dùng NaCl 0,45%</strong>. Nếu mức lọc cầu thận giảm, có thể dùng lợi tiểu để tăng bài tiết Natri qua nước tiểu theo chỉ định.</p>
+</details></div>
+<div class="field"><label for="f2Status">Tình trạng</label><select id="f2Status"><option value="chronic">Mạn (&gt;48 giờ và không có triệu chứng nặng)</option><option value="acute">Cấp (≤48 giờ hoặc có triệu chứng nặng)</option></select>
+<details class="tooltip inline-help"><summary class="help-heading">Giải thích phân loại cấp/mạn và triệu chứng nặng</summary>
+<p>Cấp: tăng Natri máu kéo dài trong 48 giờ hoặc Có triệu chứng nặng.</p>
+<p>Triệu chứng nặng bao gồm: rối loạn tri giác, bứt rứt, yếu cơ, dấu hiệu thần kinh khu trú, co giật, hôn mê.</p>
+<p>Chọn tình trạng cấp nếu thời gian khởi phát không quá 48 giờ hoặc có triệu chứng nặng. Mức mục tiêu 1–2 mEq/L/giờ chỉ dành cho tình huống cấp được bác sĩ chỉ định và theo dõi hồi sức tích cực.</p>
+</details></div>
+<div class="field"><label for="f2Rate">Mục tiêu giảm Na⁺</label><select id="f2Rate"><option value="0.5">0,5 mEq/L/giờ ⇔ 12 mEq/L/24 giờ</option><option value="0.417">0,417 mEq/L/giờ ⇔ 10 mEq/L/24 giờ</option><option value="0.33">0,33 mEq/L/giờ ⇔ 8 mEq/L/24 giờ</option><option value="1">1 mEq/L/giờ ⇔ Cấp</option><option value="2">2 mEq/L/giờ ⇔ Cấp</option></select></div>
+<div class="field"><label for="f2Volume">Tổng thể tích dịch dự kiến truyền (mL)</label><input id="f2Volume" type="number" min="1" step="10" value="500"></div>
+<div class="field"><label for="f2DropFactor">Hệ số giọt (giọt/mL - không có máy truyền dịch)</label><input id="f2DropFactor" type="number" min="1" step="1" value="20"></div>
+<div class="field"><label for="f2Net">Mất/bù dịch tiếp diễn (mL/giờ)</label><input id="f2Net" type="number" step="1" value="0" placeholder="Ví dụ: 100 hoặc -100"></div>
+</div>
+<details class="tooltip k-details"><summary>Hướng dẫn nhập mất/bù nước tiếp diễn</summary><p><strong>Mất/bù nước tiếp diễn = tổng lượng mất trung bình − tổng lượng bù trung bình (mL/giờ).</strong></p><p>Tổng lượng mất gồm tiêu chảy, nôn ói, tiểu tiện (có thể ước tính khoảng 50 mL/giờ theo hướng dẫn nguồn), dẫn lưu, mồ hôi... Tổng lượng bù gồm nước uống, dịch truyền khác (kháng sinh, đạm...). Có thể tính tổng lượng mất/bù trong 24 giờ rồi chia 24 để ra mL/giờ.</p><p>Nếu lượng bù lớn hơn lượng mất, nhập số âm, ví dụ <strong>-100</strong>.</p></details>
+<div class="warning">Chọn dịch và tốc độ hiệu chỉnh dựa trên tình trạng thể tích, nguyên nhân, diễn tiến Natri và theo dõi xét nghiệm. Không áp dụng tốc độ cấp 1–2 mEq/L/giờ nếu chưa có chỉ định hồi sức.</div>
+<div id="f2Result"></div></div></div><div id="f3" class="feature hidden"><div class="calc"><h3>Tính lượng NaHCO₃ cần bù trong toan chuyển hóa nặng</h3><div class="grid"><div class="field"><label for="f3Prep">Chế phẩm NaHCO₃</label><select id="f3Prep"><option value="0.5">NaHCO₃ 4,2% · 0,5 mEq/mL</option><option value="1">NaHCO₃ 8,4% · 1 mEq/mL</option><option value="0.167">NaHCO₃ 1,4% · 0,167 mEq/mL</option></select></div></div><p class="hint">Mục tiêu theo tài liệu: HCO₃⁻ ≥12 mmol/L. Công thức ước tính lượng bù tối thiểu, chưa tính mất HCO₃⁻ hoặc tăng sinh acid tiếp diễn.</p><div class="warning">Chỉ cân nhắc theo đánh giá lâm sàng và khí máu. Tài liệu nguồn nêu pH &lt;7,1 hoặc HCO₃⁻ &lt;10–12; DKA chỉ bù khi pH ≤6,9. Tránh truyền nhanh; cần theo dõi pH, PaCO₂, Na⁺, K⁺ và calci ion hóa.</div><div id="f3Result"></div></div></div>
+<div id="f4" class="feature hidden"><div class="calc"><h3>Tính độ thanh thải Creatinin (Cockcroft-Gault)</h3>
+<div id="f4Result"></div>
+<details class="ref-details" id="brownWinterDetails"><summary>Recommended by Brown et al / Winter et al</summary>
+<div id="brownWinterTable"></div>
+</details>
+<details class="ref-details" id="noteDetails"><summary>Note</summary>
+<p>IBW (Devine): Nam = 50 + 2,3 × (cao_inch − 60); Nữ = 45,5 + 2,3 × (cao_inch − 60), với 1 inch = 2,54 cm.</p>
+<p>ABW: IBW + 0,4 × (cân nặng thực tế − IBW).</p>
+<p>CrCl (Cockcroft-Gault) = [(140 − tuổi) × W × (0,85 nếu nữ)] / (72 × Cr mg/dL) , với 1 mg/dL= 88.4 μmol/L (Creatinin)</p>
+<p>Độ thanh thải creatinin vs GFR: CrCl là chỉ số gần đúng của độ lọc cầu thận (GFR), nhưng thường đánh giá cao hơn GFR thực khoảng 10–20% vì creatinin không chỉ được lọc qua cầu thận mà còn có bài tiết chủ động ở ống thận.</p>
+</details></div></div>
+<div id="f5" class="feature hidden"><div class="calc"><h3>Tính dịch truyền (Bơm tiêm điện / Truyền tĩnh mạch)</h3>
+<div id="f5Container" class="inf-wrap"></div>
+<details class="ref-details" style="margin-top:12px"><summary>Công thức quy đổi &amp; hướng dẫn sử dụng</summary>
+<p><strong>1. Nồng độ pha (Dilution):</strong> C (mg/mL) = Lượng thuốc pha (mg) / Thể tích dung môi (mL) (các mức thể tích: 10, 20, 40, 50, 100, 250, 500 mL).</p>
+<p><strong>2. Quy đổi Liều (Dose) ↔ Tốc độ truyền (Rate, mL/giờ):</strong></p>
+<ul style="margin:6px 0;padding-left:18px;font-size:12px;line-height:1.55">
+<li><strong>μg/kg/phút:</strong> Rate (mL/giờ) = (Liều × Cân nặng × 60) / (C × 1000)</li>
+<li><strong>μg/kg/giờ:</strong> Rate (mL/giờ) = (Liều × Cân nặng) / (C × 1000)</li>
+<li><strong>μg/phút:</strong> Rate (mL/giờ) = (Liều × 60) / (C × 1000)</li>
+<li><strong>mg/giờ:</strong> Rate (mL/giờ) = Liều / C</li>
+<li><strong>mg/kg/giờ:</strong> Rate (mL/giờ) = (Liều × Cân nặng) / C</li>
+</ul>
+<p><strong>3. Tính năng nhanh:</strong> Bấm nút <strong>⇄</strong> để đảo chiều tính từ <em>Liều → Tốc độ (mL/giờ)</em> sang <em>Tốc độ (mL/giờ) → Liều</em>. Bấm nút <strong>⇥</strong> ở thẻ Liều để bật chế độ <strong>khoảng liều (Min – Max)</strong> và xem khoảng tốc độ truyền tương ứng. Bấm <strong>Lưu thuốc</strong> để lưu cấu hình pha thuốc vào danh sách dùng lại.</p>
+</details>
+</div></div>
+</section>
+<div class="foot">iASupport by Dr.DTT · Công cụ tính toán tham khảo · Không thay thế phác đồ, theo dõi hoặc quyết định điều trị.</div>
+</section></div></main>
+<div id="modal" class="modal-back hidden"><div class="modal"><h2 id="modalTitle">Thêm bệnh nhân</h2><p id="modalText" class="muted">Tạo hồ sơ mới.</p><div class="modal-actions"><button class="btn ghost" id="modalCancel">Hủy</button><button class="btn" id="modalConfirm">Đồng ý</button></div></div></div>
+<script>(()=>{'use strict';
+const KEY='iasupportdrdtd_v1';let state=load();let activeId=null;let pendingAction=null;
+let activeMissingSig='';
+let lastNaSwitchMsg='';
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{year:new Date().getFullYear(),patients:[]}}catch(e){return{year:new Date().getFullYear(),patients:[]}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));}
+const $=id=>document.getElementById(id);const num=id=>{const el=$(id);if(!el)return null;const v=parseFloat(el.value);return Number.isFinite(v)?v:null};const fmt=(v,d=1)=>Number.isFinite(v)?v.toLocaleString('vi-VN',{maximumFractionDigits:d,minimumFractionDigits:0}):'—';
+function patient(){return state.patients.find(p=>p.id===activeId)}
+function groupFor(age,sex){if(age==null||age<0||!sex)return null;if(age<16)return{label:'Trẻ em (<16 tuổi)',k:.6};if(age<=60)return sex==='female'?{label:'Nữ (16–60 tuổi)',k:.5}:{label:'Nam (16–60 tuổi)',k:.6};return sex==='female'?{label:'Nữ già (>60 tuổi)',k:.45}:{label:'Nam già (>60 tuổi)',k:.5}}
+function currentAge(p){if(!p)return null;const raw=(p.age!==''&&p.age!=null)?Number(p.age):(p.ageMode==='birth'&&p.birth?Number(p.birth):null);if(raw==null||!Number.isFinite(raw))return null;return raw>1000?Math.max(0,state.year-raw):raw}
+function naStatusInfo(p){const na=Number(p?.na);const valid=Number.isFinite(na)&&na>0;if(!valid)return{valid:false,state:'missing',value:null};if(na<136)return{valid:true,state:'low',value:na};if(na>145)return{valid:true,state:'high',value:na};return{valid:true,state:'normal',value:na}}
+function needsBicarbonate(p){const h=Number(p?.hco);return Number.isFinite(h)&&h>0&&h<12}
+function netValue(p){if(!p)return 0;if(p.net!==''&&p.net!=null&&Number.isFinite(Number(p.net)))return Number(p.net);return 0}
+function computeCrClData(p){const w=Number(p?.weight),hCm=Number(p?.height),age=currentAge(p),scrRaw=Number(p?.scr),unit=p?.scrUnit||'umol_l';if(!p?.sex||!(w>0)||!(hCm>=50&&hCm<=250)||age==null||!(age>=0)||!(scrRaw>0))return null;const scrMgDl=unit==='mg_dl'?scrRaw:scrRaw/88.4;const heightIn=hCm/2.54;const ibw=(p.sex==='female'?45.5:50)+2.3*(heightIn-60);const abw=ibw+0.4*(w-ibw);const bmi=w/Math.pow(hCm/100,2);const bmiGroup=bmi<18.5?'under':(bmi<25?'normal':'over');const bmiLabel=bmiGroup==='under'?'Thiếu cân':(bmiGroup==='normal'?'Bình thường':(bmiGroup==='over'?'Thừa cân':'Béo phì'));const recWt=bmiGroup==='under'?w:(bmiGroup==='normal'?ibw:abw);const recSub=bmiGroup==='under'?'Dùng cân nặng thực tế':(bmiGroup==='normal'?'Dùng IBW (Devine)':'Dùng ABW (hệ số 0,4)');const recRule=bmiGroup==='under'?'BMI < 18,5: Dùng cân nặng thực tế để tính CrCl (Theo khuyến nghị của Brown and Winter)':(bmiGroup==='normal'?'BMI 18,5–24,9: Dùng IBW để tính CrCl (Theo khuyến nghị của Brown and Winter)':'BMI >=25: Dùng ABW để tính CrCl (Theo khuyến nghị của Brown and Winter)');const cg=mass=>((140-age)*mass*(p.sex==='female'?0.85:1))/(72*scrMgDl);return{w,hCm,age,scrMgDl,ibw,abw,bmi,bmiGroup,bmiLabel,recWt,recSub,recRule,crclRec:cg(recWt),crclAct:cg(w),crclIbw:cg(ibw),crclAbw:cg(abw)}}
+function updateScrHint(p){const el=$('scrConvertedHint');if(!el)return;const raw=Number(p?.scr),unit=p?.scrUnit||'umol_l';if(!(raw>0)){el.textContent='Quy đổi: — (nhập μmol/L hoặc mg/dL)';return;}if(unit==='umol_l'){el.textContent=`Quy đổi: ${fmt(raw/88.4,2)} mg/dL (÷ 88,4)`;}else{el.textContent=`Quy đổi: ${fmt(raw*88.4,1)} μmol/L (× 88,4)`;}}
+function syncProfileInputsFromPatient(p){if(!p)return;$('pName').value=p.name||'';$('pSex').value=p.sex||'';$('pAge').value=(p.ageMode==='birth'&&(!p.age||p.age===''))?(p.birth??''):(p.age??'');$('pWeight').value=p.weight??'';$('pHeight').value=p.height??'';$('pNa').value=p.na??'';$('pScr').value=p.scr??'';$('pScrUnit').value=p.scrUnit||'umol_l';$('pHco').value=p.hco??'';if($('f2Net'))$('f2Net').value=p.net??0;updateScrHint(p);const age=currentAge(p),g=groupFor(age,p.sex);$('groupDisplay').value=g?`${g.label} · K=${g.k}`:'Chưa đủ dữ liệu';}
+function syncProfile(){const p=patient();$('profileEmpty').classList.toggle('hidden',!!p);$('profileFields').classList.toggle('hidden',!p);$('deletePatient').disabled=!p;activeMissingSig='';lastNaSwitchMsg='';if(!p){renderCalculations();return;}syncProfileInputsFromPatient(p);renderCalculations()}
+function renderPatients(){const el=$('patientList');el.innerHTML='';if(!state.patients.length){el.innerHTML='<div class="empty">Chưa có bệnh nhân.</div>';return}state.patients.forEach(p=>{const b=document.createElement('button');b.className='patient'+(p.id===activeId?' active':'');const age=currentAge(p);const na=Number(p.na),hco=Number(p.hco);const naTag=Number.isFinite(na)&&na>0?(na<136?'Hạ Natri':na>145?'Tăng Natri':'Na⁺ bình thường'):'';const hcoTag=Number.isFinite(hco)&&hco>0&&hco<12?'Bù NaHCO₃':'';const cr=computeCrClData(p);const crTag=cr?`CrCl: ${fmt(cr.crclRec,0)} mL/ph`:'';const tags=[naTag,hcoTag,crTag].filter(Boolean).join(' · ');b.innerHTML=`<strong>${escapeHtml(p.name||'Chưa đặt tên')}</strong><small>${age==null?'Chưa có tuổi':age+' tuổi'} · ${p.sex==='female'?'Nữ':(p.sex==='male'?'Nam':'Chưa chọn giới')}</small>${tags?`<span class="status-line">${tags}</span>`:''}`;b.onclick=()=>{activeId=p.id;window.__iaActiveTab=null;renderPatients();syncProfile()};el.appendChild(b)})}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function applyPatientUpdate(key,val,sourceEl,opts={}){const p=patient();if(!p)return;const prevNa=naStatusInfo(p);p[key]=val;save();renderPatients();if(key==='ageMode'){syncProfile();return;}const profileMap={sex:'pSex',age:'pAge',weight:'pWeight',height:'pHeight',na:'pNa',scr:'pScr',scrUnit:'pScrUnit',hco:'pHco'};const targetId=profileMap[key];if(targetId&&$(targetId)&&$(targetId)!==sourceEl){$(targetId).value=val??'';}if(key==='net'&&$('f2Net')&&$('f2Net')!==sourceEl){$(targetId||'f2Net').value=val??0;}updateScrHint(p);const age=currentAge(p),g=groupFor(age,p.sex);$('groupDisplay').value=g?`${g.label} · K=${g.k}`:'Chưa đủ dữ liệu';
+if(key==='na'&&opts.commit){const nextNa=naStatusInfo(p);const curTab=window.__iaActiveTab;if(nextNa.valid&&nextNa.state==='high'&&curTab==='f1'){window.__iaActiveTab='f2';lastNaSwitchMsg='Bệnh nhân Tăng natri máu · Đã chuyển sang bảng Tăng natri máu.';showToast('Bệnh nhân Tăng natri máu');}else if(nextNa.valid&&nextNa.state==='low'&&curTab==='f2'){window.__iaActiveTab='f1';lastNaSwitchMsg='Bệnh nhân Hạ natri máu · Đã chuyển sang bảng Hạ natri máu.';showToast('Bệnh nhân Hạ natri máu');}else if(nextNa.valid&&nextNa.state==='normal'&&(curTab==='f1'||curTab==='f2')){lastNaSwitchMsg='Natri máu bình thường (136–145 mEq/L) · Ẩn bảng Hạ/Tăng natri máu.';}else if(prevNa.state!==nextNa.state){lastNaSwitchMsg='';}}
+renderCalculations()}
+function profileBindings(){
+$('pName').addEventListener('input',()=>applyPatientUpdate('name',$('pName').value,$('pName')));
+[['pSex','sex','str'],['pAge','age','num'],['pWeight','weight','num'],['pHeight','height','num'],['pNa','na','num'],['pScr','scr','num'],['pHco','hco','num']].forEach(([id,key,type])=>{
+ const el=$(id);
+ const commit=()=>{const val=type==='num'?(el.value===''?'':Number(el.value)):el.value;applyPatientUpdate(key,val,el,{commit:true});};
+ el.addEventListener('change',commit);
+ el.addEventListener('blur',commit);
+});
+$('pScrUnit').addEventListener('change',()=>applyPatientUpdate('scrUnit',$('pScrUnit').value,$('pScrUnit'),{commit:true}));
+const ageModeEl=$('ageMode');if(ageModeEl)ageModeEl.addEventListener('change',()=>{const p=patient();if(p){p.ageMode=ageModeEl.value;save();syncProfile();renderPatients()}})}
+function missingKeysFor(featureKey,p){if(!p)return[];const w=Number(p.weight),age=currentAge(p),na=Number(p.na),h=Number(p.height),scr=Number(p.scr),hco=Number(p.hco);const keys=[];const needSex=!p.sex;const needAge=age==null||!(age>=0);const needWeight=!(w>0);const needNa=!(na>0);const needHeight=!(h>=50&&h<=250);const needScr=!(scr>0);const needHco=!(hco>0);
+if(featureKey==='f1'||featureKey==='f2'){if(needSex)keys.push('sex');if(needAge)keys.push('age');if(needWeight)keys.push('weight');if(needNa)keys.push('na');}
+else if(featureKey==='f3'){if(needHco)keys.push('hco');if(needWeight)keys.push('weight');}
+else if(featureKey==='f4'){if(needSex)keys.push('sex');if(needAge)keys.push('age');if(needWeight)keys.push('weight');if(needHeight)keys.push('height');if(needScr)keys.push('scr');}
+else if(featureKey==='f5'){if(needWeight)keys.push('weight');}
+return keys;}
+function renderActiveMissingBox(featureKey,shouldShow,p){const box=$('activeMissingBox');if(!box)return;if(!p||!shouldShow){box.innerHTML='';activeMissingSig='';return;}const keys=missingKeysFor(featureKey,p);if(!keys.length){box.innerHTML='';activeMissingSig='';return;}const sig=featureKey+':'+keys.join(',');if(activeMissingSig===sig){keys.forEach(k=>{const el=box.querySelector(`[data-mkey="${k}"]`);if(!el||document.activeElement===el)return;if(k==='sex')el.value=p.sex||'';else if(k==='age')el.value=(p.ageMode==='birth'&&(!p.age||p.age===''))?(p.birth??''):(p.age??'');else if(k==='weight')el.value=p.weight??'';else if(k==='na')el.value=p.na??'';else if(k==='height')el.value=p.height??'';else if(k==='scr')el.value=p.scr??'';else if(k==='hco')el.value=p.hco??'';const u=box.querySelector('[data-munit="scrUnit"]');if(u&&document.activeElement!==u)u.value=p.scrUnit||'umol_l';});return;}activeMissingSig=sig;const items=keys.map(k=>{if(k==='sex')return `<div class="field"><label>Giới tính</label><select data-mkey="sex"><option value=""${!p.sex?' selected':''}>-- Chọn giới tính --</option><option value="male"${p.sex==='male'?' selected':''}>Nam</option><option value="female"${p.sex==='female'?' selected':''}>Nữ</option></select></div>`;if(k==='age'){const v=(p.ageMode==='birth'&&(!p.age||p.age===''))?(p.birth??''):(p.age??'');return `<div class="field"><label>Tuổi (năm) hoặc năm sinh</label><input type="number" min="0" max="2200" step="1" data-mkey="age" value="${escapeHtml(v)}" placeholder="Nhập tuổi hoặc năm sinh"></div>`;}if(k==='weight')return `<div class="field"><label>Cân nặng (kg)</label><input type="number" min="0.1" step="0.1" data-mkey="weight" value="${escapeHtml(p.weight??'')}" placeholder="kg"></div>`;if(k==='na')return `<div class="field"><label>Natri máu (mEq/L)</label><input type="number" min="1" step="0.1" data-mkey="na" value="${escapeHtml(p.na??'')}" placeholder="Nhập Na⁺ máu"></div>`;if(k==='height')return `<div class="field"><label>Chiều cao (cm)</label><input type="number" min="50" max="250" step="0.5" data-mkey="height" value="${escapeHtml(p.height??'')}" placeholder="Ví dụ: 168"></div>`;if(k==='scr'){const unit=p.scrUnit||'umol_l';return `<div class="field"><label>Creatinin máu (μmol/L)</label><div class="unit-row"><input type="number" min="0.01" step="any" data-mkey="scr" value="${escapeHtml(p.scr??'')}" placeholder="Ví dụ: 88.4 hoặc 1.0"><select data-munit="scrUnit" aria-label="Đơn vị Creatinin máu"><option value="umol_l"${unit==='umol_l'?' selected':''}>μmol/L</option><option value="mg_dl"${unit==='mg_dl'?' selected':''}>mg/dL</option></select></div></div>`;}if(k==='hco')return `<div class="field"><label>HCO₃⁻ khí máu (mmol/L)</label><input type="number" min="0.1" step="0.1" data-mkey="hco" value="${escapeHtml(p.hco??'')}" placeholder="Nhập HCO₃⁻"></div>`;return '';}).join('');box.innerHTML=`<div class="missing-box"><h4>Bổ sung thông số còn thiếu (xác nhận khi rời ô nhập / chuyển trường)</h4><div class="grid">${items}</div></div>`;box.querySelectorAll('[data-mkey]').forEach(el=>{const k=el.dataset.mkey;const commit=()=>{const val=el.tagName==='SELECT'?el.value:(el.value===''?'':Number(el.value));applyPatientUpdate(k,val,el,{commit:true});};el.addEventListener('change',commit);el.addEventListener('blur',commit);});const unitEl=box.querySelector('[data-munit="scrUnit"]');if(unitEl){unitEl.addEventListener('change',()=>applyPatientUpdate('scrUnit',unitEl.value,unitEl,{commit:true}));}}
+function validCommon(){const p=patient();if(!p)return{error:'Hãy tạo hoặc chọn bệnh nhân.'};const w=Number(p.weight),age=currentAge(p),g=groupFor(age,p.sex);if(!(w>0))return{error:'Nhập cân nặng hợp lệ trong hồ sơ bệnh nhân hoặc bảng bổ sung bên trên.'};if(!g)return{error:'Nhập giới tính và tuổi/năm sinh hợp lệ để xác định hệ số K.'};return{p,w,age,g}}
+function resultBox(title,main,unit,metrics=[],warning=''){return `<div class="result"><div class="muted">${title}</div><div class="big">${main} <span class="unit">${unit}</span></div>${metrics.length?`<div class="divider"></div><div class="result-grid">${metrics.map(m=>`<div class="metric"><small>${m[0]}</small><strong>${m[1]}</strong></div>`).join('')}</div>`:''}${warning?`<div class="warning">${warning}</div>`:''}</div>`}
+function err(msg){return `<div class="error">${msg}</div>`}
+function calc1(){const c=validCommon(),na=c.p?Number(c.p.na):null,rate=num('f1Rate'),net=netValue(c.p),vol=num('f1Volume'),drop=num('f1DropFactor')||20,fluid=$('f1Fluid').value.split(',').map(Number);if(c.error)return err(c.error);if(!(na>0)||!(rate>0))return err('Nhập Na⁺ máu hợp lệ và tốc độ thay đổi.');if(rate>12)return err('Mục tiêu tăng Na⁺ (mEq/L/giờ) không được quá 12.');if(!(vol>0))return err('Nhập tổng thể tích dịch dự kiến truyền (mL) hợp lệ.');const [n,k]=fluid,tbw=c.g.k*c.w,delta=(n+k-na)/(tbw+1);if(delta<=0)return err('Với dịch đã chọn, ΔNa⁺ không dương; không thể tính tốc độ tăng Na⁺ theo công thức này.');const maxVol=12000/Math.abs(delta);if(vol>maxVol)return err('Tốc độ điều chỉnh natri máu vượt quá 12 mmol/L/ngày, nguy cơ mắc hội chứng hủy myelin do thẩm thấu');const base=1000*rate/delta,final=base+net;if(final<0)return err('Tốc độ sau hiệu chỉnh âm. Cần đánh giá lại cân bằng dịch và công thức; không thể truyền tốc độ âm.');const dropsPerMin=(final*drop)/60,hours=final>0?(vol/final):0,estimated=na+rate*hours,expr=`${fmt(na,1)} + (${fmt(rate,2)} × ${fmt(hours,2)}) = ${fmt(estimated,1)} mEq/L`;return `<div class="result"><div class="muted">Tốc độ truyền dịch ước tính</div><div class="result-grid"><div class="metric"><small>Tốc độ truyền (mL/giờ)</small><strong>${fmt(final,1)} mL/giờ</strong></div><div class="metric"><small>Số giọt/phút (hệ số ${fmt(drop,0)})</small><strong>${fmt(dropsPerMin,1)} giọt/phút</strong></div><div class="metric"><small>Thời gian truyền</small><strong>${fmt(hours,2)} giờ</strong></div><div class="metric"><small>Ước tính Natri thay đổi</small><strong>${expr}</strong></div></div><div class="warning">Na⁺ ước tính : Đây là giá trị dự kiến theo mục tiêu, không thay thế xét nghiệm Na⁺ kiểm tra.</div></div>`}
+function calc2(){const c=validCommon(),na=c.p?Number(c.p.na):null,net=netValue(c.p),rate=num('f2Rate'),vol=num('f2Volume'),drop=num('f2DropFactor')||20,fluid=$('f2Fluid').value.split(',').map(Number);if(c.error)return err(c.error);if(!(na>145)||!(rate>0))return err('Nhập Na⁺ máu tăng (>145 mEq/L) hợp lệ.');if(!(vol>0))return err('Nhập tổng thể tích dịch dự kiến truyền (mL) hợp lệ.');const [n,k]=fluid,tbw=c.g.k*c.w,delta=(n+k-na)/(tbw+1),magnitude=Math.abs(delta);if(delta>=0)return err('Dịch đã chọn không tạo ΔNa⁺ âm; không phù hợp mục tiêu giảm Natri theo công thức này.');const maxVol=12000/magnitude;if(vol>maxVol)return err('Tốc độ điều chỉnh natri máu vượt quá 12 mmol/L/ngày, nguy cơ mắc hội chứng hủy myelin do thẩm thấu');const base=1000*rate/magnitude,final=base+net;if(final<0)return err('Tốc độ sau hiệu chỉnh âm. Cần đánh giá lại cân bằng dịch.');const dropsPerMin=(final*drop)/60,hours=final>0?(vol/final):0,estimated=na-rate*hours,expr=`${fmt(na,1)} − (${fmt(rate,2)} × ${fmt(hours,2)}) = ${fmt(estimated,1)} mEq/L`;return `<div class="result"><div class="muted">Tốc độ truyền dịch ước tính</div><div class="result-grid"><div class="metric"><small>Tốc độ truyền (mL/giờ)</small><strong>${fmt(final,1)} mL/giờ</strong></div><div class="metric"><small>Số giọt/phút (hệ số ${fmt(drop,0)})</small><strong>${fmt(dropsPerMin,1)} giọt/phút</strong></div><div class="metric"><small>Thời gian truyền</small><strong>${fmt(hours,2)} giờ</strong></div><div class="metric"><small>Ước tính Natri thay đổi</small><strong>${expr}</strong></div></div><div class="warning">Na⁺ ước tính : Đây là giá trị dự kiến theo mục tiêu, không thay thế xét nghiệm Na⁺ kiểm tra.</div></div>`}
+function calc3(){const p=patient();if(!p)return err('Hãy tạo hoặc chọn bệnh nhân.');const w=Number(p.weight),h=Number(p.hco),conc=Number($('f3Prep').value);if(!(w>0))return err('Nhập cân nặng (kg) hợp lệ trong hồ sơ bệnh nhân hoặc bảng bổ sung bên trên.');if(!(h>0))return err('Nhập HCO₃⁻ khí máu (mmol/L) hợp lệ trong hồ sơ bệnh nhân hoặc bảng bổ sung bên trên.');if(h>=12)return err('Theo mục tiêu của công cụ, HCO₃⁻ hiện tại ≥12 mmol/L (chỉ tính lượng bù khi HCO₃⁻ <12 mmol/L).');const deficit=.5*w*(24-h),vd=w*(.4+2.4/h),change=12-h,needed=vd*change,vol=needed/conc,maxRate=(1.5*w)/conc;return resultBox('Thể tích NaHCO₃ ước tính cần bù',fmt(vol,1),'mL',[['HCO₃⁻ thiếu hụt theo công thức',`${fmt(deficit,1)} mEq`],['Thể tích phân bố',`${fmt(vd,1)} L`],['Mức tăng HCO₃⁻ mục tiêu',`${fmt(change,1)} mmol/L`],['Lượng HCO₃⁻ cần bù',`${fmt(needed,1)} mEq`],['Tốc độ tối đa theo tài liệu nguồn',`${fmt(maxRate,1)} mL/giờ`]],'Tốc độ tối đa được quy đổi từ 1,5 mEq/kg/giờ trong hình nguồn; đây không phải tốc độ truyền khuyến cáo cho mọi bệnh nhân. Cần bác sĩ đánh giá chỉ định, chế phẩm, đường truyền và theo dõi sát.')}
+function calc4(){const p=patient();if(!p)return err('Hãy tạo hoặc chọn bệnh nhân.');const w=Number(p.weight),hCm=Number(p.height),age=currentAge(p),scrRaw=Number(p.scr);if(!p.sex)return err('Chọn giới tính trong hồ sơ bệnh nhân hoặc bảng bổ sung bên trên.');if(age==null||!(age>=0))return err('Nhập tuổi hoặc năm sinh hợp lệ.');if(!(w>0))return err('Nhập cân nặng (kg) hợp lệ.');if(!(hCm>=50&&hCm<=250))return err('Nhập chiều cao (cm) hợp lệ (50–250 cm).');if(!(scrRaw>0))return err('Nhập creatinin máu hợp lệ.');const d=computeCrClData(p);if(!d)return err('Chưa đủ dữ liệu hợp lệ để tính CrCl.');const gfrLow=Math.round(d.crclRec*0.8),gfrHigh=Math.round(d.crclRec*0.9);const bwRows=[['under','Thiếu cân','&lt; 18,5','Dùng cân nặng thực tế (không hiệu chỉnh)'],['normal','Bình thường','18,5–24,9','Tính CrCl bằng IBW'],['over','Thừa cân / béo phì','&ge; 25','Tính CrCl bằng ABW']].map(([k,grp,rng,rule])=>`<tr class="${d.bmiGroup===k?'active-row':''}"><td>${grp}</td><td>${rng}</td><td>${rule}</td></tr>`).join('');const bwEl=$('brownWinterTable');if(bwEl)bwEl.innerHTML=`<table class="ref-table"><thead><tr><th>Nhóm BMI (WHO)</th><th>Ngưỡng BMI</th><th>Quy ước ghi trong bảng ở ảnh</th></tr></thead><tbody>${bwRows}</tbody></table>`;return `<div class="crcl-top"><span class="bmi-pill">BMI ${fmt(d.bmi,1)} · ${d.bmiLabel}</span></div><div class="crcl-kpis"><div class="crcl-kpi"><small>CrCl</small><strong>${fmt(d.crclRec,0)} mL/phút</strong><span>${d.recSub}</span></div><div class="crcl-kpi"><small>IBW (Devine)</small><strong>${fmt(d.ibw,1)} kg</strong><span>Cân nặng lý tưởng</span></div><div class="crcl-kpi"><small>ABW (hệ số 0,4)</small><strong>${fmt(d.abw,1)} kg</strong><span>Cân nặng hiệu chỉnh</span></div></div><div class="crcl-stage"><div class="crcl-stage-head"><h4>So sánh CrCl theo loại cân nặng</h4><span>Ước tính GFR (giảm 10-20%): ~${gfrLow}-${gfrHigh} mL/phút</span></div><table class="crcl-table"><thead><tr><th>Loại cân nặng</th><th>Khối lượng</th><th>CrCl</th></tr></thead><tbody><tr class="${d.bmiGroup==='under'?'active-row':''}"><td>Thực tế (TBW)</td><td>${fmt(d.w,1)} kg</td><td>${fmt(d.crclAct,0)}</td></tr><tr class="${d.bmiGroup==='normal'?'active-row':''}"><td>Lý tưởng (IBW)</td><td>${fmt(d.ibw,1)} kg</td><td>${fmt(d.crclIbw,0)}</td></tr><tr class="${d.bmiGroup==='over'?'active-row':''}"><td>Hiệu chỉnh (ABW)</td><td>${fmt(d.abw,1)} kg</td><td>${fmt(d.crclAbw,0)}</td></tr></tbody></table><div class="crcl-note">${d.recRule}</div></div>`}
+function renderCalculations(){
+const p=patient();const guard=$('naGuardNotice');
+if(p){
+ const naInfo=naStatusInfo(p);const h=Number(p.hco);const hasHco=Number.isFinite(h)&&h>0;const noNeedBicarb=hasHco&&h>=12;
+ let curTab=window.__iaActiveTab||null;
+ if(!curTab){curTab=naInfo.state==='low'?'f1':naInfo.state==='high'?'f2':(needsBicarbonate(p)?'f3':'f4');window.__iaActiveTab=curTab;}
+ if(curTab==='f3'&&noNeedBicarb){curTab='f4';window.__iaActiveTab='f4';}
+ document.querySelectorAll('.tab').forEach(x=>{
+  const t=x.dataset.tab;
+  if(t==='f3')x.classList.toggle('hidden',noNeedBicarb);
+  else x.classList.remove('hidden');
+  x.classList.toggle('active',t===curTab);
+ });
+ const showF1=curTab==='f1'&&(!naInfo.valid||naInfo.state==='low');
+ const showF2=curTab==='f2'&&(!naInfo.valid||naInfo.state==='high');
+ const showF3=curTab==='f3'&&!noNeedBicarb;
+ const showF4=curTab==='f4';
+ $('f1').classList.toggle('hidden',!showF1);
+ $('f2').classList.toggle('hidden',!showF2);
+ $('f3').classList.toggle('hidden',!showF3);
+ $('f4').classList.toggle('hidden',!showF4);
+ let guardMsg='';
+ if(curTab==='f1'&&!showF1){
+  guardMsg=naInfo.state==='normal'?'Natri máu bình thường (136–145 mEq/L) nên ẩn cả 2 bảng Hạ và Tăng natri máu.':(lastNaSwitchMsg||'Bệnh nhân Tăng natri máu · Không hiển thị bảng Hạ natri máu.');
+ } else if(curTab==='f2'&&!showF2){
+  guardMsg=naInfo.state==='normal'?'Natri máu bình thường (136–145 mEq/L) nên ẩn cả 2 bảng Hạ và Tăng natri máu.':(lastNaSwitchMsg||'Bệnh nhân Hạ natri máu · Không hiển thị bảng Tăng natri máu.');
+ } else if(lastNaSwitchMsg&&(showF1||showF2)){
+  guardMsg=lastNaSwitchMsg;
+ }
+ if(guard){guard.classList.toggle('hidden',!guardMsg);guard.innerHTML=guardMsg;}
+ let status=document.getElementById('naStatus');
+ if(!status){status=document.createElement('div');status.id='naStatus';status.className='result';$('profileFields').after(status)}
+ status.classList.toggle('hidden',!naInfo.valid);
+ status.innerHTML=naInfo.state==='low'?'<span style="color:#0369a1"><strong>Hạ Natri máu</strong> · Na⁺ dưới 136 mEq/L</span>':naInfo.state==='high'?'<span style="color:#c2410c"><strong>Tăng Natri máu</strong> · Na⁺ trên 145 mEq/L</span>':'<span style="color:#047857"><strong>Natri máu trong giới hạn bình thường</strong> · 136–145 mEq/L</span>';
+ let hstatus=document.getElementById('hcoStatus');
+ if(!hstatus){hstatus=document.createElement('div');hstatus.id='hcoStatus';hstatus.className='result';status.after(hstatus)}
+ hstatus.classList.toggle('hidden',!hasHco);
+ hstatus.innerHTML=(hasHco&&h<12)?'<strong>HCO₃⁻ giảm</strong> · Cân nhắc bù NaHCO₃ khi toan chuyển hóa.':(hasHco?'<strong>HCO₃⁻ ≥12 mmol/L</strong> · Không cần bù NaHCO₃, ẩn bảng tính năng Bù NaHCO₃.':'');
+ let crStatus=document.getElementById('crclStatus');
+ if(!crStatus){crStatus=document.createElement('div');crStatus.id='crclStatus';crStatus.className='result';hstatus.after(crStatus)}
+ const cr=computeCrClData(p);
+ crStatus.innerHTML=`<strong>CrCl: ${cr?fmt(cr.crclRec,0):'?'} mL/phút</strong>  (Công thức Cockcroft-Gault dùng cân nặng (TBW (Total Body Weight)/ IBW (Devine)/ABW (hệ số 0,4) như khuyến cáo của Brown et al / Winter et al)`;
+ updateScrHint(p);
+ const showF5=curTab==='f5';
+ $('f5').classList.toggle('hidden',!showF5);
+ const activeFeature=showF1?'f1':showF2?'f2':showF3?'f3':showF4?'f4':showF5?'f5':null;
+ renderActiveMissingBox(activeFeature,!!activeFeature,p);
+ $('f1Result').innerHTML=calc1();$('f2Result').innerHTML=calc2();$('f3Result').innerHTML=calc3();$('f4Result').innerHTML=calc4();
+ if(showF5)renderInfusionFeature(p);
+} else {
+ ['f1','f2','f3','f4','f5'].forEach(id=>$(id).classList.add('hidden'));
+ renderActiveMissingBox(null,false,null);
+ if(guard){guard.classList.add('hidden');guard.innerHTML='';}
+ ['naStatus','hcoStatus','crclStatus'].forEach(id=>{const el=document.getElementById(id);if(el)el.classList.add('hidden');});
+ $('f1Result').innerHTML=err('Chọn bệnh nhân để tính.');$('f2Result').innerHTML=err('Chọn bệnh nhân để tính.');$('f3Result').innerHTML=err('Chọn bệnh nhân để tính.');$('f4Result').innerHTML=err('Chọn bệnh nhân để tính.');
+}
+}
+let toastTimer=null;function showToast(msg){const t=$('toast');if(!t)return;t.textContent=msg;t.classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.add('hidden'),3200);}
+function askYearModal(cur){showModal('Nhập năm hiện tại','Dùng để tính tuổi từ năm sinh (1900–2200).',()=>{const n=Number($('yearInput')?.value);if(!Number.isInteger(n)||n<1900||n>2200){showToast('Năm không hợp lệ.');return}state.year=n;save();updateYear();syncProfile();renderPatients();showToast('Đã cập nhật năm '+n+'.');});const box=document.querySelector('#modal .modal-actions');let inp=$('yearInput');if(!inp){inp=document.createElement('input');inp.id='yearInput';inp.type='number';inp.min='1900';inp.max='2200';inp.style.cssText='width:110px;margin-right:auto;border:1.5px solid #93c5fd;border-radius:9px;padding:7px 10px;background:#f0f9ff;color:#0f2942';box.prepend(inp);}inp.value=cur;}
+function showModal(title,text,action){$('modalTitle').textContent=title;$('modalText').textContent=text;pendingAction=action;$('modal').classList.remove('hidden')}
+$('modalCancel').onclick=()=>$('modal').classList.add('hidden');$('modalConfirm').onclick=()=>{if(pendingAction)pendingAction();pendingAction=null;$('modal').classList.add('hidden')};
+$('addPatient').onclick=()=>showModal('Thêm bệnh nhân','Tạo hồ sơ mới để nhập thông tin và xét nghiệm.',()=>{const p={id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),name:'',sex:'',age:'',weight:'',height:'',scr:'',scrUnit:'umol_l',na:'',hco:'',net:0,f1Rate:.5,f1Fluid:'154,0',f1Volume:500,f1DropFactor:20,f2Rate:.5,f2Fluid:'77,0',f2Volume:500,f2DropFactor:20,f2Status:'chronic',f3Prep:.5};state.patients.unshift(p);activeId=p.id;window.__iaActiveTab=null;save();renderPatients();syncProfile()});
+$('deletePatient').onclick=()=>{if(!patient())return;showModal('Xóa hồ sơ?','Hồ sơ bệnh nhân và các thông số đã lưu sẽ bị xóa khỏi trình duyệt này.',()=>{state.patients=state.patients.filter(p=>p.id!==activeId);activeId=state.patients[0]?.id||null;window.__iaActiveTab=null;save();renderPatients();syncProfile()})};
+$('yearBtn').onclick=()=>askYearModal(state.year);function updateYear(){$('yearLabel').textContent=state.year}
+$('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='iASupportDrDTD-backup.json';a.click();URL.revokeObjectURL(a.href)};
+$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!Array.isArray(data.patients)||!Number.isInteger(data.year))throw Error();state=data;activeId=state.patients[0]?.id||null;window.__iaActiveTab=null;save();updateYear();renderPatients();syncProfile();showToast('Đã nhập dữ liệu.')}catch(_){showToast('Tệp dữ liệu không hợp lệ.')}e.target.value=''};
+['f1Rate','f1Fluid','f1Volume','f1DropFactor','f2Rate','f2Fluid','f2Volume','f2DropFactor','f2Status','f3Prep'].forEach(id=>{const el=$(id);const commit=()=>{const p=patient();if(!p)return;p[id]=el.type==='number'?Number(el.value):el.value;save();renderCalculations();};el.addEventListener('change',commit);if(el.type==='number')el.addEventListener('blur',commit);});
+if($('f2Net')){const commitNet=()=>{const v=$('f2Net').value===''?0:Number($('f2Net').value);applyPatientUpdate('net',v,$('f2Net'),{commit:true});};$('f2Net').addEventListener('change',commitNet);$('f2Net').addEventListener('blur',commitNet);}
+$('f2Status').addEventListener('change',()=>{const p=patient();if(!p)return;$('f2Rate').value=$('f2Status').value==='acute'?'1':'0.5';p.f2Rate=$('f2Rate').value;save();renderCalculations()});
+document.querySelectorAll('.tab').forEach(b=>{b.onclick=()=>{lastNaSwitchMsg='';window.__iaActiveTab=b.dataset.tab;renderCalculations();};});
+function restoreCalc(){const p=patient();if(!p)return;['f1Rate','f1Fluid','f1Volume','f1DropFactor','f2Rate','f2Fluid','f2Volume','f2DropFactor','f2Status','f3Prep'].forEach(id=>{if(p[id]!==undefined)$(id).value=p[id]});if($('f2Net'))$('f2Net').value=p.net??0;}
+
+function defaultInfusionState(){
+ return {
+  activeDrug:0,
+  mode:'dose_to_rate',
+  rangeMode:false,
+  drugs:[
+   {name:'Thuốc 1',dilutionMg:10,dilutionVol:50,dose:8,doseMax:18.3,doseUnit:'mg/hr',rate:40},
+   {name:'Thuốc 2',dilutionMg:4,dilutionVol:50,dose:0.1,doseMax:0.3,doseUnit:'mcg/kg/min',rate:3.75},
+   {name:'Thuốc 3',dilutionMg:50,dilutionVol:50,dose:5,doseMax:10,doseUnit:'mcg/kg/min',rate:15}
+  ]
+ };
+}
+function ensureInfusionConfig(p){
+ if(!state.infusionSettings){
+  state.infusionSettings={showWeightSlider:true,weightPreset:'adult',showDilutionSlider:true,dilutionMax:50,showRateSlider:true,rateMax:100,showDoseSlider:true,doseMax:50};
+ }
+ if(!Array.isArray(state.savedMedicines)){
+  state.savedMedicines=[
+   {name:'Noradrenalin 4mg/50mL',dilutionMg:4,dilutionVol:50,doseUnit:'mcg/kg/min',dose:0.1},
+   {name:'Adrenalin 4mg/50mL',dilutionMg:4,dilutionVol:50,doseUnit:'mcg/kg/min',dose:0.05},
+   {name:'Dopamin 200mg/50mL',dilutionMg:200,dilutionVol:50,doseUnit:'mcg/kg/min',dose:5},
+   {name:'Dobutamin 250mg/50mL',dilutionMg:250,dilutionVol:50,doseUnit:'mcg/kg/min',dose:5},
+   {name:'Nicardipin 10mg/50mL',dilutionMg:10,dilutionVol:50,doseUnit:'mg/hr',dose:2},
+   {name:'Midazolam 50mg/50mL',dilutionMg:50,dilutionVol:50,doseUnit:'mg/hr',dose:2},
+   {name:'Fentanyl 0.5mg/50mL',dilutionMg:0.5,dilutionVol:50,doseUnit:'mcg/hr',dose:50},
+   {name:'Insulin 50UI/50mL',dilutionMg:50,dilutionVol:50,doseUnit:'mg/hr',dose:2}
+  ];
+ }
+ if(!p)return null;
+ if(!p.infusion||!Array.isArray(p.infusion.drugs)||p.infusion.drugs.length<3){
+  p.infusion=defaultInfusionState();
+ }
+ return p.infusion;
+}
+function infDoseToRate(dose,unit,weight,concMgPerMl){
+ if(!(concMgPerMl>0)||!(dose>=0))return 0;
+ const w=Number(weight);
+ if(unit==='mcg/kg/min')return (w>0)?(dose*w*60)/(concMgPerMl*1000):0;
+ if(unit==='mcg/kg/hr')return (w>0)?(dose*w)/(concMgPerMl*1000):0;
+ if(unit==='mcg/min')return (dose*60)/(concMgPerMl*1000);
+ if(unit==='mcg/hr')return dose/(concMgPerMl*1000);
+ if(unit==='mg/hr')return dose/concMgPerMl;
+ if(unit==='mg/kg/hr')return (w>0)?(dose*w)/concMgPerMl:0;
+ return 0;
+}
+function infRateToDose(rate,unit,weight,concMgPerMl){
+ if(!(concMgPerMl>0)||!(rate>=0))return 0;
+ const w=Number(weight);
+ if(unit==='mcg/kg/min')return (w>0)?(rate*concMgPerMl*1000)/(w*60):0;
+ if(unit==='mcg/kg/hr')return (w>0)?(rate*concMgPerMl*1000)/w:0;
+ if(unit==='mcg/min')return (rate*concMgPerMl*1000)/60;
+ if(unit==='mcg/hr')return rate*concMgPerMl*1000;
+ if(unit==='mg/hr')return rate*concMgPerMl;
+ if(unit==='mg/kg/hr')return (w>0)?(rate*concMgPerMl)/w:0;
+ return 0;
+}
+function openInfusionSettingsModal(){
+ const p=patient();ensureInfusionConfig(p);
+ const s=state.infusionSettings;
+ const bodyHtml=`
+  <div class="inf-settings-grid">
+   <div class="inf-setting-item"><strong>Cân nặng: Hiện thanh trượt</strong><input type="checkbox" id="cfgWtSlider" ${s.showWeightSlider?'checked':''}></div>
+   <div class="inf-setting-item"><strong>Khoảng thanh trượt cân nặng</strong><select id="cfgWtPreset"><option value="adult"${s.weightPreset==='adult'?' selected':''}>Người lớn (30 – 130 kg)</option><option value="pediatric"${s.weightPreset==='pediatric'?' selected':''}>Trẻ em (1 – 40 kg)</option><option value="all"${s.weightPreset==='all'?' selected':''}>Mở rộng (1 – 200 kg)</option></select></div>
+   <div class="inf-setting-item"><strong>Pha thuốc (Dilution): Hiện thanh trượt</strong><input type="checkbox" id="cfgDilSlider" ${s.showDilutionSlider?'checked':''}></div>
+   <div class="inf-setting-item"><strong>Giới hạn trên Pha thuốc (mg)</strong><select id="cfgDilMax"><option value="50"${s.dilutionMax==50?' selected':''}>0 – 50</option><option value="250"${s.dilutionMax==250?' selected':''}>0 – 250</option><option value="500"${s.dilutionMax==500?' selected':''}>0 – 500</option><option value="1000"${s.dilutionMax==1000?' selected':''}>0 – 1000</option></select></div>
+   <div class="inf-setting-item"><strong>Liều (Dose): Hiện thanh trượt</strong><input type="checkbox" id="cfgDoseSlider" ${s.showDoseSlider?'checked':''}></div>
+   <div class="inf-setting-item"><strong>Giới hạn trên Liều</strong><select id="cfgDoseMax"><option value="10"${s.doseMax==10?' selected':''}>0 – 10</option><option value="50"${s.doseMax==50?' selected':''}>0 – 50</option><option value="100"${s.doseMax==100?' selected':''}>0 – 100</option><option value="500"${s.doseMax==500?' selected':''}>0 – 500</option></select></div>
+   <div class="inf-setting-item"><strong>Tốc độ (Rate): Hiện thanh trượt</strong><input type="checkbox" id="cfgRateSlider" ${s.showRateSlider?'checked':''}></div>
+   <div class="inf-setting-item"><strong>Giới hạn trên Tốc độ (mL/giờ)</strong><select id="cfgRateMax"><option value="50"${s.rateMax==50?' selected':''}>0 – 50 mL/giờ</option><option value="100"${s.rateMax==100?' selected':''}>0 – 100 mL/giờ</option><option value="250"${s.rateMax==250?' selected':''}>0 – 250 mL/giờ</option><option value="500"${s.rateMax==500?' selected':''}>0 – 500 mL/giờ</option></select></div>
+  </div>
+  <div style="margin-top:12px;border-top:1px solid var(--line);padding-top:10px">
+   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+    <strong style="font-size:13px;color:#0b4f6c">Danh sách mẫu thuốc đã lưu (${state.savedMedicines.length})</strong>
+    <button type="button" class="btn secondary small" id="cfgResetMedsBtn">Khôi phục mặc định</button>
+   </div>
+   <div id="cfgSavedMedsList" style="display:grid;gap:6px;max-height:170px;overflow:auto">
+    ${state.savedMedicines.length?state.savedMedicines.map((m,mi)=>`<div class="inf-setting-item" data-cfg-med-row="${mi}"><span><strong>${escapeHtml(m.name)}</strong> <small class="muted">(${fmt(m.dilutionMg,1)} mg/${m.dilutionVol} mL · ${m.dose} ${m.doseUnit})</small></span><button type="button" class="btn danger small" data-cfg-del-med="${mi}">Xóa</button></div>`).join(''):'<div class="muted">Chưa có mẫu thuốc nào.</div>'}
+   </div>
+  </div>`;
+ $('modalTitle').textContent='Cài đặt Tính dịch truyền';
+ $('modalText').innerHTML=bodyHtml;
+ pendingAction=()=>{
+  s.showWeightSlider=$('cfgWtSlider').checked;
+  s.weightPreset=$('cfgWtPreset').value;
+  s.showDilutionSlider=$('cfgDilSlider').checked;
+  s.dilutionMax=Number($('cfgDilMax').value)||50;
+  s.showDoseSlider=$('cfgDoseSlider').checked;
+  s.doseMax=Number($('cfgDoseMax').value)||50;
+  s.showRateSlider=$('cfgRateSlider').checked;
+  s.rateMax=Number($('cfgRateMax').value)||100;
+  save();
+  renderCalculations();
+  showToast('Đã lưu cài đặt Tính dịch truyền.');
+ };
+ $('modal').classList.remove('hidden');
+ const bindModalMeds=()=>{
+  const listEl=$('cfgSavedMedsList');if(!listEl)return;
+  listEl.querySelectorAll('[data-cfg-del-med]').forEach(btn=>{
+   btn.onclick=()=>{
+    const mi=Number(btn.dataset.cfgDelMed);
+    const removed=state.savedMedicines.splice(mi,1)[0];
+    save();
+    renderCalculations();
+    openInfusionSettingsModal();
+    if(removed)showToast('Đã xóa mẫu thuốc: '+removed.name);
+   };
+  });
+ };
+ bindModalMeds();
+ const resetBtn=$('cfgResetMedsBtn');
+ if(resetBtn){
+  resetBtn.onclick=()=>{
+   delete state.savedMedicines;
+   ensureInfusionConfig(p);
+   save();
+   renderCalculations();
+   openInfusionSettingsModal();
+   showToast('Đã khôi phục danh sách mẫu thuốc mặc định.');
+  };
+ }
+}
+function renderInfusionFeature(p){
+ const box=$('f5Container');if(!box||!p)return;
+ const inf=ensureInfusionConfig(p);
+ const cfg=state.infusionSettings;
+ const idx=inf.activeDrug||0;
+ const d=inf.drugs[idx];
+ const w=Number(p.weight);
+ const hasWeight=Number.isFinite(w)&&w>0;
+ const displayWeight=hasWeight?w:50;
+ const wtRange=cfg.weightPreset==='pediatric'?{min:1,mid:20,max:40}:cfg.weightPreset==='all'?{min:1,mid:100,max:200}:{min:30,mid:80,max:130};
+ const conc=(Number(d.dilutionMg)>0&&Number(d.dilutionVol)>0)?(Number(d.dilutionMg)/Number(d.dilutionVol)):0;
+ const needsWeightUnit=(d.doseUnit==='mcg/kg/min'||d.doseUnit==='mcg/kg/hr'||d.doseUnit==='mg/kg/hr');
+ const weightMissingWarn=(needsWeightUnit&&!hasWeight)?'<div class="error" style="margin-top:8px">Đơn vị liều hiện tại cần cân nặng bệnh nhân (kg). Vui lòng nhập cân nặng ở trên.</div>':'';
+
+ let rateSingle=0,rateMin=0,rateMax=0,doseFromRate=0;
+ if(inf.mode==='dose_to_rate'){
+  rateSingle=infDoseToRate(Number(d.dose),d.doseUnit,w,conc);
+  rateMin=rateSingle;
+  rateMax=infDoseToRate(Number(d.doseMax),d.doseUnit,w,conc);
+ } else {
+  doseFromRate=infRateToDose(Number(d.rate),d.doseUnit,w,conc);
+ }
+
+ const volOptions=[10,20,40,50,100,250,500].map(v=>`<option value="${v}"${Number(d.dilutionVol)===v?' selected':''}>mg/${v} mL</option>`).join('');
+ const doseUnits=[
+  ['mcg/kg/min','μg/kg/phút'],
+  ['mcg/kg/hr','μg/kg/giờ'],
+  ['mcg/min','μg/phút'],
+  ['mcg/hr','μg/giờ'],
+  ['mg/hr','mg/giờ'],
+  ['mg/kg/hr','mg/kg/giờ']
+ ].map(([u,lbl])=>`<option value="${u}"${d.doseUnit===u?' selected':''}>${lbl}</option>`).join('');
+
+ const tabsHtml=inf.drugs.map((dr,i)=>{
+  const title=dr.name&&dr.name.trim()?dr.name.trim():`Thuốc ${i+1}`;
+  const sub=`${fmt(dr.dilutionMg,1)} mg/${dr.dilutionVol}mL`;
+  return `<button type="button" class="inf-dtab${i===idx?' active':''}" data-inf-tab="${i}"><span>${escapeHtml(title)}</span><small>${sub}</small></button>`;
+ }).join('');
+
+ const presetsHtml=(state.savedMedicines||[]).map((m,mi)=>`<span class="inf-preset-chip"><button type="button" class="inf-preset-apply" data-inf-preset="${mi}">${escapeHtml(m.name)}</button><button type="button" class="inf-preset-del" data-inf-del-preset="${mi}" title="Xóa mẫu thuốc ${escapeHtml(m.name)}" aria-label="Xóa mẫu thuốc ${escapeHtml(m.name)}">×</button></span>`).join('');
+
+ const dilutionCard=`
+  <div class="inf-card">
+   <div class="inf-card-head">
+    <div class="inf-card-label"><span class="inf-icon">⚗️</span><span>Pha thuốc (Dilution)</span></div>
+    <span class="hint">Nồng độ: <strong>${conc>0?fmt(conc,3):'—'} mg/mL</strong> (${conc>0?fmt(conc*1000,1):'—'} μg/mL)</span>
+   </div>
+   <div class="inf-main-row">
+    <div class="inf-val-group">
+     <input type="number" class="inf-num-input" id="infDilMg" min="0.01" step="0.5" value="${d.dilutionMg}">
+     <select class="inf-unit-select" id="infDilVol">${volOptions}</select>
+    </div>
+    <div class="inf-step-btns">
+     <button type="button" class="inf-card-btn" id="infDilMinus" aria-label="Giảm lượng thuốc">−</button>
+     <button type="button" class="inf-card-btn" id="infDilPlus" aria-label="Tăng lượng thuốc">+</button>
+    </div>
+   </div>
+   ${cfg.showDilutionSlider?`<div class="inf-slider-box"><input type="range" class="inf-range" id="infDilRange" min="0" max="${cfg.dilutionMax}" step="0.5" value="${Math.min(cfg.dilutionMax,Math.max(0,Number(d.dilutionMg)||0))}"><div class="inf-ticks"><span>0</span><span>${cfg.dilutionMax/2}</span><span>${cfg.dilutionMax}</span></div></div>`:''}
+  </div>`;
+
+ const doseInputCard=`
+  <div class="inf-card">
+   <div class="inf-card-head">
+    <div class="inf-card-label"><span class="inf-icon">💉</span><span>Liều dùng (Dose)</span></div>
+    <div class="inf-mini-actions">
+     <button type="button" class="inf-pill-btn${inf.rangeMode?' active':''}" id="infRangeToggle" title="Bật/tắt khoảng liều (Min - Max)">⇥ Khoảng liều</button>
+     <button type="button" class="inf-pill-btn" id="infSaveMedBtn" title="Lưu cấu hình thuốc này">💾 Lưu thuốc</button>
+    </div>
+   </div>
+   <div class="inf-main-row">
+    <div class="inf-val-group">
+     <input type="number" class="inf-num-input" id="infDoseVal" min="0" step="0.05" value="${d.dose}">
+     <select class="inf-unit-select" id="infDoseUnit">${doseUnits}</select>
+    </div>
+    <div class="inf-step-btns">
+     <button type="button" class="inf-card-btn" id="infDoseMinus" aria-label="Giảm liều">−</button>
+     <button type="button" class="inf-card-btn" id="infDosePlus" aria-label="Tăng liều">+</button>
+    </div>
+   </div>
+   ${inf.rangeMode?`
+   <div class="inf-sub-row">
+    <div class="inf-main-row">
+     <div class="inf-val-group">
+      <span class="hint" style="font-weight:700;color:#0b4f6c">Liều tối đa (Max):</span>
+      <input type="number" class="inf-num-input" id="infDoseMaxVal" min="0" step="0.05" value="${d.doseMax}">
+     </div>
+     <div class="inf-step-btns">
+      <button type="button" class="inf-card-btn" id="infDoseMaxMinus" aria-label="Giảm liều tối đa">−</button>
+      <button type="button" class="inf-card-btn" id="infDoseMaxPlus" aria-label="Tăng liều tối đa">+</button>
+     </div>
+    </div>
+   </div>`:''}
+   ${cfg.showDoseSlider?`<div class="inf-slider-box"><input type="range" class="inf-range" id="infDoseRange" min="0" max="${cfg.doseMax}" step="0.05" value="${Math.min(cfg.doseMax,Math.max(0,Number(d.dose)||0))}"><div class="inf-ticks"><span>0</span><span>${cfg.doseMax/2}</span><span>${cfg.doseMax}</span></div></div>`:''}
+  </div>`;
+
+ const rateInputCard=`
+  <div class="inf-card">
+   <div class="inf-card-head">
+    <div class="inf-card-label"><span class="inf-icon">⏱️</span><span>Tốc độ truyền (Rate)</span></div>
+    <span class="hint">Nhập tốc độ bơm tiêm điện để quy đổi ngược ra liều</span>
+   </div>
+   <div class="inf-main-row">
+    <div class="inf-val-group">
+     <input type="number" class="inf-num-input" id="infRateVal" min="0" step="0.1" value="${d.rate}">
+     <span class="inf-readonly-unit">mL/giờ</span>
+    </div>
+    <div class="inf-step-btns">
+     <button type="button" class="inf-card-btn" id="infRateMinus" aria-label="Giảm tốc độ">−</button>
+     <button type="button" class="inf-card-btn" id="infRatePlus" aria-label="Tăng tốc độ">+</button>
+    </div>
+   </div>
+   ${cfg.showRateSlider?`<div class="inf-slider-box"><input type="range" class="inf-range" id="infRateRange" min="0" max="${cfg.rateMax}" step="0.1" value="${Math.min(cfg.rateMax,Math.max(0,Number(d.rate)||0))}"><div class="inf-ticks"><span>0</span><span>${cfg.rateMax/2}</span><span>${cfg.rateMax}</span></div></div>`:''}
+  </div>`;
+
+ const rateOutputText=inf.rangeMode?`${fmt(Math.min(rateMin,rateMax),1)} – ${fmt(Math.max(rateMin,rateMax),1)}`:`${fmt(rateSingle,1)}`;
+ const rateOutputCard=`
+  <div class="inf-readonly-box">
+   <div>
+    <div class="inf-card-label" style="margin-bottom:4px"><span class="inf-icon">⏱️</span><span>Tốc độ truyền (Rate)</span></div>
+    <div><span class="inf-readonly-val">${rateOutputText}</span> <span class="inf-readonly-unit">mL/giờ</span></div>
+    ${weightMissingWarn}
+   </div>
+   <button type="button" class="inf-swap-btn" id="infSwapModeBtn" title="Đảo chiều: Tính liều từ tốc độ mL/giờ">⇅</button>
+  </div>`;
+
+ const doseOutputCard=`
+  <div class="inf-readonly-box">
+   <div>
+    <div class="inf-card-label" style="margin-bottom:4px"><span class="inf-icon">💉</span><span>Liều dùng tương ứng (Dose)</span></div>
+    <div class="inf-val-group">
+     <span class="inf-readonly-val">${fmt(doseFromRate,2)}</span>
+     <select class="inf-unit-select" id="infDoseUnit">${doseUnits}</select>
+    </div>
+    ${weightMissingWarn}
+   </div>
+   <button type="button" class="inf-swap-btn" id="infSwapModeBtn" title="Đảo chiều: Tính tốc độ mL/giờ từ liều">⇅</button>
+  </div>`;
+
+ box.innerHTML=`
+  <div class="inf-top">
+   <div class="inf-top-bar">
+    <div class="inf-top-title"><span>Infusion Pump · Tính dịch truyền</span></div>
+    <button type="button" class="inf-gear" id="infSettingsBtn" title="Cài đặt thanh trượt &amp; khoảng giá trị">⚙</button>
+   </div>
+   <div class="muted" style="color:rgba(255,255,255,.88);margin-bottom:4px">Cân nặng bệnh nhân (đồng bộ hồ sơ):</div>
+   <div class="inf-wt-row">
+    <div class="inf-wt-val">
+     <input type="number" class="inf-wt-input" id="infWeightInput" min="0.1" step="0.5" value="${hasWeight?w:''}" placeholder="kg">
+     <span style="font-size:16px;font-weight:700">kg</span>
+    </div>
+    <div class="inf-step-btns">
+     <button type="button" class="inf-circle-btn" id="infWtMinus" aria-label="Giảm cân nặng">−</button>
+     <button type="button" class="inf-circle-btn" id="infWtPlus" aria-label="Tăng cân nặng">+</button>
+    </div>
+   </div>
+   ${cfg.showWeightSlider?`<div class="inf-slider-box"><input type="range" class="inf-range" id="infWtRange" min="${wtRange.min}" max="${wtRange.max}" step="0.5" value="${Math.min(wtRange.max,Math.max(wtRange.min,displayWeight))}"><div class="inf-ticks"><span>${wtRange.min}</span><span>${wtRange.mid}</span><span>${wtRange.max}</span></div></div>`:''}
+   <div class="inf-drug-tabs">${tabsHtml}</div>
+  </div>
+
+  <div class="inf-drug-name-bar">
+   <label for="infDrugNameInput">Tên thuốc ${idx+1}:</label>
+   <input type="text" id="infDrugNameInput" value="${escapeHtml(d.name||'')}" placeholder="Nhập tên thuốc (VD: Noradrenalin, Dopamin...)">
+  </div>
+  ${presetsHtml?`<div class="inf-presets"><span class="hint" style="align-self:center;font-weight:700">Mẫu nhanh:</span>${presetsHtml}</div>`:''}
+
+  ${dilutionCard}
+  ${inf.mode==='dose_to_rate'?(doseInputCard+rateOutputCard):(rateInputCard+doseOutputCard)}
+ `;
+
+ // Bindings
+ $('infSettingsBtn').onclick=openInfusionSettingsModal;
+ box.querySelectorAll('[data-inf-tab]').forEach(btn=>{
+  btn.onclick=()=>{inf.activeDrug=Number(btn.dataset.infTab);save();renderInfusionFeature(p);};
+ });
+ const nameInp=$('infDrugNameInput');
+ nameInp.addEventListener('input',()=>{
+  d.name=nameInp.value;
+  save();
+  const tabEl=box.querySelector(`[data-inf-tab="${idx}"] span`);
+  if(tabEl)tabEl.textContent=d.name.trim()||`Thuốc ${idx+1}`;
+ });
+ box.querySelectorAll('[data-inf-preset]').forEach(chip=>{
+  chip.onclick=()=>{
+   const m=state.savedMedicines[Number(chip.dataset.infPreset)];
+   if(!m)return;
+   d.name=m.name;
+   d.dilutionMg=m.dilutionMg;
+   d.dilutionVol=m.dilutionVol;
+   d.doseUnit=m.doseUnit;
+   d.dose=m.dose;
+   save();
+   renderInfusionFeature(p);
+   showToast('Đã áp dụng mẫu '+m.name);
+  };
+ });
+ box.querySelectorAll('[data-inf-del-preset]').forEach(delBtn=>{
+  delBtn.onclick=(e)=>{
+   e.stopPropagation();
+   const mi=Number(delBtn.dataset.infDelPreset);
+   const m=state.savedMedicines[mi];
+   if(!m)return;
+   showModal('Xóa mẫu thuốc?','Xóa mẫu "'+m.name+'" khỏi danh sách mẫu nhanh?',()=>{
+    state.savedMedicines.splice(mi,1);
+    save();
+    renderInfusionFeature(p);
+    showToast('Đã xóa mẫu thuốc: '+m.name);
+   });
+  };
+ });
+
+ const updateWeight=(newW)=>{
+  const clamped=Math.max(0.1,Math.round(newW*10)/10);
+  applyPatientUpdate('weight',clamped,$('infWeightInput'),{commit:true});
+ };
+ $('infWeightInput').addEventListener('change',()=>{
+  const v=$('infWeightInput').value===''?'':Number($('infWeightInput').value);
+  applyPatientUpdate('weight',v,$('infWeightInput'),{commit:true});
+ });
+ $('infWtMinus').onclick=()=>updateWeight((hasWeight?w:50)-0.5);
+ $('infWtPlus').onclick=()=>updateWeight((hasWeight?w:50)+0.5);
+ if($('infWtRange')){
+  $('infWtRange').addEventListener('input',e=>updateWeight(Number(e.target.value)));
+ }
+
+ const updateDilMg=(val)=>{
+  d.dilutionMg=Math.max(0,Math.round(val*100)/100);
+  save();
+  renderInfusionFeature(p);
+ };
+ $('infDilMg').addEventListener('change',()=>updateDilMg(Number($('infDilMg').value)||0));
+ $('infDilMinus').onclick=()=>updateDilMg((Number(d.dilutionMg)||0)-0.5);
+ $('infDilPlus').onclick=()=>updateDilMg((Number(d.dilutionMg)||0)+0.5);
+ if($('infDilRange')){
+  $('infDilRange').addEventListener('input',e=>updateDilMg(Number(e.target.value)));
+ }
+ $('infDilVol').addEventListener('change',e=>{d.dilutionVol=Number(e.target.value);save();renderInfusionFeature(p);});
+
+ $('infDoseUnit').addEventListener('change',e=>{d.doseUnit=e.target.value;save();renderInfusionFeature(p);});
+ $('infSwapModeBtn').onclick=()=>{
+  if(inf.mode==='dose_to_rate'){
+   d.rate=Math.round(rateSingle*10)/10;
+   inf.mode='rate_to_dose';
+  } else {
+   d.dose=Math.round(doseFromRate*100)/100;
+   inf.mode='dose_to_rate';
+  }
+  save();
+  renderInfusionFeature(p);
+ };
+
+ if(inf.mode==='dose_to_rate'){
+  const updateDose=(val)=>{
+   d.dose=Math.max(0,Math.round(val*100)/100);
+   save();
+   renderInfusionFeature(p);
+  };
+  $('infDoseVal').addEventListener('change',()=>updateDose(Number($('infDoseVal').value)||0));
+  $('infDoseMinus').onclick=()=>updateDose((Number(d.dose)||0)-0.05);
+  $('infDosePlus').onclick=()=>updateDose((Number(d.dose)||0)+0.05);
+  if($('infDoseRange')){
+   $('infDoseRange').addEventListener('input',e=>updateDose(Number(e.target.value)));
+  }
+  $('infRangeToggle').onclick=()=>{
+   inf.rangeMode=!inf.rangeMode;
+   if(inf.rangeMode&&!(Number(d.doseMax)>Number(d.dose))){
+    d.doseMax=Math.round((Number(d.dose)+1)*100)/100;
+   }
+   save();
+   renderInfusionFeature(p);
+  };
+  if(inf.rangeMode&&$('infDoseMaxVal')){
+   const updateDoseMax=(val)=>{
+    d.doseMax=Math.max(0,Math.round(val*100)/100);
+    save();
+    renderInfusionFeature(p);
+   };
+   $('infDoseMaxVal').addEventListener('change',()=>updateDoseMax(Number($('infDoseMaxVal').value)||0));
+   $('infDoseMaxMinus').onclick=()=>updateDoseMax((Number(d.doseMax)||0)-0.05);
+   $('infDoseMaxPlus').onclick=()=>updateDoseMax((Number(d.doseMax)||0)+0.05);
+  }
+  $('infSaveMedBtn').onclick=()=>{
+   const label=(d.name&&d.name.trim()?d.name.trim():`Thuốc ${idx+1}`)+` ${fmt(d.dilutionMg,1)}mg/${d.dilutionVol}mL`;
+   const existingIdx=state.savedMedicines.findIndex(x=>x.name===label);
+   const entry={name:label,dilutionMg:Number(d.dilutionMg)||10,dilutionVol:Number(d.dilutionVol)||50,doseUnit:d.doseUnit,dose:Number(d.dose)||0};
+   if(existingIdx>=0)state.savedMedicines[existingIdx]=entry;
+   else state.savedMedicines.unshift(entry);
+   save();
+   renderInfusionFeature(p);
+   showToast('Đã lưu mẫu thuốc: '+label);
+  };
+ } else {
+  const updateRate=(val)=>{
+   d.rate=Math.max(0,Math.round(val*10)/10);
+   save();
+   renderInfusionFeature(p);
+  };
+  $('infRateVal').addEventListener('change',()=>updateRate(Number($('infRateVal').value)||0));
+  $('infRateMinus').onclick=()=>updateRate((Number(d.rate)||0)-0.1);
+  $('infRatePlus').onclick=()=>updateRate((Number(d.rate)||0)+0.1);
+  if($('infRateRange')){
+   $('infRateRange').addEventListener('input',e=>updateRate(Number(e.target.value)));
+  }
+ }
+}
+
+const originalSync=syncProfile;syncProfile=function(){window.__iaActiveTab=null;originalSync();restoreCalc();renderCalculations()};profileBindings();updateYear();if(state.patients.length)activeId=state.patients[0].id;renderPatients();syncProfile();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+})();</script><div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+<script id="furry-gaze-bridge">
+(function () {
+  if (window.parent === window) return;
+  let lastSent = 0;
+  function sendPointer(x, y, active) {
+    const now = performance.now();
+    if (active && now - lastSent < 16) return;
+    lastSent = now;
+    try {
+      window.parent.postMessage({
+        type: 'furry-gaze-pointer',
+        clientX: x,
+        clientY: y,
+        active: active
+      }, '*');
+    } catch (_) {}
+  }
+  window.addEventListener('mousemove', function (e) { sendPointer(e.clientX, e.clientY, true); }, { passive: true });
+  window.addEventListener('pointermove', function (e) { sendPointer(e.clientX, e.clientY, true); }, { passive: true });
+  window.addEventListener('touchstart', function (e) {
+    if (e.touches && e.touches[0]) sendPointer(e.touches[0].clientX, e.touches[0].clientY, true);
+  }, { passive: true });
+  window.addEventListener('touchmove', function (e) {
+    if (e.touches && e.touches[0]) sendPointer(e.touches[0].clientX, e.touches[0].clientY, true);
+  }, { passive: true });
+  document.addEventListener('mouseleave', function () { sendPointer(0, 0, false); }, { passive: true });
+})();
+</script>
+
+<script id="studio-glass-sync">
+(function () {
+  function applyGlassVars(vars) {
+    if (!vars) return;
+    const st = document.documentElement.style;
+    if (vars.hi) st.setProperty('--gem-hi', vars.hi);
+    if (vars.mid) st.setProperty('--gem-mid', vars.mid);
+    if (vars.sh) st.setProperty('--gem-sh', vars.sh);
+    if (vars.hiRgb) st.setProperty('--gem-hi-rgb', vars.hiRgb);
+    if (vars.midRgb) st.setProperty('--gem-mid-rgb', vars.midRgb);
+    if (vars.shRgb) st.setProperty('--gem-sh-rgb', vars.shRgb);
+  }
+  window.addEventListener('message', function (e) {
+    if (e.data && e.data.type === 'drdtt-gem-theme') {
+      applyGlassVars(e.data.vars);
+    }
+  });
+  try {
+    if (window.parent && window.parent !== window && window.parent.document) {
+      const pSt = getComputedStyle(window.parent.document.documentElement);
+      applyGlassVars({
+        hi: pSt.getPropertyValue('--gem-hi').trim(),
+        mid: pSt.getPropertyValue('--gem-mid').trim(),
+        sh: pSt.getPropertyValue('--gem-sh').trim(),
+        hiRgb: pSt.getPropertyValue('--gem-hi-rgb').trim(),
+        midRgb: pSt.getPropertyValue('--gem-mid-rgb').trim(),
+        shRgb: pSt.getPropertyValue('--gem-sh-rgb').trim(),
+      });
+    }
+  } catch (_) {}
+})();
+</script>
+
+
+<script id="drdtt-json-bridge">
+(function () {
+  window.addEventListener('message', function (e) {
+    if (!e.data || e.data.type !== 'drdtt-import-json') return;
+    const { appId, payload } = e.data;
+    try {
+      if (appId === 'iasupport') {
+        if (!Array.isArray(payload.patients) || !Number.isInteger(payload.year)) {
+          throw new Error('File JSON iASupport cần có trường "year" (số nguyên) và "patients" (mảng).');
+        }
+        localStorage.setItem('iasupportdrdtd_v1', JSON.stringify(payload));
+        window.parent.postMessage({ type: 'drdtt-json-result', appId, ok: true, msg: 'Đã nhập ' + payload.patients.length + ' hồ sơ bệnh nhân vào iASupport!' }, '*');
+        location.reload();
+      } else if (appId === 'todieutri') {
+        const d = payload.libraries || payload;
+        const groups = ['symptoms', 'diagnosis', 'orders', 'medications', 'notes'];
+        let existing = {};
+        try { existing = JSON.parse(localStorage.getItem('ttd_library_v4') || '{}'); } catch (_) {}
+        if (payload.group && Array.isArray(payload.data)) {
+          existing[payload.group] = payload.data;
+        } else {
+          for (const g of groups) {
+            if (Array.isArray(d[g])) existing[g] = d[g];
+          }
+        }
+        localStorage.setItem('ttd_library_v4', JSON.stringify(existing));
+        window.parent.postMessage({ type: 'drdtt-json-result', appId, ok: true, msg: 'Đã cập nhật thư viện từ khóa JSON cho Trích xuất tờ điều trị!' }, '*');
+        location.reload();
+      } else if (appId === 'mukbang') {
+        const rows = Array.isArray(payload) ? payload : (Array.isArray(payload.items) ? payload.items : null);
+        if (!rows) throw new Error('File JSON Mukbang cần có mảng "items" danh sách món ăn.');
+        localStorage.setItem('mukbang-local-menu-v1', JSON.stringify(rows));
+        window.parent.postMessage({ type: 'drdtt-json-result', appId, ok: true, msg: 'Đã nhập ' + rows.length + ' món ăn vào thực đơn Mukbang!' }, '*');
+        location.reload();
+      } else if (appId === 'iv-rate') {
+        if (typeof payload !== 'object' || payload === null) throw new Error('Dữ liệu JSON IV Rate không hợp lệ.');
+        localStorage.setItem('iv_rate_converter_v1', JSON.stringify(payload));
+        window.parent.postMessage({ type: 'drdtt-json-result', appId, ok: true, msg: 'Đã khôi phục cấu hình truyền dịch cho IV Rate Converter!' }, '*');
+        location.reload();
+      }
+    } catch (err) {
+      window.parent.postMessage({ type: 'drdtt-json-result', appId, ok: false, msg: err && err.message ? err.message : 'Tệp JSON không hợp lệ.' }, '*');
+    }
+  });
+})();
+</script>
+
+</body></html>

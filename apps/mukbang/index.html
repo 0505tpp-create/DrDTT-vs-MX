@@ -1,0 +1,888 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#7f1d1d" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Mukbang" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <title>Mukbang — Em ăn gì cũng được</title>
+  <style>
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+*{box-sizing:border-box}body{margin:0;background:#f5f4ef;color:#293a31;font-family:'DM Sans',sans-serif}.app{max-width:1000px;margin:auto;min-height:100vh;background:#fbfaf7}header{background:#243b32;color:white;padding:27px clamp(18px,5vw,45px)}header>small,.intro small{letter-spacing:2px;color:#d6c39d;font-size:10px}.brand{display:flex;align-items:center;gap:14px;margin-top:25px}.brand>svg{width:45px;height:45px;border:1px solid #bca678;border-radius:50%;padding:10px;color:#d6c39d}.brand h1{font:600 39px 'Playfair Display';margin:0}.brand span{letter-spacing:5px;color:#d6c39d;font-size:12px}.brand+p{font-size:13px;color:#d9dfd8}nav{display:flex;gap:8px;padding:12px 20px;background:white;position:sticky;top:0;border-bottom:1px solid #e9e6dd;z-index:3}button,.link{border:0;border-radius:9px;padding:10px 13px;cursor:pointer;font:600 13px inherit;display:inline-flex;align-items:center;gap:7px;color:#405047;background:#f0efe9}nav button{background:transparent}nav button.active,.primary{background:#263f35;color:white}.primary{padding:11px 15px}.notice{margin:12px;padding:10px;background:#edf3ec;border-radius:8px;font-size:12px}main{padding:25px clamp(15px,4vw,38px) 40px}.intro{text-align:center;padding:10px 0 20px}.intro small{color:#a48750}.intro h2,h2{font:600 28px 'Playfair Display';margin:8px 0}.intro p{font-size:13px;color:#81877f}.search{display:flex;gap:9px;align-items:center;background:white;border:1px solid #e6e2d9;border-radius:9px;padding:10px}.search input{border:0;outline:0;flex:1}.chips{display:flex;gap:7px;overflow:auto;padding:14px 0}.chips button{white-space:nowrap;border:1px solid #e9e5dc}.chips button.active{background:#263f35;color:white}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.dish,.box{background:white;border:1px solid #eae7df;border-radius:12px;padding:13px;margin-bottom:10px}.dish{padding:0;overflow:hidden}.dish>img,.placeholder{width:100%;height:165px;object-fit:cover;background:#efeee8}.placeholder{display:grid;place-items:center;color:#aaa}.dish>div{padding:12px}.dish small,.row small{font-size:11px;color:#998766}.dish h3{font:600 17px 'Playfair Display';margin:6px 0}.dish p{font-size:12px;color:#858b83}.dish b{color:#a27d43}.heading,.user,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.heading h2{font-size:24px}.login{max-width:420px;margin:25px auto}.login label,.modal label{display:block;font-size:12px;font-weight:600;margin:12px 0}.login input,.modal input:not([type=checkbox]),.modal textarea{display:block;width:100%;padding:11px;border:1px solid #e1ded5;border-radius:8px;margin-top:5px;font:inherit}.login button{width:100%;justify-content:center}.row{justify-content:flex-start}.thumb{width:54px;height:54px;background:#eee;border-radius:8px;overflow:hidden}.thumb img{width:100%;height:100%;object-fit:cover}.grow{flex:1}.grow small{display:block;margin-top:4px}.qr{text-align:center}.qr .box{max-width:350px;margin:20px auto;padding:22px}.qr img{width:230px;height:230px;display:block;margin:15px auto}.qr small{display:block;color:#888;margin-top:13px}.link{text-decoration:none;justify-content:center}.overlay{position:fixed;inset:0;background:#0009;z-index:9;display:grid;place-items:center;padding:15px}.modal{background:#fbfaf7;padding:20px;border-radius:14px;width:min(100%,460px);max-height:95vh;overflow:auto}.modal .heading{margin-bottom:10px}.preview{width:130px;height:100px;object-fit:cover;border-radius:8px}.check{display:flex!important;align-items:center;gap:8px}.check input{width:auto!important}.modal button.primary{width:100%;justify-content:center}.empty{text-align:center;padding:35px;color:#888}footer{text-align:center;padding:25px;color:#999;font-size:11px;border-top:1px solid #eee}.qr h2{margin:15px}.spin{animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}.setup{max-width:550px;margin:10vh auto;padding:25px;background:white;border-radius:14px}@media(max-width:650px){.grid{grid-template-columns:repeat(2,1fr);gap:10px}.dish>img,.placeholder{height:130px}.dish h3{font-size:15px}nav{justify-content:space-around}}@media(min-width:850px){.grid{grid-template-columns:repeat(4,1fr)}}
+
+.connection{padding:9px 16px;text-align:center;font-size:12px;font-weight:600}.connection.online{background:#e8f1e8;color:#315b3d}.connection.offline{background:#fff1d9;color:#855b1a}.brand span{letter-spacing:2px;font-size:10px}.brand h1{font-size:34px}@media(max-width:420px){.brand h1{font-size:29px}.brand span{letter-spacing:1px;font-size:9px}}
+.signal-box{max-width:520px;margin:10px auto 35px;padding:22px;background:white;border:1px solid #e9e5dc;border-radius:16px;box-shadow:0 8px 28px #263f350d}.signal-box>label{display:block;font-size:13px;font-weight:700;margin-bottom:8px}.signal-box select{width:100%;padding:13px;border:1px solid #e1ded5;border-radius:9px;background:#fff;font:inherit;color:#293a31}.signal-button{width:100%;justify-content:center;margin-top:14px;padding:14px}.signal-button:disabled{opacity:.45;cursor:not-allowed}.signal-result{margin-top:22px;padding:22px 14px;text-align:center;border-radius:13px;background:linear-gradient(145deg,#f7f1e5,#f0eee6);border:1px solid #e6dcc7}.signal-result .sparkle{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;margin:0 auto 10px;background:#263f35;color:#e6d2a7}.signal-result>small{font-size:10px;letter-spacing:2px;color:#a08049}.signal-result img{display:block;width:min(100%,250px);height:175px;object-fit:cover;border-radius:10px;margin:14px auto}.signal-result h3{font:600 25px 'Playfair Display';margin:10px 0 5px}.signal-result span{display:block;color:#8d806b;font-size:12px}.signal-result b{display:block;color:#a27d43;font-size:19px;margin:10px}.signal-result p{font-size:13px;color:#727970}.signal-result button{margin-top:8px}.box form label{display:block;font-size:12px;font-weight:600;margin:12px 0}.box form input{display:block;width:100%;padding:11px;border:1px solid #e1ded5;border-radius:8px;margin-top:5px;font:inherit}.box form button{margin-top:8px}.file-action{display:flex;align-items:center;gap:8px;margin-top:14px;padding:12px;border:1px dashed #b8b4a9;border-radius:9px;cursor:pointer;font-size:13px;font-weight:600}.file-action input{display:none}.backup p,.box p{font-size:12px;color:#7c837b;line-height:1.6}.box hr{border:0;border-top:1px solid #eee;margin:18px 0}.intro h2 svg{vertical-align:middle;color:#a27d43}
+
+  </style>
+
+<style id="ember-glass-theme">
+
+  :root {
+    --ember-void: #050302;
+    --ember-glass: rgba(12, 14, 20, 0.54);
+    --ember-glass-strong: rgba(12, 14, 20, 0.68);
+    --ember-glass-soft: rgba(var(--gem-hi-rgb, 224, 36, 60), 0.08);
+    --ember-glass-hover: rgba(var(--gem-mid-rgb, 155, 17, 30), 0.24);
+    --ember-border: rgba(var(--gem-hi-rgb, 224, 36, 60), 0.30);
+    --ember-border-bright: rgba(var(--gem-hi-rgb, 224, 36, 60), 0.58);
+    --ember-gold: var(--gem-hi, #E0243C);
+    --ember-orange: var(--gem-mid, #9B111E);
+    --ember-deep: var(--gem-sh, #4A040C);
+    --ember-ink: #f8fafc;
+    --ember-muted: rgba(241, 245, 249, 0.82);
+    --ember-dim: rgba(226, 232, 240, 0.64);
+    --ember-shadow: 0 12px 36px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(var(--gem-hi-rgb, 224, 36, 60), 0.16);
+  }
+  html, body {
+    background: transparent !important;
+    background-color: transparent !important;
+    color: var(--ember-ink) !important;
+    color-scheme: dark;
+  }
+  ::-webkit-scrollbar { width: 7px; height: 7px; }
+  ::-webkit-scrollbar-track { background: rgba(var(--gem-sh-rgb, 10, 6, 10), 0.25); }
+  ::-webkit-scrollbar-thumb { background: rgba(var(--gem-hi-rgb, 224, 36, 60), 0.32); border-radius: 999px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(var(--gem-mid-rgb, 155, 17, 30), 0.62); }
+
+  .app {
+    background: transparent !important;
+  }
+  header {
+    background: linear-gradient(135deg, rgba(var(--gem-sh-rgb, 24, 8, 12), 0.58), rgba(var(--gem-sh-rgb, 74, 4, 12), 0.46)) !important;
+    backdrop-filter: blur(16px) saturate(150%) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(150%) !important;
+    border-bottom: 1px solid var(--ember-border) !important;
+    border-radius: 0 0 20px 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  }
+  header > small, .intro small, .brand span, .dish small, .row small, .signal-result > small {
+    color: #f8fafc !important;
+  }
+  .brand > svg {
+    border-color: rgba(var(--gem-hi-rgb, 224, 36, 60), 0.55) !important;
+    color: #f8fafc !important;
+    background: rgba(var(--gem-mid-rgb, 155, 17, 30), 0.18);
+  }
+  nav {
+    background: rgba(var(--gem-sh-rgb, 16, 8, 12), 0.52) !important;
+    backdrop-filter: blur(14px) saturate(145%) !important;
+    -webkit-backdrop-filter: blur(14px) saturate(145%) !important;
+    border-bottom: 1px solid var(--ember-border) !important;
+  }
+  button, .link {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgba(var(--gem-hi-rgb, 224, 36, 60), 0.24) !important;
+    color: #f8fafc !important;
+  }
+  button:hover, .link:hover {
+    background: rgba(var(--gem-mid-rgb, 155, 17, 30), 0.24) !important;
+    border-color: var(--gem-hi, #E0243C) !important;
+    color: var(--ember-ink) !important;
+  }
+  nav button.active, .primary, .chips button.active {
+    background: linear-gradient(135deg, var(--gem-mid, #9B111E), var(--gem-sh, #4A040C)) !important;
+    border-color: #f8fafc !important;
+    color: var(--ember-ink) !important;
+    box-shadow: 0 4px 16px rgba(var(--gem-mid-rgb, 155, 17, 30), 0.35);
+  }
+  .dish, .box, .search, .signal-box, .signal-result, .notice {
+    background: var(--ember-glass) !important;
+    backdrop-filter: blur(14px) saturate(145%) !important;
+    -webkit-backdrop-filter: blur(14px) saturate(145%) !important;
+    border: 1px solid var(--ember-border) !important;
+    box-shadow: var(--ember-shadow) !important;
+    color: var(--ember-ink) !important;
+  }
+  .signal-result {
+    background: linear-gradient(145deg, rgba(var(--gem-sh-rgb, 74, 4, 12), 0.42), rgba(var(--gem-sh-rgb, 18, 8, 12), 0.56)) !important;
+    border-color: rgba(var(--gem-hi-rgb, 224, 36, 60), 0.45) !important;
+  }
+  .signal-result .sparkle {
+    background: linear-gradient(135deg, var(--gem-mid, #9B111E), var(--gem-hi, #E0243C)) !important;
+    color: #1c0a04 !important;
+  }
+  .dish h3, .heading h2, .intro h2, h2, h3 {
+    color: var(--ember-ink) !important;
+  }
+  .dish p, .intro p, .backup p, .box p, .signal-result p {
+    color: var(--ember-muted) !important;
+  }
+  .dish b, .signal-result b, .intro h2 svg {
+    color: #f8fafc !important;
+  }
+  .placeholder, .thumb {
+    background: rgba(255, 255, 255, 0.06) !important;
+    color: var(--ember-muted) !important;
+  }
+  .search input, .login input, .modal input:not([type=checkbox]), .modal textarea, .box form input {
+    background: rgba(var(--gem-sh-rgb, 10, 6, 10), 0.48) !important;
+    border: 1px solid rgba(var(--gem-hi-rgb, 224, 36, 60), 0.28) !important;
+    color: var(--ember-ink) !important;
+  }
+  .overlay {
+    background: rgba(5, 3, 2, 0.72) !important;
+    backdrop-filter: blur(8px) !important;
+  }
+  .modal {
+    background: rgba(var(--gem-sh-rgb, 20, 8, 12), 0.84) !important;
+    backdrop-filter: blur(18px) saturate(150%) !important;
+    border: 1px solid var(--ember-border-bright) !important;
+    color: var(--ember-ink) !important;
+  }
+  .file-action {
+    border-color: rgba(var(--gem-hi-rgb, 224, 36, 60), 0.45) !important;
+    background: rgba(var(--gem-mid-rgb, 155, 17, 30), 0.12) !important;
+    color: #f8fafc !important;
+  }
+
+  /* Unified High-Contrast Typography + Subtle Character Edition Signature Accents */
+  body, p, span, div, label, li, td, th, input, textarea, select,
+  h1, h2, h3, h4, strong, b, small, .muted, .foot, .section-head h2, .result-title h3, .field-heading {
+    color: #f8fafc !important;
+  }
+  small, .muted, .foot, .brand span, header > small, .intro small, .dish small, .row small {
+    color: rgba(226, 232, 240, 0.82) !important;
+  }
+  input::placeholder, textarea::placeholder {
+    color: rgba(203, 213, 225, 0.58) !important;
+  }
+  /* Keep signature character edition color on borders, active tabs, primary buttons, badges & subtle edge glow */
+  .topbar, header {
+    border-bottom: 1px solid rgba(var(--gem-hi-rgb, 224, 36, 60), 0.45) !important;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.42), inset 0 -1px 0 rgba(var(--gem-hi-rgb, 224, 36, 60), 0.25) !important;
+  }
+  .panel, .card, .result-card, .quick-add-box, .library-table-wrap, .dropzone, .image-wrap, .box {
+    background: rgba(12, 14, 20, 0.54) !important;
+    border: 1px solid rgba(var(--gem-hi-rgb, 224, 36, 60), 0.34) !important;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(var(--gem-hi-rgb, 224, 36, 60), 0.22) !important;
+  }
+  .btn-primary, .lib-tab.active, .tab.active, .pill.active, .bchip.active, .preset-btn.active {
+    background: linear-gradient(145deg, rgba(var(--gem-hi-rgb, 224, 36, 60), 0.82), rgba(var(--gem-mid-rgb, 155, 17, 30), 0.88)) !important;
+    border: 1px solid rgba(255, 255, 255, 0.32) !important;
+    color: #ffffff !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+  }
+  .step, .badge, .unit-tag, .bmi-pill {
+    background: rgba(var(--gem-mid-rgb, 155, 17, 30), 0.36) !important;
+    border: 1px solid rgba(var(--gem-hi-rgb, 224, 36, 60), 0.52) !important;
+    color: #f8fafc !important;
+  }
+  input:focus, textarea:focus, select:focus {
+    border-color: var(--gem-hi, #E0243C) !important;
+    box-shadow: 0 0 0 2px rgba(var(--gem-hi-rgb, 224, 36, 60), 0.26) !important;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(var(--gem-hi-rgb, 224, 36, 60), 0.45) !important;
+  }
+
+  /* Fix all remaining light/white surfaces so white text is always crisp & easy to read */
+  nav, .search, .dish, .box, .setup, .signal-box, .signal-box select,
+  .modal, .row, .card, button, .link {
+    background: rgba(14, 17, 24, 0.68) !important;
+    border-color: rgba(var(--gem-hi-rgb, 224, 36, 60), 0.30) !important;
+    color: #f8fafc !important;
+  }
+  .dish > img, .placeholder {
+    background: rgba(20, 24, 34, 0.62) !important;
+    color: rgba(226, 232, 240, 0.82) !important;
+  }
+  .notice, .connection.online {
+    background: rgba(6, 95, 70, 0.36) !important;
+    border: 1px solid rgba(52, 211, 153, 0.50) !important;
+    color: #d1fae5 !important;
+  }
+  .connection.offline {
+    background: rgba(180, 83, 9, 0.34) !important;
+    border: 1px solid rgba(251, 191, 36, 0.55) !important;
+    color: #fef3c7 !important;
+  }
+  .signal-box select, input, textarea, select {
+    background: rgba(10, 12, 18, 0.82) !important;
+    border: 1px solid rgba(var(--gem-hi-rgb, 224, 36, 60), 0.34) !important;
+    color: #f8fafc !important;
+  }
+  select option {
+    background: #111520 !important;
+    color: #f8fafc !important;
+  }
+  button.primary, button.active, nav button.active {
+    background: linear-gradient(145deg, rgba(var(--gem-hi-rgb, 224, 36, 60), 0.82), rgba(var(--gem-mid-rgb, 155, 17, 30), 0.88)) !important;
+    border-color: rgba(255, 255, 255, 0.32) !important;
+    color: #ffffff !important;
+  }
+</style>
+
+</head>
+<body>
+  <div id="root"></div>
+  <script>
+  (() => {
+    const KEY = 'mukbang-local-menu-v1';
+    const ROLE = 'mukbang-local-role-v1';
+    const PIN = 'mukbang-local-pin-v1';
+
+    const ICONS = {
+      Utensils: '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>',
+      Plus: '<path d="M5 12h14"/><path d="M12 5v14"/>',
+      Search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+      Edit2: '<path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>',
+      Trash2: '<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/>',
+      Download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>',
+      Upload: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/>',
+      Store: '<path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/><path d="M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7"/>',
+      Sparkles: '<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/>',
+      Shuffle: '<path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"/><path d="m18 2 4 4-4 4"/><path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2"/><path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"/><path d="m18 14 4 4-4 4"/>',
+      Lock: '<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+      Unlock: '<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/>',
+      Database: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/>',
+      RefreshCw: '<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>'
+    };
+
+    function icon(name, size = 20) {
+      return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ''}</svg>`;
+    }
+
+    function esc(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    const money = n => Number(n || 0).toLocaleString('vi-VN') + 'đ';
+    const readItems = () => {
+      try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { return []; }
+    };
+
+    const state = {
+      items: readItems(),
+      role: localStorage.getItem(ROLE) || '',
+      tab: 'menu',
+      search: '',
+      cat: 'Tất cả',
+      msg: '',
+      modal: false,
+      edit: null,
+      form: { name: '', price: '', category: 'Món chính', description: '', is_available: true, image_url: '' },
+      pin: '',
+      pin2: '',
+      unlocked: false,
+      signalCat: '',
+      signal: null
+    };
+
+    let noteTimer = null;
+    function note(text) {
+      state.msg = text;
+      window.clearTimeout(noteTimer);
+      noteTimer = window.setTimeout(() => {
+        state.msg = '';
+        render();
+      }, 5000);
+      render();
+    }
+
+    function saveRows(rows) {
+      state.items = rows;
+      localStorage.setItem(KEY, JSON.stringify(rows));
+    }
+
+    function getCategories() {
+      return [...new Set(state.items.map(x => x.category).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'vi'));
+    }
+
+    function openEditor(x = null) {
+      const categories = getCategories();
+      state.edit = x;
+      state.form = x
+        ? { ...x, price: String(x.price) }
+        : { name: '', price: '', category: categories[0] || 'Món chính', description: '', is_available: true, image_url: '' };
+      state.modal = true;
+      render();
+    }
+
+    function saveDish(e) {
+      e.preventDefault();
+      const row = {
+        ...state.form,
+        id: state.edit?.id || (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2)),
+        name: state.form.name.trim(),
+        price: Number(state.form.price),
+        category: state.form.category.trim() || 'Món ăn',
+        description: state.form.description.trim(),
+        is_available: Boolean(state.form.is_available)
+      };
+      const rows = state.edit ? state.items.map(x => x.id === state.edit.id ? row : x) : [row, ...state.items];
+      saveRows(rows);
+      state.modal = false;
+      note('Đã lưu món ăn trên thiết bị này. Hãy xuất dữ liệu để cập nhật các thiết bị khác.');
+    }
+
+    function deleteDish(id) {
+      const x = state.items.find(item => item.id === id);
+      if (!x) return;
+      if (confirm(`Xóa món “${x.name}”?`)) {
+        saveRows(state.items.filter(y => y.id !== x.id));
+        note('Đã xóa món trên thiết bị này.');
+      }
+    }
+
+    function exportData() {
+      const payload = {
+        app: 'Mukbang Em ăn gì cũng được',
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        items: state.items
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'mukbang-menu-' + new Date().toISOString().slice(0, 10) + '.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      note('Đã xuất tệp menu. Gửi tệp này sang các thiết bị chỉ xem.');
+    }
+
+    function importData(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          if (!Array.isArray(data.items)) throw new Error('Tệp không đúng định dạng menu Mukbang');
+          if (!confirm(`Nhập ${data.items.length} món? Menu hiện tại trên thiết bị này sẽ được thay thế.`)) return;
+          saveRows(data.items);
+          if (state.role !== 'admin') {
+            localStorage.setItem(ROLE, 'viewer');
+            state.role = 'viewer';
+            state.unlocked = false;
+          }
+          note(`Đã nhập ${data.items.length} món trên thiết bị này.`);
+        } catch (err) {
+          note(err.message || 'Không đọc được tệp menu.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function chooseSignal() {
+      const pool = state.items.filter(x => x.is_available && (state.signalCat === 'Tất cả' || x.category === state.signalCat));
+      if (!pool.length) {
+        state.signal = null;
+        note('Danh mục này chưa có món đang bán.');
+        return;
+      }
+      let pick = pool[Math.floor(Math.random() * pool.length)];
+      if (pool.length > 1 && state.signal?.id === pick.id) {
+        const other = pool.filter(x => x.id !== pick.id);
+        pick = other[Math.floor(Math.random() * other.length)];
+      }
+      state.signal = pick;
+      render();
+    }
+
+    function setupAdmin(e) {
+      e.preventDefault();
+      if (state.pin.length < 4) {
+        note('Mã PIN cần ít nhất 4 ký tự.');
+        return;
+      }
+      if (state.pin !== state.pin2) {
+        note('Hai mã PIN không khớp.');
+        return;
+      }
+      localStorage.setItem(PIN, state.pin);
+      localStorage.setItem(ROLE, 'admin');
+      state.role = 'admin';
+      state.unlocked = true;
+      state.pin = '';
+      state.pin2 = '';
+      note('Đã thiết lập thiết bị này làm thiết bị quản trị.');
+    }
+
+    function unlockAdmin(e) {
+      e.preventDefault();
+      if (state.pin === localStorage.getItem(PIN)) {
+        state.unlocked = true;
+        state.pin = '';
+        render();
+      } else {
+        note('Mã PIN không đúng.');
+      }
+    }
+
+    function render() {
+      const root = document.getElementById('root');
+      const activeEl = document.activeElement;
+      const focusId = activeEl && activeEl.id ? activeEl.id : null;
+      const selStart = activeEl && typeof activeEl.selectionStart === 'number' ? activeEl.selectionStart : null;
+
+      const categories = getCategories();
+      const shown = state.items.filter(x =>
+        x.is_available &&
+        (state.cat === 'Tất cả' || x.category === state.cat) &&
+        (`${x.name} ${x.description} ${x.category}`).toLowerCase().includes(state.search.toLowerCase())
+      );
+      const admin = state.role === 'admin' && state.unlocked;
+
+      let mainHtml = '';
+      if (state.tab === 'menu') {
+        const chipsHtml = ['Tất cả', ...categories].map(c =>
+          `<button type="button" class="${state.cat === c ? 'active' : ''}" data-cat="${esc(c)}">${esc(c)}</button>`
+        ).join('');
+
+        const gridHtml = shown.length
+          ? `<div class="grid">${shown.map(x => `
+              <article class="dish">
+                ${x.image_url ? `<img src="${esc(x.image_url)}" alt="${esc(x.name)}"/>` : `<div class="placeholder">${icon('Utensils', 24)}</div>`}
+                <div>
+                  <small>${esc(x.category)}</small>
+                  <h3>${esc(x.name)}</h3>
+                  <p>${esc(x.description)}</p>
+                  <b>${money(x.price)}</b>
+                </div>
+              </article>
+            `).join('')}</div>`
+          : `<div class="empty">Chưa có món ăn trong thực đơn.</div>`;
+
+        mainHtml = `
+          <main>
+            <div class="intro">
+              <small>OUR MENU</small>
+              <h2>Khám phá thực đơn</h2>
+              <p>Những món ngon dành riêng cho bạn</p>
+            </div>
+            <div class="search">
+              ${icon('Search', 18)}
+              <input id="menuSearchInput" placeholder="Tìm món ăn..." value="${esc(state.search)}" />
+            </div>
+            <div class="chips">${chipsHtml}</div>
+            ${gridHtml}
+          </main>
+        `;
+      } else if (state.tab === 'signal') {
+        const canSignal = Boolean(state.signalCat && state.items.some(x => x.is_available && (state.signalCat === 'Tất cả' || x.category === state.signalCat)));
+        const catOptions = categories.map(c => `<option value="${esc(c)}" ${state.signalCat === c ? 'selected' : ''}>${esc(c)}</option>`).join('');
+        const signalResultHtml = state.signal ? `
+          <div class="signal-result">
+            <div class="sparkle">${icon('Sparkles', 20)}</div>
+            <small>VŨ TRỤ ĐÃ CHỌN</small>
+            ${state.signal.image_url ? `<img src="${esc(state.signal.image_url)}" alt="${esc(state.signal.name)}"/>` : ''}
+            <h3>${esc(state.signal.name)}</h3>
+            <span>${esc(state.signal.category)}</span>
+            <b>${money(state.signal.price)}</b>
+            ${state.signal.description ? `<p>${esc(state.signal.description)}</p>` : ''}
+            <button type="button" id="signalAgainBtn">${icon('RefreshCw', 15)} Chọn món khác</button>
+          </div>
+        ` : '';
+
+        mainHtml = `
+          <main>
+            <div class="intro">
+              <small>A LITTLE MAGIC FOR YOUR MEAL</small>
+              <h2>${icon('Sparkles', 22)} Tín hiệu vũ trụ</h2>
+              <p>Để vũ trụ chọn giúp bạn hôm nay ăn gì nhé!</p>
+            </div>
+            <section class="signal-box">
+              <label>Chọn danh mục món ăn</label>
+              <select id="signalCatSelect">
+                <option value="" ${state.signalCat === '' ? 'selected' : ''}>-- Chọn danh mục --</option>
+                <option value="Tất cả" ${state.signalCat === 'Tất cả' ? 'selected' : ''}>Tất cả danh mục</option>
+                ${catOptions}
+              </select>
+              <button type="button" id="chooseSignalBtn" class="primary signal-button" ${canSignal ? '' : 'disabled'}>
+                ${icon('Shuffle', 18)} Nhận tín hiệu vũ trụ
+              </button>
+              ${signalResultHtml}
+            </section>
+          </main>
+        `;
+      } else if (state.tab === 'admin') {
+        let adminBody = '';
+        if (!state.role) {
+          adminBody = `
+            <div class="box">
+              <h3>Thiết lập thiết bị</h3>
+              <p>Chọn thiết bị này làm thiết bị quản trị bằng cách tạo mã PIN. Các thiết bị khác nên nhập tệp menu và dùng chế độ chỉ xem.</p>
+              <form id="setupAdminForm">
+                <label>Mã PIN quản trị (ít nhất 4 ký tự)
+                  <input id="setupPin1" type="password" inputmode="numeric" value="${esc(state.pin)}" required />
+                </label>
+                <label>Nhập lại mã PIN
+                  <input id="setupPin2" type="password" inputmode="numeric" value="${esc(state.pin2)}" required />
+                </label>
+                <button type="submit" class="primary">Thiết lập quản trị trên máy này</button>
+              </form>
+              <hr />
+              <label class="file-action">${icon('Upload', 17)} Nhập tệp menu (thiết bị chỉ xem)
+                <input type="file" id="importFileInput" accept="application/json,.json" />
+              </label>
+            </div>
+          `;
+        } else if (state.role === 'viewer') {
+          adminBody = `
+            <div class="box">
+              <h3>${icon('Lock', 17)} Thiết bị chỉ xem</h3>
+              <p>Thiết bị này không có quyền chỉnh sửa menu.</p>
+              <label class="file-action">${icon('Upload', 17)} Cập nhật menu từ tệp mới
+                <input type="file" id="importFileInput" accept="application/json,.json" />
+              </label>
+            </div>
+          `;
+        } else if (!state.unlocked) {
+          adminBody = `
+            <form id="unlockAdminForm" class="box login">
+              <h3>Mở khóa quản trị</h3>
+              <label>Mã PIN
+                <input id="unlockPinInput" type="password" inputmode="numeric" value="${esc(state.pin)}" required />
+              </label>
+              <button type="submit" class="primary">${icon('Unlock', 16)} Mở khóa</button>
+            </form>
+          `;
+        } else {
+          const rowsHtml = state.items.map(x => `
+            <div class="box row">
+              <div class="thumb">${x.image_url ? `<img src="${esc(x.image_url)}" alt=""/>` : ''}</div>
+              <div class="grow">
+                <b>${esc(x.name)}</b>
+                <small>${esc(x.category)} · ${money(x.price)} · ${x.is_available ? 'Đang bán' : 'Đã ẩn'}</small>
+              </div>
+              <button type="button" data-edit="${esc(x.id)}" title="Sửa">${icon('Edit2', 16)}</button>
+              <button type="button" data-del="${esc(x.id)}" title="Xóa">${icon('Trash2', 16)}</button>
+            </div>
+          `).join('');
+
+          adminBody = `
+            <div class="box user">
+              <b>${icon('Unlock', 16)} Thiết bị quản trị đã mở khóa</b>
+              <button type="button" id="lockAdminBtn">Khóa</button>
+            </div>
+            <div class="box backup">
+              <h3>${icon('Database', 17)} Sao lưu và chuyển menu</h3>
+              <p>Xuất tệp JSON rồi gửi qua AirDrop, Tin nhắn hoặc Files đến các thiết bị chỉ xem. Hình ảnh món ăn được đóng gói cùng dữ liệu.</p>
+              <button type="button" id="exportDataBtn" class="primary">${icon('Download', 16)} Xuất toàn bộ menu</button>
+              <label class="file-action">${icon('Upload', 17)} Khôi phục menu từ tệp
+                <input type="file" id="importFileInput" accept="application/json,.json" />
+              </label>
+            </div>
+            <div class="box">
+              <b>${state.items.length} món trong menu</b>
+              <p>Danh mục hiện có: ${esc(categories.join(', ') || 'Chưa có')}</p>
+            </div>
+            ${rowsHtml}
+          `;
+        }
+
+        mainHtml = `
+          <main>
+            <div class="heading">
+              <h2>Quản lý thực đơn</h2>
+              ${admin ? `<button type="button" id="addDishBtn" class="primary">${icon('Plus', 16)} Thêm món</button>` : ''}
+            </div>
+            ${adminBody}
+          </main>
+        `;
+      }
+
+      const modalHtml = state.modal ? `
+        <div class="overlay" id="dishModalOverlay">
+          <form class="modal" id="dishForm">
+            <div class="heading">
+              <h2>${state.edit ? 'Sửa món' : 'Thêm món'}</h2>
+              <button type="button" id="closeDishModalBtn">✕</button>
+            </div>
+            <label>Tên món *
+              <input id="dishNameInput" required value="${esc(state.form.name)}" />
+            </label>
+            <label>Giá (VNĐ) *
+              <input id="dishPriceInput" required type="number" min="0" value="${esc(state.form.price)}" />
+            </label>
+            <label>Danh mục
+              <input id="dishCatInput" list="categories" value="${esc(state.form.category)}" />
+              <datalist id="categories">${categories.map(c => `<option value="${esc(c)}"></option>`).join('')}</datalist>
+            </label>
+            <label>Mô tả
+              <textarea id="dishDescInput">${esc(state.form.description)}</textarea>
+            </label>
+            <label>Ảnh món ăn
+              <input id="dishImageInput" type="file" accept="image/jpeg,image/png,image/webp" />
+            </label>
+            ${state.form.image_url ? `<img class="preview" src="${esc(state.form.image_url)}" alt="Preview"/>` : ''}
+            <label class="check">
+              <input id="dishAvailInput" type="checkbox" ${state.form.is_available ? 'checked' : ''} /> Hiển thị cho khách
+            </label>
+            <button type="submit" class="primary">Lưu món ăn</button>
+          </form>
+        </div>
+      ` : '';
+
+      root.innerHTML = `
+        <div class="app">
+          <header>
+            <small>RESTAURANT · PREMIUM DINING</small>
+            <div class="brand">
+              ${icon('Utensils', 24)}
+              <div>
+                <h1>Mukbang</h1>
+                <span>EM ĂN GÌ CŨNG ĐƯỢC</span>
+              </div>
+            </div>
+            <p>Thưởng thức trọn vị · Trải nghiệm tinh hoa</p>
+          </header>
+          <div class="connection offline">Chế độ độc lập · Dữ liệu được lưu trên thiết bị này</div>
+          <nav>
+            <button type="button" class="${state.tab === 'menu' ? 'active' : ''}" data-tab="menu">${icon('Store', 16)} Thực đơn</button>
+            <button type="button" class="${state.tab === 'signal' ? 'active' : ''}" data-tab="signal">${icon('Sparkles', 16)} Tín hiệu vũ trụ</button>
+            <button type="button" class="${state.tab === 'admin' ? 'active' : ''}" data-tab="admin">${icon('Lock', 16)} Quản trị</button>
+          </nav>
+          ${state.msg ? `<div class="notice">${esc(state.msg)}</div>` : ''}
+          ${mainHtml}
+          <footer>© ${new Date().getFullYear()} Mukbang Em ăn gì cũng được · Lưu trữ độc lập trên thiết bị</footer>
+          ${modalHtml}
+        </div>
+      `;
+
+      // Bind listeners
+      root.querySelectorAll('[data-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.tab = btn.dataset.tab;
+          render();
+        });
+      });
+
+      const searchInput = document.getElementById('menuSearchInput');
+      if (searchInput) {
+        searchInput.addEventListener('input', e => {
+          state.search = e.target.value;
+          render();
+        });
+      }
+
+      root.querySelectorAll('[data-cat]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.cat = btn.dataset.cat;
+          render();
+        });
+      });
+
+      const signalCatSelect = document.getElementById('signalCatSelect');
+      if (signalCatSelect) {
+        signalCatSelect.addEventListener('change', e => {
+          state.signalCat = e.target.value;
+          state.signal = null;
+          render();
+        });
+      }
+
+      const chooseSignalBtn = document.getElementById('chooseSignalBtn');
+      if (chooseSignalBtn) chooseSignalBtn.addEventListener('click', chooseSignal);
+      const signalAgainBtn = document.getElementById('signalAgainBtn');
+      if (signalAgainBtn) signalAgainBtn.addEventListener('click', chooseSignal);
+
+      const setupAdminForm = document.getElementById('setupAdminForm');
+      if (setupAdminForm) {
+        document.getElementById('setupPin1').addEventListener('input', e => { state.pin = e.target.value; });
+        document.getElementById('setupPin2').addEventListener('input', e => { state.pin2 = e.target.value; });
+        setupAdminForm.addEventListener('submit', setupAdmin);
+      }
+
+      const unlockAdminForm = document.getElementById('unlockAdminForm');
+      if (unlockAdminForm) {
+        document.getElementById('unlockPinInput').addEventListener('input', e => { state.pin = e.target.value; });
+        unlockAdminForm.addEventListener('submit', unlockAdmin);
+      }
+
+      const lockAdminBtn = document.getElementById('lockAdminBtn');
+      if (lockAdminBtn) lockAdminBtn.addEventListener('click', () => { state.unlocked = false; render(); });
+
+      const exportDataBtn = document.getElementById('exportDataBtn');
+      if (exportDataBtn) exportDataBtn.addEventListener('click', exportData);
+
+      const importFileInput = document.getElementById('importFileInput');
+      if (importFileInput) importFileInput.addEventListener('change', e => importData(e.target.files?.[0]));
+
+      const addDishBtn = document.getElementById('addDishBtn');
+      if (addDishBtn) addDishBtn.addEventListener('click', () => openEditor(null));
+
+      root.querySelectorAll('[data-edit]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = state.items.find(x => x.id === btn.dataset.edit);
+          if (item) openEditor(item);
+        });
+      });
+
+      root.querySelectorAll('[data-del]').forEach(btn => {
+        btn.addEventListener('click', () => deleteDish(btn.dataset.del));
+      });
+
+      const dishForm = document.getElementById('dishForm');
+      if (dishForm) {
+        document.getElementById('closeDishModalBtn').addEventListener('click', () => { state.modal = false; render(); });
+        document.getElementById('dishNameInput').addEventListener('input', e => { state.form.name = e.target.value; });
+        document.getElementById('dishPriceInput').addEventListener('input', e => { state.form.price = e.target.value; });
+        document.getElementById('dishCatInput').addEventListener('input', e => { state.form.category = e.target.value; });
+        document.getElementById('dishDescInput').addEventListener('input', e => { state.form.description = e.target.value; });
+        document.getElementById('dishAvailInput').addEventListener('change', e => { state.form.is_available = e.target.checked; });
+        document.getElementById('dishImageInput').addEventListener('change', e => {
+          const f = e.target.files?.[0];
+          if (!f) return;
+          if (f.size > 3 * 1024 * 1024) {
+            note('Ảnh tối đa 3MB để tệp sao lưu không quá lớn.');
+            return;
+          }
+          const r = new FileReader();
+          r.onload = () => {
+            state.form.image_url = r.result;
+            render();
+          };
+          r.readAsDataURL(f);
+        });
+        dishForm.addEventListener('submit', saveDish);
+      }
+
+      if (focusId) {
+        const nextFocus = document.getElementById(focusId);
+        if (nextFocus) {
+          nextFocus.focus();
+          if (selStart !== null && typeof nextFocus.setSelectionRange === 'function') {
+            try { nextFocus.setSelectionRange(selStart, selStart); } catch {}
+          }
+        }
+      }
+    }
+
+    render();
+  })();
+  </script>
+
+<script id="furry-gaze-bridge">
+(function () {
+  if (window.parent === window) return;
+  let lastSent = 0;
+  function sendPointer(x, y, active) {
+    const now = performance.now();
+    if (active && now - lastSent < 16) return;
+    lastSent = now;
+    try {
+      window.parent.postMessage({
+        type: 'furry-gaze-pointer',
+        clientX: x,
+        clientY: y,
+        active: active
+      }, '*');
+    } catch (_) {}
+  }
+  window.addEventListener('mousemove', function (e) {
+    sendPointer(e.clientX, e.clientY, true);
+  }, { passive: true });
+  window.addEventListener('pointermove', function (e) {
+    sendPointer(e.clientX, e.clientY, true);
+  }, { passive: true });
+  window.addEventListener('touchstart', function (e) {
+    if (e.touches && e.touches[0]) {
+      sendPointer(e.touches[0].clientX, e.touches[0].clientY, true);
+    }
+  }, { passive: true });
+  window.addEventListener('touchmove', function (e) {
+    if (e.touches && e.touches[0]) {
+      sendPointer(e.touches[0].clientX, e.touches[0].clientY, true);
+    }
+  }, { passive: true });
+  document.addEventListener('mouseleave', function () {
+    sendPointer(0, 0, false);
+  }, { passive: true });
+})();
+</script>
+
+
+<script id="studio-glass-sync">
+(function () {
+  function applyGlassVars(vars) {
+    if (!vars) return;
+    const st = document.documentElement.style;
+    if (vars.hi) st.setProperty('--gem-hi', vars.hi);
+    if (vars.mid) st.setProperty('--gem-mid', vars.mid);
+    if (vars.sh) st.setProperty('--gem-sh', vars.sh);
+    if (vars.hiRgb) st.setProperty('--gem-hi-rgb', vars.hiRgb);
+    if (vars.midRgb) st.setProperty('--gem-mid-rgb', vars.midRgb);
+    if (vars.shRgb) st.setProperty('--gem-sh-rgb', vars.shRgb);
+  }
+  window.addEventListener('message', function (e) {
+    if (e.data && e.data.type === 'drdtt-gem-theme') {
+      applyGlassVars(e.data.vars);
+    }
+  });
+  try {
+    if (window.parent && window.parent !== window && window.parent.document) {
+      const pSt = getComputedStyle(window.parent.document.documentElement);
+      applyGlassVars({
+        hi: pSt.getPropertyValue('--gem-hi').trim(),
+        mid: pSt.getPropertyValue('--gem-mid').trim(),
+        sh: pSt.getPropertyValue('--gem-sh').trim(),
+        hiRgb: pSt.getPropertyValue('--gem-hi-rgb').trim(),
+        midRgb: pSt.getPropertyValue('--gem-mid-rgb').trim(),
+        shRgb: pSt.getPropertyValue('--gem-sh-rgb').trim(),
+      });
+    }
+  } catch (_) {}
+})();
+</script>
+
+
+<script id="drdtt-json-bridge">
+(function () {
+  window.addEventListener('message', function (e) {
+    if (!e.data || e.data.type !== 'drdtt-import-json') return;
+    const { appId, payload } = e.data;
+    try {
+      if (appId === 'iasupport') {
+        if (!Array.isArray(payload.patients) || !Number.isInteger(payload.year)) {
+          throw new Error('File JSON iASupport cần có trường "year" (số nguyên) và "patients" (mảng).');
+        }
+        localStorage.setItem('iasupportdrdtd_v1', JSON.stringify(payload));
+        window.parent.postMessage({ type: 'drdtt-json-result', appId, ok: true, msg: 'Đã nhập ' + payload.patients.length + ' hồ sơ bệnh nhân vào iASupport!' }, '*');
+        location.reload();
+      } else if (appId === 'todieutri') {
+        const d = payload.libraries || payload;
+        const groups = ['symptoms', 'diagnosis', 'orders', 'medications', 'notes'];
+        let existing = {};
+        try { existing = JSON.parse(localStorage.getItem('ttd_library_v4') || '{}'); } catch (_) {}
+        if (payload.group && Array.isArray(payload.data)) {
+          existing[payload.group] = payload.data;
+        } else {
+          for (const g of groups) {
+            if (Array.isArray(d[g])) existing[g] = d[g];
+          }
+        }
+        localStorage.setItem('ttd_library_v4', JSON.stringify(existing));
+        window.parent.postMessage({ type: 'drdtt-json-result', appId, ok: true, msg: 'Đã cập nhật thư viện từ khóa JSON cho Trích xuất tờ điều trị!' }, '*');
+        location.reload();
+      } else if (appId === 'mukbang') {
+        const rows = Array.isArray(payload) ? payload : (Array.isArray(payload.items) ? payload.items : null);
+        if (!rows) throw new Error('File JSON Mukbang cần có mảng "items" danh sách món ăn.');
+        localStorage.setItem('mukbang-local-menu-v1', JSON.stringify(rows));
+        window.parent.postMessage({ type: 'drdtt-json-result', appId, ok: true, msg: 'Đã nhập ' + rows.length + ' món ăn vào thực đơn Mukbang!' }, '*');
+        location.reload();
+      } else if (appId === 'iv-rate') {
+        if (typeof payload !== 'object' || payload === null) throw new Error('Dữ liệu JSON IV Rate không hợp lệ.');
+        localStorage.setItem('iv_rate_converter_v1', JSON.stringify(payload));
+        window.parent.postMessage({ type: 'drdtt-json-result', appId, ok: true, msg: 'Đã khôi phục cấu hình truyền dịch cho IV Rate Converter!' }, '*');
+        location.reload();
+      }
+    } catch (err) {
+      window.parent.postMessage({ type: 'drdtt-json-result', appId, ok: false, msg: err && err.message ? err.message : 'Tệp JSON không hợp lệ.' }, '*');
+    }
+  });
+})();
+</script>
+
+</body>
+</html>

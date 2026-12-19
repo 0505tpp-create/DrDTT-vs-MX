@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f3454">
+  <meta name="description" content="OCR tờ điều trị và trích xuất 8 trường thông tin.">
+  <title>Trích xuất tờ điều trị · V4</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+
+<style id="ember-glass-theme">
+  :root {
+    --ember-glass: rgba(12, 14, 20, 0.54);
+    --ember-glass-strong: rgba(12, 14, 20, 0.68);
+    --ember-border: rgba(var(--gem-hi-rgb, 224, 36, 60), 0.30);
+    --ember-border-bright: rgba(var(--gem-hi-rgb, 224, 36, 60), 0.58);
+    --ember-gold: var(--gem-hi, #E0243C);
+    --ember-orange: var(--gem-mid, #9B111E);
+    --ember-deep: var(--gem-sh, #4A040C);
+    --ember-ink: #f8fafc;
+    --ember-muted: rgba(241, 245, 249, 0.82);
+  }
+  html, body {
+    background: transparent !important;
+    background-color: transparent !important;
+    color: var(--ember-ink) !important;
+    color-scheme: dark;
+  }
+  .topbar {
+    background: var(--ember-glass-strong) !important;
+    backdrop-filter: blur(18px) saturate(150%) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(150%) !important;
+    border-bottom: 1px solid var(--ember-border) !important;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.36) !important;
+  }
+  .brand-mark {
+    background: linear-gradient(145deg, var(--ember-gold), var(--ember-orange)) !important;
+    color: #fff !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35) !important;
+  }
+  .panel, .result-card, .quick-add-box, .library-table-wrap, .dropzone, .image-wrap {
+    background: var(--ember-glass) !important;
+    backdrop-filter: blur(16px) saturate(145%) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(145%) !important;
+    border: 1px solid var(--ember-border) !important;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+    color: var(--ember-ink) !important;
+  }
+  .section-head h2, .result-title h3, .field-heading, .quick-add-head strong, .file-meta strong {
+    color: #fff !important;
+  }
+  .step, .badge {
+    background: rgba(var(--gem-mid-rgb, 155, 17, 30), 0.35) !important;
+    border: 1px solid var(--ember-border-bright) !important;
+    color: #fff !important;
+  }
+  textarea, input[type="text"], input[type="search"], select {
+    background: rgba(10, 8, 12, 0.48) !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    color: #fff !important;
+  }
+  textarea:focus, input:focus {
+    border-color: var(--ember-gold) !important;
+    outline: none !important;
+  }
+  .btn-primary {
+    background: linear-gradient(145deg, var(--ember-gold), var(--ember-orange)) !important;
+    border: 1px solid rgba(255, 255, 255, 0.28) !important;
+    color: #fff !important;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32) !important;
+  }
+  .btn-outline, .btn-ghost, .copy-btn, .lib-tab {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    color: #fff !important;
+  }
+  .lib-tab.active {
+    background: linear-gradient(145deg, var(--ember-gold), var(--ember-orange)) !important;
+    border-color: var(--ember-gold) !important;
+  }
+  table, th, td {
+    background: transparent !important;
+    color: var(--ember-ink) !important;
+    border-color: rgba(255, 255, 255, 0.12) !important;
+  }
+  th {
+    background: rgba(255, 255, 255, 0.06) !important;
+  }
+
+  /* Unified High-Contrast Typography + Subtle Character Edition Signature Accents */
+  body, p, span, div, label, li, td, th, input, textarea, select,
+  h1, h2, h3, h4, strong, b, small, .muted, .foot, .section-head h2, .result-title h3, .field-heading {
+    color: #f8fafc !important;
+  }
+  small, .muted, .foot, .brand span, header > small, .intro small, .dish small, .row small {
+    color: rgba(226, 232, 240, 0.82) !important;
+  }
+  input::placeholder, textarea::placeholder {
+    color: rgba(203, 213, 225, 0.58) !important;
+  }
+  /* Keep signature character edition color on borders, active tabs, primary buttons, badges & subtle edge glow */
+  .topbar, header {
+    border-bottom: 1px solid rgba(var(--gem-hi-rgb, 224, 36, 60), 0.45) !important;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.42), inset 0 -1px 0 rgba(var(--gem-hi-rgb, 224, 36, 60), 0.25) !important;
+  }
+  .panel, .card, .result-card, .quick-add-box, .library-table-wrap, .dropzone, .image-wrap, .box {
+    background: rgba(12, 14, 20, 0.54) !important;
+    border: 1px solid rgba(var(--gem-hi-rgb, 224, 36, 60), 0.34) !important;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(var(--gem-hi-rgb, 224, 36, 60), 0.22) !important;
+  }
+  .btn-primary, .lib-tab.active, .tab.active, .pill.active, .bchip.active, .preset-btn.active {
+    background: linear-gradient(145deg, rgba(var(--gem-hi-rgb, 224, 36, 60), 0.82), rgba(var(--gem-mid-rgb, 155, 17, 30), 0.88)) !important;
+    border: 1px solid rgba(255, 255, 255, 0.32) !important;
+    color: #ffffff !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+  }
+  .step, .badge, .unit-tag, .bmi-pill {
+    background: rgba(var(--gem-mid-rgb, 155, 17, 30), 0.36) !important;
+    border: 1px solid rgba(var(--gem-hi-rgb, 224, 36, 60), 0.52) !important;
+    color: #f8fafc !important;
+  }
+  input:focus, textarea:focus, select:focus {
+    border-color: var(--gem-hi, #E0243C) !important;
+    box-shadow: 0 0 0 2px rgba(var(--gem-hi-rgb, 224, 36, 60), 0.26) !important;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(var(--gem-hi-rgb, 224, 36, 60), 0.45) !important;
+  }
+
+  /* Fix all remaining light/white surfaces so white text is always crisp & easy to read */
+  .panel, .result-card, .quick-add-box, .library-table-wrap, .dropzone, .image-wrap,
+  .image-toolbar, .document-viewer, .lib-tab, .btn-outline, .text-btn, .copy-btn,
+  .field textarea, .result-card textarea, .quick-fields input, .quick-search,
+  .lib-table th, .lib-table td, .progress {
+    background: rgba(14, 17, 24, 0.68) !important;
+    border-color: rgba(var(--gem-hi-rgb, 224, 36, 60), 0.30) !important;
+    color: #f8fafc !important;
+  }
+  .dropzone:hover, .dropzone.drag, .btn-outline:hover:not(:disabled),
+  .lib-tab:hover, .text-btn:hover, .copy-btn:hover {
+    background: rgba(var(--gem-mid-rgb, 155, 17, 30), 0.34) !important;
+    border-color: rgba(var(--gem-hi-rgb, 224, 36, 60), 0.55) !important;
+    color: #ffffff !important;
+  }
+  .field textarea, .result-card textarea, .quick-fields input, .quick-search {
+    background: rgba(10, 12, 18, 0.82) !important;
+    color: #f8fafc !important;
+  }
+  .text-btn.danger, .text-btn.danger:hover {
+    background: rgba(185, 28, 28, 0.36) !important;
+    border-color: rgba(248, 113, 113, 0.55) !important;
+    color: #fee2e2 !important;
+  }
+  .lib-out-pill {
+    background: rgba(6, 95, 70, 0.36) !important;
+    border: 1px solid rgba(52, 211, 153, 0.50) !important;
+    color: #d1fae5 !important;
+  }
+  .progress {
+    background: rgba(255, 255, 255, 0.14) !important;
+  }
+  select option {
+    background: #111520 !important;
+    color: #f8fafc !important;
+  }
+  /* Keep embedded PDF preview legible on white paper */
+  .document-viewer iframe {
+    background: #ffffff !important;
+  }
+</style>
+
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">+</div>
+    <div>
+      <strong>TRÍCH XUẤT TỜ ĐIỀU TRỊ</strong>
+      
+    </div>
+  </div>
+  <div class="top-actions">
+    <button id="copyAllTop" class="btn btn-primary" type="button" title="Sao chép cả 8 mục (phím F9)">📋 Sao chép cả 8 mục</button>
+    <button id="installBtn" class="btn btn-ghost hidden">Cài ứng dụng</button>
+  </div>
+</header>
+
+<main class="workspace">
+  <!-- NỬA MÀN HÌNH BÊN TRÁI: TỜ ĐIỀU TRỊ CỐ ĐỊNH KHI CUỘN -->
+  <aside class="left-pane">
+    <section class="panel sheet-panel">
+      <div class="section-head compact-head">
+        <div class="section-title-group">
+          <span class="step">01</span>
+          <h2>Tờ điều trị (1 tờ)</h2>
+        </div>
+        <span class="badge" id="pageInfo">JPG · PNG · PDF</span>
+      </div>
+
+      <div id="dropzone" class="dropzone" tabindex="0">
+        <div class="upload-icon">⇧</div>
+        <strong>Kéo thả hoặc chọn 1 tờ điều trị</strong>
+        <span>Hỗ trợ dán ảnh <b>Ctrl + V</b> · PDF lấy trang 1</span>
+        <input id="fileInput" type="file" accept="image/*,.pdf,application/pdf" hidden>
+        <button id="chooseBtn" class="btn btn-primary" type="button">Chọn ảnh / PDF</button>
+      </div>
+
+      <div id="imageWrap" class="image-wrap hidden">
+        <div class="image-toolbar">
+          <div class="file-meta">
+            <span class="file-dot"></span>
+            <strong id="imageName">Tài liệu đã chọn</strong>
+          </div>
+          <button id="removeImage" class="text-btn danger" type="button">✕ Đổi tờ</button>
+        </div>
+        <div id="imageViewer" class="document-viewer">
+          <img id="preview" alt="Ảnh tờ điều trị">
+          <iframe id="pdfFrame" class="hidden" title="Xem PDF tờ điều trị"></iframe>
+          <canvas id="pdfCanvas" class="hidden"></canvas>
+        </div>
+      </div>
+
+      <div class="actions-row compact-actions">
+        <button id="runOcr" class="btn btn-primary" disabled>✦ Nhận diện tờ điều trị</button>
+        <button id="clearAll" class="btn btn-outline" type="button">Làm mới</button>
+      </div>
+
+      <div class="progress-area hidden" id="progressArea">
+        <div class="progress-label">
+          <span id="progressText">Đang chuẩn bị OCR…</span>
+          <span id="progressPct">0%</span>
+        </div>
+        <div class="progress"><div id="progressBar"></div></div>
+      </div>
+    </section>
+  </aside>
+
+  <!-- NỬA MÀN HÌNH BÊN PHẢI: OCR GỐC · 8 KẾT QUẢ · THƯ VIỆN -->
+  <div class="right-pane">
+    <!-- BƯỚC 02: BA TRƯỜNG OCR GỐC -->
+    <section class="panel">
+      <div class="section-head compact-head">
+        <div class="section-title-group">
+          <span class="step">02</span>
+          <h2>Ba trường OCR gốc</h2>
+        </div>
+        
+      </div>
+
+      <div class="ocr-grid">
+        <label class="field field-full">
+          <span class="field-heading">1. Bệnh nhân </span>
+          <textarea id="ocrPatient" rows="2" placeholder="Ví dụ: Giớitính:[x|Nam [ |Nữ · Tuổi: 64"></textarea>
+        </label>
+        <label class="field">
+          <span class="field-heading">2. Diễn tiến bệnh </span>
+          <textarea id="ocrProgress" rows="5" placeholder="Diễn tiến bệnh, sinh hiệu, tiền sử, chẩn đoán…"></textarea>
+        </label>
+        <label class="field">
+          <span class="field-heading">3. Chỉ định </span>
+          <textarea id="ocrOrders" rows="5" placeholder="Xét nghiệm, CĐHA, thuốc/dịch truyền…"></textarea>
+        </label>
+      </div>
+
+      <div class="actions-row compact-actions">
+        <button id="parseBtn" class="btn btn-primary" type="button">⚡ Phân tích 8 thông tin</button>
+        
+      </div>
+    </section>
+
+    <!-- BƯỚC 03: TÁM THÔNG TIN TRÍCH XUẤT -->
+    <section class="panel results-panel">
+      <div class="section-head compact-head">
+        <div class="section-title-group">
+          <span class="step">03</span>
+          <h2>Tám thông tin trích xuất</h2>
+        </div>
+        <button id="copyAll" class="btn btn-primary btn-small" type="button">📋 Sao chép cả 8 mục</button>
+      </div>
+
+      <div class="results-grid">
+        <article class="result-card">
+          <div class="result-title"><b>1</b><h3>LDVV</h3><button data-copy="out1" class="copy-btn" type="button">Sao chép</button></div>
+          <textarea id="out1" rows="2" placeholder="Lý do vào viện…"></textarea>
+        </article>
+        <article class="result-card">
+          <div class="result-title"><b>2</b><h3>Tiền sử</h3><button data-copy="out2" class="copy-btn" type="button">Sao chép</button></div>
+          <textarea id="out2" rows="2" placeholder="Tiền sử bệnh…"></textarea>
+        </article>
+        <article class="result-card">
+          <div class="result-title"><b>3</b><h3>Sinh hiệu</h3><button data-copy="out3" class="copy-btn" type="button">Sao chép</button></div>
+          <textarea id="out3" rows="2" placeholder="Mạch, nhiệt độ, huyết áp…"></textarea>
+        </article>
+        <article class="result-card">
+          <div class="result-title"><b>4</b><h3>CĐHA</h3><button data-copy="out4" class="copy-btn" type="button">Sao chép</button></div>
+          <textarea id="out4" rows="2" placeholder="Ví dụ: Điện tim; X-quang ngực…"></textarea>
+        </article>
+        <article class="result-card">
+          <div class="result-title"><b>5</b><h3>BN</h3><button data-copy="out5" class="copy-btn" type="button">Sao chép</button></div>
+          <textarea id="out5" rows="2" placeholder="Bệnh nhân nữ, 64 tuổi…"></textarea>
+        </article>
+        <article class="result-card">
+          <div class="result-title"><b>7</b><h3>Chẩn đoán</h3><button data-copy="out7" class="copy-btn" type="button">Sao chép</button></div>
+          <textarea id="out7" rows="2" placeholder="Chẩn đoán xác định…"></textarea>
+        </article>
+        <article class="result-card">
+          <div class="result-title"><b>6</b><h3>Tóm tắt</h3><button data-copy="out6" class="copy-btn" type="button">Sao chép</button></div>
+          <textarea id="out6" rows="4" placeholder="Toàn bộ phần thăm khám trích từ OCR 2…"></textarea>
+          <div id="symptomReview" class="symptom-review"></div>
+        </article>
+        <article class="result-card">
+          <div class="result-title"><b>8</b><h3>Điều trị</h3><button data-copy="out8" class="copy-btn" type="button">Sao chép</button></div>
+          <textarea id="out8" rows="4" placeholder="Kháng sinh; PPI; Statin; Điều trị triệu chứng…"></textarea>
+        </article>
+      </div>
+    </section>
+
+    <!-- BƯỚC 04: THƯ VIỆN CHUẨN HÓA NHANH (BỎ NHÓM TRIỆU CHỨNG, CHỈ DÒ THƯ VIỆN BÌNH THƯỜNG) -->
+    <section class="panel libraries" id="libraryManager">
+      <div class="section-head compact-head">
+        <div class="section-title-group">
+          <span class="step">04</span>
+          <h2>Thư viện chuẩn hóa nhanh</h2>
+        </div>
+        <span class="badge">Enter để lưu · Tự động lưu</span>
+      </div>
+
+      <div class="lib-tabs" id="libTabs" role="tablist">
+        <button type="button" class="lib-tab active" data-group="imaging">
+          <span>CĐHA – CLS</span>
+          <em id="count-imaging">0</em>
+        </button>
+        <button type="button" class="lib-tab" data-group="medications">
+          <span>Thuốc & Điều trị</span>
+          <em id="count-medications">0</em>
+        </button>
+      </div>
+      <input type="hidden" id="libraryGroup" value="imaging">
+
+      <div class="quick-add-box" id="quickAddBox">
+        <div class="quick-add-head">
+          <strong id="libraryEditorTitle">+ Thêm nhanh vào thư viện</strong>
+          <button id="libraryCancelEdit" class="text-btn hidden" type="button">Hủy sửa</button>
+        </div>
+        <input id="libraryEditId" type="hidden">
+        <div id="libraryFields" class="quick-fields"></div>
+        <div class="quick-add-actions">
+          <button id="librarySaveItem" class="btn btn-primary btn-small" type="button">Lưu mục (Enter)</button>
+          <input id="librarySearch" class="quick-search" type="search" placeholder="🔍 Lọc nhanh trong nhóm…">
+        </div>
+      </div>
+
+      <div id="libraryItems" class="library-table-wrap" aria-live="polite"></div>
+
+      <div class="actions-row lib-footer-actions">
+        <button id="exportLibraries" class="btn btn-outline btn-small" type="button">Xuất JSON</button>
+        <button id="exportGroup" class="btn btn-outline btn-small" type="button">Xuất nhóm này</button>
+        <button id="importLibrariesBtn" class="btn btn-outline btn-small" type="button">Nhập JSON</button>
+        <input id="importLibrariesFile" type="file" accept=".json,application/json" hidden>
+      </div>
+    </section>
+
+    
+  </div>
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="js/app.js"></script>
+
+<script id="furry-gaze-bridge">
+(function () {
+  if (window.parent === window) return;
+  let lastSent = 0;
+  function sendPointer(x, y, active) {
+    const now = performance.now();
+    if (active && now - lastSent < 16) return;
+    lastSent = now;
+    try {
+      window.parent.postMessage({
+        type: 'furry-gaze-pointer',
+        clientX: x,
+        clientY: y,
+        active: active
+      }, '*');
+    } catch (_) {}
+  }
+  window.addEventListener('mousemove', function (e) { sendPointer(e.clientX, e.clientY, true); }, { passive: true });
+  window.addEventListener('pointermove', function (e) { sendPointer(e.clientX, e.clientY, true); }, { passive: true });
+  window.addEventListener('touchstart', function (e) {
+    if (e.touches && e.touches[0]) sendPointer(e.touches[0].clientX, e.touches[0].clientY, true);
+  }, { passive: true });
+  window.addEventListener('touchmove', function (e) {
+    if (e.touches && e.touches[0]) sendPointer(e.touches[0].clientX, e.touches[0].clientY, true);
+  }, { passive: true });
+  document.addEventListener('mouseleave', function () { sendPointer(0, 0, false); }, { passive: true });
+})();
+</script>
+
+<script id="studio-glass-sync">
+(function () {
+  function applyGlassVars(vars) {
+    if (!vars) return;
+    const st = document.documentElement.style;
+    if (vars.hi) st.setProperty('--gem-hi', vars.hi);
+    if (vars.mid) st.setProperty('--gem-mid', vars.mid);
+    if (vars.sh) st.setProperty('--gem-sh', vars.sh);
+    if (vars.hiRgb) st.setProperty('--gem-hi-rgb', vars.hiRgb);
+    if (vars.midRgb) st.setProperty('--gem-mid-rgb', vars.midRgb);
+    if (vars.shRgb) st.setProperty('--gem-sh-rgb', vars.shRgb);
+  }
+  window.addEventListener('message', function (e) {
+    if (e.data && e.data.type === 'drdtt-gem-theme') {
+      applyGlassVars(e.data.vars);
+    }
+  });
+  try {
+    if (window.parent && window.parent !== window && window.parent.document) {
+      const pSt = getComputedStyle(window.parent.document.documentElement);
+      applyGlassVars({
+        hi: pSt.getPropertyValue('--gem-hi').trim(),
+        mid: pSt.getPropertyValue('--gem-mid').trim(),
+        sh: pSt.getPropertyValue('--gem-sh').trim(),
+        hiRgb: pSt.getPropertyValue('--gem-hi-rgb').trim(),
+        midRgb: pSt.getPropertyValue('--gem-mid-rgb').trim(),
+        shRgb: pSt.getPropertyValue('--gem-sh-rgb').trim(),
+      });
+    }
+  } catch (_) {}
+})();
+</script>
+
+
+<script id="drdtt-json-bridge">
+(function () {
+  window.addEventListener('message', function (e) {
+    if (!e.data || e.data.type !== 'drdtt-import-json') return;
+    const { appId, payload } = e.data;
+    try {
+      if (appId === 'iasupport') {
+        if (!Array.isArray(payload.patients) || !Number.isInteger(payload.year)) {
+          throw new Error('File JSON iASupport cần có trường "year" (số nguyên) và "patients" (mảng).');
+        }
+        localStorage.setItem('iasupportdrdtd_v1', JSON.stringify(payload));
+        window.parent.postMessage({ type: 'drdtt-json-result', appId, ok: true, msg: 'Đã nhập ' + payload.patients.length + ' hồ sơ bệnh nhân vào iASupport!' }, '*');
+        location.reload();
+      } else if (appId === 'todieutri') {
+        const d = payload.libraries || payload;
+        const groups = ['symptoms', 'diagnosis', 'orders', 'medications', 'notes'];
+        let existing = {};
+        try { existing = JSON.parse(localStorage.getItem('ttd_library_v4') || '{}'); } catch (_) {}
+        if (payload.group && Array.isArray(payload.data)) {
+          existing[payload.group] = payload.data;
+        } else {
+          for (const g of groups) {
+            if (Array.isArray(d[g])) existing[g] = d[g];
+          }
+        }
+        localStorage.setItem('ttd_library_v4', JSON.stringify(existing));
+        window.parent.postMessage({ type: 'drdtt-json-result', appId, ok: true, msg: 'Đã cập nhật thư viện từ khóa JSON cho Trích xuất tờ điều trị!' }, '*');
+        location.reload();
+      } else if (appId === 'mukbang') {
+        const rows = Array.isArray(payload) ? payload : (Array.isArray(payload.items) ? payload.items : null);
+        if (!rows) throw new Error('File JSON Mukbang cần có mảng "items" danh sách món ăn.');
+        localStorage.setItem('mukbang-local-menu-v1', JSON.stringify(rows));
+        window.parent.postMessage({ type: 'drdtt-json-result', appId, ok: true, msg: 'Đã nhập ' + rows.length + ' món ăn vào thực đơn Mukbang!' }, '*');
+        location.reload();
+      } else if (appId === 'iv-rate') {
+        if (typeof payload !== 'object' || payload === null) throw new Error('Dữ liệu JSON IV Rate không hợp lệ.');
+        localStorage.setItem('iv_rate_converter_v1', JSON.stringify(payload));
+        window.parent.postMessage({ type: 'drdtt-json-result', appId, ok: true, msg: 'Đã khôi phục cấu hình truyền dịch cho IV Rate Converter!' }, '*');
+        location.reload();
+      }
+    } catch (err) {
+      window.parent.postMessage({ type: 'drdtt-json-result', appId, ok: false, msg: err && err.message ? err.message : 'Tệp JSON không hợp lệ.' }, '*');
+    }
+  });
+})();
+</script>
+
+</body>
+</html>

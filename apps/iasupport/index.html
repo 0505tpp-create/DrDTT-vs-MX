@@ -92,7 +92,9 @@
 .inf-setting-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#f8fcff;font-size:13px}
 
 .guard-note{border:1.5px solid #bae6fd;background:#f8fcff;color:#0f3b52;border-radius:12px;padding:12px 14px;font-size:13px;margin-top:10px}
-</style><style id="ember-glass-theme">
+</style>
+
+<style id="ember-glass-theme">
 
   :root {
     --ember-void: #050302;
@@ -353,6 +355,257 @@
     color: #f8fafc !important;
   }
 </style>
+
+<style id="ia-beta-css">
+  /* Tab Beta */
+  .tab[data-tab="beta"]{
+    position:relative;
+    border:1px dashed rgba(56,189,248,.62) !important;
+    color:#bae6fd !important;
+  }
+  .tab[data-tab="beta"].active{
+    border:1px solid transparent !important;
+    background:linear-gradient(135deg,#0284c7,#0ea5e9) !important;
+    color:#fff !important;
+    box-shadow:0 4px 16px rgba(14,165,233,.32);
+  }
+  .beta-banner{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    flex-wrap:wrap;
+    padding:11px 14px;
+    margin-bottom:14px;
+    border-radius:12px;
+    border:1px dashed rgba(56,189,248,.42);
+    background:rgba(11,31,42,.72);
+    color:#e2e8f0;
+    font-size:12.5px;
+    line-height:1.5;
+  }
+  .beta-banner strong{ color:#bae6fd; }
+  .beta-pill{
+    display:inline-flex;
+    align-items:center;
+    gap:5px;
+    padding:3px 10px;
+    border-radius:999px;
+    font-size:11px;
+    font-weight:700;
+    background:rgba(56,189,248,.18);
+    border:1px solid rgba(56,189,248,.42);
+    color:#bae6fd;
+    white-space:nowrap;
+  }
+  .beta-subtabs{
+    display:flex;
+    flex-wrap:wrap;
+    gap:7px;
+    margin-bottom:14px;
+  }
+  .beta-subtab{
+    border:1px solid rgba(148,163,184,.32);
+    background:#11161f;
+    color:#e2e8f0;
+    padding:7px 13px;
+    border-radius:999px;
+    font-size:12.5px;
+    font-weight:700;
+    cursor:pointer;
+    transition:all .15s ease;
+    white-space:nowrap;
+  }
+  .beta-subtab:hover{
+    border-color:rgba(56,189,248,.65);
+    color:#fff;
+    transform:translateY(-1px);
+  }
+  .beta-subtab.active{
+    background:linear-gradient(135deg,#0284c7,#0ea5e9);
+    border-color:transparent;
+    color:#fff;
+    box-shadow:0 4px 14px rgba(14,165,233,.32);
+  }
+  .beta-panel.hidden{ display:none !important; }
+
+  /* PHƯƠNG ÁN 1 — TRUNG TÍNH + XANH BĂNG (Toàn bộ iASupport & Beta) */
+  .field label,
+  #beta .field label{
+    color:#e2e8f0 !important;
+    font-weight:600;
+  }
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea{
+    background:#11161f !important;
+    border:1.5px dashed #64748b !important;
+    color:#f8fafc !important;
+    border-radius:10px;
+    transition:border-color .16s ease, box-shadow .16s ease, background .16s ease;
+  }
+  input::placeholder,
+  textarea::placeholder{
+    color:#94a3b8 !important;
+  }
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):focus,
+  select:focus,
+  textarea:focus{
+    outline:none !important;
+    background:#151c27 !important;
+    border-style:solid !important;
+    border-color:var(--gem-hi, #38bdf8) !important;
+    box-shadow:0 0 0 3px rgba(var(--gem-hi-rgb, 56, 189, 248), .26) !important;
+  }
+  input:disabled,
+  select:disabled{
+    background:rgba(15,23,42,.55) !important;
+    border:1px solid rgba(148,163,184,.22) !important;
+    color:#cbd5e1 !important;
+    opacity:.9;
+  }
+  .beta-unit-hint{
+    font-size:11px;
+    color:#94a3b8;
+    margin-top:3px;
+    display:block;
+  }
+
+  /* Vùng Kết quả (Output) — Xanh đen trầm #0B1F2A + Viền xanh băng #38BDF8 */
+  .result,
+  .beta-out,
+  .crcl-box,
+  .inf-out,
+  .inf-result{
+    background:#0b1f2a !important;
+    border:1.5px solid rgba(56,189,248,.42) !important;
+    color:#e2e8f0 !important;
+    border-radius:14px;
+    box-shadow:0 8px 24px rgba(0,0,0,.28), inset 0 1px 0 rgba(186,230,253,.10);
+  }
+  .result strong,
+  .result b,
+  .beta-out-head strong,
+  .beta-big{
+    color:#bae6fd !important;
+  }
+  .beta-out{
+    margin-top:14px;
+    padding:14px 16px;
+    font-size:13.5px;
+    line-height:1.55;
+  }
+  .beta-out-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-bottom:10px;
+    color:#bae6fd;
+  }
+  .beta-big{
+    font-size:20px;
+    font-weight:800;
+    letter-spacing:-0.01em;
+  }
+  .beta-mini-btn{
+    border:1px solid rgba(56,189,248,.42);
+    background:rgba(56,189,248,.16);
+    color:#e0f2fe !important;
+    padding:6px 11px;
+    border-radius:999px;
+    font-size:11.5px;
+    font-weight:700;
+    cursor:pointer;
+    transition:all .15s ease;
+  }
+  .beta-mini-btn:hover{
+    border-color:#bae6fd;
+    background:rgba(56,189,248,.28);
+    color:#fff !important;
+  }
+  .beta-grid-row{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+    gap:10px;
+  }
+  .beta-kv{
+    padding:10px 12px;
+    border-radius:11px;
+    border:1px solid rgba(56,189,248,.26) !important;
+    background:rgba(15,42,58,.86) !important;
+    color:#e2e8f0 !important;
+  }
+  .beta-kv small{
+    display:block;
+    font-size:11.5px;
+    color:#94a3b8 !important;
+    margin-bottom:4px;
+    font-weight:500;
+  }
+  .beta-kv strong{
+    display:block;
+    font-size:16.5px;
+    color:#bae6fd !important;
+    font-weight:800;
+  }
+  .crcl-table th{
+    color:#bae6fd !important;
+    border-bottom-color:rgba(56,189,248,.32) !important;
+  }
+  .crcl-table td{
+    color:#e2e8f0 !important;
+    border-bottom-color:rgba(148,163,184,.16) !important;
+  }
+
+  /* Diễn giải lâm sàng — Nền xám xanh tối + viền trái màu ngữ nghĩa */
+  .beta-interp{
+    margin-top:11px;
+    padding:10px 13px;
+    border-radius:10px;
+    border:1px solid rgba(255,255,255,.12) !important;
+    border-left:4px solid #10b981 !important;
+    background:rgba(20,28,38,.90) !important;
+    color:#e2e8f0 !important;
+    font-size:12.5px;
+    line-height:1.58;
+  }
+  .beta-interp strong{ color:#6ee7b7 !important; }
+  .beta-interp.info{ border-left-color:#38bdf8 !important; }
+  .beta-interp.info strong{ color:#7dd3fc !important; }
+  .beta-interp.warn{ border-left-color:#f87171 !important; }
+  .beta-interp.warn strong{ color:#fca5a5 !important; }
+
+  /* Công thức & giải thích (giữ nguyên thiết kế đã duyệt) */
+  .beta-formula{
+    margin-top:12px;
+    padding:11px 14px;
+    border-radius:11px;
+    border:1px solid rgba(251,191,36,.30);
+    border-left:4px solid #f59e0b;
+    background:rgba(28,25,23,.82) !important;
+    color:#f1f5f9 !important;
+    font-size:12.5px;
+    line-height:1.6;
+  }
+  .beta-formula strong{ color:#fde68a; }
+  .beta-formula code{
+    display:inline-block;
+    padding:1px 6px;
+    margin:1px 0;
+    border-radius:6px;
+    background:rgba(245,158,11,.18);
+    border:1px solid rgba(251,191,36,.30);
+    color:#fef08a !important;
+    font-size:12px;
+  }
+  .beta-note{
+    margin-top:8px;
+    font-size:12px;
+    color:#e2e8f0;
+  }
+</style>
 </head>
 <body>
 <header class="top"><div class="brand"><div class="logo">iA</div><div><h1>iASupport by Dr.DTT</h1></div></div><div class="top-actions"><button class="btn secondary" id="yearBtn">Năm: <span id="yearLabel"></span></button><button class="btn secondary" id="exportBtn">Xuất dữ liệu</button><button class="btn secondary" id="importBtn">Nhập dữ liệu</button><input type="file" id="importFile" accept="application/json" class="hidden"></div></header>
@@ -372,7 +625,7 @@
 <div class="muted">Nhóm đối tượng và hệ số K được xác định tự động theo tuổi, giới tính.</div>
 <div class="field"><label>Nhóm đối tượng / hệ số K</label><input id="groupDisplay" disabled placeholder="Tự xác định theo tuổi và giới"></div></details>
 </section>
-<section class="card"><div class="section-head"><div><h2>Thông số xét nghiệm & tính toán</h2><p>Kết quả được cập nhật trực tiếp khi nhập liệu.</p></div></div><div class="tabs"><button class="tab active" data-tab="f1">1 · Hạ Na⁺</button><button class="tab" data-tab="f2">2 · Tăng Na⁺</button><button class="tab" data-tab="f3">3 · Bù NaHCO₃</button><button class="tab" data-tab="f4">4 · CrCl</button><button class="tab" data-tab="f5">5 · Tính dịch truyền</button></div>
+<section class="card"><div class="section-head"><div><h2>Thông số xét nghiệm & tính toán</h2><p>Kết quả được cập nhật trực tiếp khi nhập liệu.</p></div></div><div class="tabs"><button class="tab active" data-tab="f1">1 · Hạ Na⁺</button><button class="tab" data-tab="f2">2 · Tăng Na⁺</button><button class="tab" data-tab="f3">3 · Bù NaHCO₃</button><button class="tab" data-tab="f4">4 · CrCl</button><button class="tab" data-tab="f5">5 · Tính dịch truyền</button><button class="tab" data-tab="beta">🧪 Beta</button></div>
 <div id="activeMissingBox"></div>
 <div id="naGuardNotice" class="guard-note hidden"></div>
 <div id="f1" class="feature"><div class="calc"><h3>Tính tốc độ bù Natri trong hạ Natri máu</h3><div class="grid"><div class="field"><label for="f1Fluid">Dịch truyền</label><select id="f1Fluid"><option value="154,0">NaCl 0,9% · Na⁺ 154</option><option value="513,0">NaCl 3% · Na⁺ 513</option><option value="131,5">Ringer Lactate · Na⁺ 131 / K⁺ 5</option></select></div><div class="field"><label for="f1Rate">Mục tiêu tăng Na⁺ (mEq/L/giờ, tối đa 12)</label><input id="f1Rate" type="number" min="0.01" max="12" step="0.05" value="0.5"></div><div class="field"><label for="f1Volume">Tổng thể tích dịch dự kiến truyền (mL)</label><input id="f1Volume" type="number" min="1" step="10" value="500"></div><div class="field"><label for="f1DropFactor">Hệ số giọt (giọt/mL - không có máy truyền dịch)</label><input id="f1DropFactor" type="number" min="1" step="1" value="20"></div></div><div id="f1Result"></div>
@@ -450,6 +703,149 @@
 </ul>
 <p><strong>3. Tính năng nhanh:</strong> Bấm nút <strong>⇄</strong> để đảo chiều tính từ <em>Liều → Tốc độ (mL/giờ)</em> sang <em>Tốc độ (mL/giờ) → Liều</em>. Bấm nút <strong>⇥</strong> ở thẻ Liều để bật chế độ <strong>khoảng liều (Min – Max)</strong> và xem khoảng tốc độ truyền tương ứng. Bấm <strong>Lưu thuốc</strong> để lưu cấu hình pha thuốc vào danh sách dùng lại.</p>
 </details>
+</div></div>
+
+<div id="beta" class="feature hidden"><div class="calc">
+  <div class="beta-banner">
+    <div><strong>🧪 Không gian Beta</strong> — Mỗi công cụ đều chuẩn hóa 3 phần: <strong>đơn vị đầu vào rõ ràng</strong>, <strong>kết quả &amp; diễn giải lâm sàng</strong> và <strong>công thức kèm giải thích</strong>.</div>
+    <span class="beta-pill">v0.2 · Chuẩn hóa 3 phần</span>
+  </div>
+
+  <div class="beta-subtabs" role="tablist" aria-label="Công cụ Beta">
+    <button type="button" class="beta-subtab active" data-beta-tool="corrna">Na⁺ hiệu chỉnh</button>
+    <button type="button" class="beta-subtab" data-beta-tool="agca">Anion Gap &amp; Ca²⁺</button>
+    <button type="button" class="beta-subtab" data-beta-tool="osmo">Osmolality</button>
+    <button type="button" class="beta-subtab" data-beta-tool="ckdepi">CKD-EPI 2021</button>
+    <button type="button" class="beta-subtab" data-beta-tool="steroid">Corticoid</button>
+  </div>
+
+  <!-- Tool 1: Corrected Na -->
+  <div id="beta-corrna" class="beta-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+      <h3 style="margin:0;">Hiệu chỉnh Natri máu theo đường huyết</h3>
+      <button type="button" class="beta-mini-btn" id="betaNaSyncBtn">↻ Lấy Na⁺ từ bệnh nhân</button>
+    </div>
+    <div class="grid">
+      <div class="field">
+        <label for="bNaMeas">Na⁺ đo được (mmol/L hoặc mEq/L)</label>
+        <input id="bNaMeas" type="number" step="0.1" placeholder="vd: 128">
+        <span class="beta-unit-hint">Bình thường: 135–145 mmol/L</span>
+      </div>
+      <div class="field">
+        <label for="bGluVal">Đường huyết (<span id="bGluUnitLbl">mmol/L</span>)</label>
+        <input id="bGluVal" type="number" step="0.1" placeholder="vd: 22.5 hoặc 405">
+        <span class="beta-unit-hint">Quy đổi: 1 mmol/L = 18,02 mg/dL</span>
+      </div>
+      <div class="field">
+        <label for="bGluUnit">Đơn vị đường huyết</label>
+        <select id="bGluUnit"><option value="mmol">mmol/L</option><option value="mg">mg/dL</option></select>
+      </div>
+    </div>
+    <div id="bNaOut" class="beta-out">Nhập Na⁺ và đường huyết để nhận kết quả và diễn giải.</div>
+    <div class="beta-formula">
+      <strong>Công thức &amp; giải thích:</strong><br />
+      • Katz (1973): <code>Na⁺ hiệu chỉnh = Na⁺ đo + 1,6 × (Glucose mg/dL − 100) / 100</code> (chỉ cộng khi Glucose &gt; 100 mg/dL).<br />
+      • Hillier (1999): <code>Na⁺ hiệu chỉnh = Na⁺ đo + 2,4 × (Glucose mg/dL − 100) / 100</code>.<br />
+      • <em>Giải thích:</em> Đường huyết cao kéo nước từ nội bào ra ngoại bào gây pha loãng Natri máu giả tạo (giảm Na⁺ đo được). Khi điều chỉnh đường huyết về bình thường, Na⁺ sẽ tự tăng lại tương ứng.
+    </div>
+  </div>
+
+  <!-- Tool 2: Anion Gap & Corrected Ca -->
+  <div id="beta-agca" class="beta-panel hidden">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+      <h3 style="margin:0;">Anion Gap, Delta Ratio &amp; Calci hiệu chỉnh</h3>
+      <button type="button" class="beta-mini-btn" id="betaAgSyncBtn">↻ Lấy Na⁺ / HCO₃⁻ từ bệnh nhân</button>
+    </div>
+    <div class="grid">
+      <div class="field"><label for="bAgNa">Na⁺ (mmol/L hoặc mEq/L)</label><input id="bAgNa" type="number" step="0.1" placeholder="vd: 138"><span class="beta-unit-hint">Bình thường: 135–145</span></div>
+      <div class="field"><label for="bAgCl">Cl⁻ (mmol/L hoặc mEq/L)</label><input id="bAgCl" type="number" step="0.1" placeholder="vd: 98"><span class="beta-unit-hint">Bình thường: 98–106</span></div>
+      <div class="field"><label for="bAgHco">HCO₃⁻ (mmol/L hoặc mEq/L)</label><input id="bAgHco" type="number" step="0.1" placeholder="vd: 12"><span class="beta-unit-hint">Bình thường: 22–26</span></div>
+      <div class="field"><label for="bAlbVal">Albumin (<span id="bAlbUnitLbl">g/dL</span>)</label><input id="bAlbVal" type="number" step="0.1" placeholder="vd: 2.8 hoặc 28"><span class="beta-unit-hint">Chuẩn: 4,0 g/dL = 40 g/L</span></div>
+      <div class="field"><label for="bAlbUnit">Đơn vị Albumin</label><select id="bAlbUnit"><option value="gdl">g/dL</option><option value="gl">g/L</option></select></div>
+      <div class="field"><label for="bCaVal">Ca²⁺ toàn phần (<span id="bCaUnitLbl">mmol/L</span>)</label><input id="bCaVal" type="number" step="0.01" placeholder="vd: 1.95 hoặc 7.8"><span class="beta-unit-hint">Chuẩn: 2,1–2,6 mmol/L (8,5–10,5 mg/dL)</span></div>
+      <div class="field"><label for="bCaUnit">Đơn vị Ca²⁺</label><select id="bCaUnit"><option value="mmol">mmol/L</option><option value="mg">mg/dL</option></select></div>
+    </div>
+    <div id="bAgOut" class="beta-out">Nhập Na⁺, Cl⁻, HCO₃⁻ (thêm Albumin và Ca²⁺ nếu có) để phân tích và diễn giải.</div>
+    <div class="beta-formula">
+      <strong>Công thức &amp; giải thích:</strong><br />
+      • <code>AG = Na⁺ − (Cl⁻ + HCO₃⁻)</code> (chuẩn 8–12 mEq/L).<br />
+      • Hiệu chỉnh theo Albumin: <code>AGhc = AG + 2,5 × (4 − Albumin g/dL)</code> (mỗi giảm 1 g/dL Albumin làm AG giảm giả 2,5 mEq/L).<br />
+      • <code>Delta Ratio = (AGhc − 12) / (24 − HCO₃⁻)</code>: tầm soát rối loạn kiềm-toan hỗn hợp khi có toan chuyển hóa tăng AG.<br />
+      • <code>Ca²⁺hc (mg/dL) = Ca²⁺ đo + 0,8 × (4 − Albumin g/dL)</code> · hoặc <code>Ca²⁺hc (mmol/L) = Ca²⁺ đo + 0,02 × (40 − Albumin g/L)</code>.
+    </div>
+  </div>
+
+  <!-- Tool 3: Osmolality & Osmolar Gap -->
+  <div id="beta-osmo" class="beta-panel hidden">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+      <h3 style="margin:0;">Áp lực thẩm thấu máu &amp; Osmolar Gap</h3>
+      <button type="button" class="beta-mini-btn" id="betaOsmoSyncBtn">↻ Lấy Na⁺ từ bệnh nhân</button>
+    </div>
+    <div class="grid">
+      <div class="field"><label for="bOsNa">Na⁺ (mmol/L)</label><input id="bOsNa" type="number" step="0.1" placeholder="vd: 138"><span class="beta-unit-hint">Bình thường: 135–145 mmol/L</span></div>
+      <div class="field"><label for="bOsGlu">Glucose (<span id="bOsGluLbl">mmol/L</span>)</label><input id="bOsGlu" type="number" step="0.1" placeholder="vd: 10"><span class="beta-unit-hint">1 mmol/L = 18,02 mg/dL</span></div>
+      <div class="field"><label for="bOsGluU">Đơn vị Glucose</label><select id="bOsGluU"><option value="mmol">mmol/L</option><option value="mg">mg/dL</option></select></div>
+      <div class="field"><label for="bOsUrea">Urea / BUN (<span id="bOsUreaLbl">mmol/L</span>)</label><input id="bOsUrea" type="number" step="0.1" placeholder="vd: 7.5"><span class="beta-unit-hint">BUN (mg/dL) = Urea (mg/dL) / 2,14</span></div>
+      <div class="field"><label for="bOsUreaU">Loại &amp; đơn vị</label><select id="bOsUreaU"><option value="urea_mmol">Urea (mmol/L)</option><option value="bun_mg">BUN (mg/dL)</option><option value="urea_mg">Urea (mg/dL)</option></select></div>
+      <div class="field"><label for="bOsMeas">Osm đo được (mOsm/kg, tùy chọn)</label><input id="bOsMeas" type="number" step="0.1" placeholder="vd: 310"><span class="beta-unit-hint">Nhập nếu có kết quả thẩm thấu kế</span></div>
+    </div>
+    <div id="bOsOut" class="beta-out">Nhập Na⁺, Glucose và Urea/BUN để ước tính và diễn giải.</div>
+    <div class="beta-formula">
+      <strong>Công thức &amp; giải thích:</strong><br />
+      • Đơn vị SI: <code>Osm ước tính = 2 × Na⁺ + Glucose (mmol/L) + Urea (mmol/L)</code>.<br />
+      • Đơn vị US: <code>Osm ước tính = 2 × Na⁺ + Glucose (mg/dL) / 18 + BUN (mg/dL) / 2,8</code>.<br />
+      • <code>Osmolar Gap = Osm đo được − Osm ước tính</code>.<br />
+      • <em>Giải thích:</em> Bình thường Osm từ 275–295 mOsm/kg và Osmolar Gap ≤ 10 mOsm/kg. Khoảng trống thẩm thấu tăng gợi ý có chất tan bất thường (ethanol, methanol, ethylene glycol, mannitol...).
+    </div>
+  </div>
+
+  <!-- Tool 4: CKD-EPI 2021 -->
+  <div id="beta-ckdepi" class="beta-panel hidden">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+      <h3 style="margin:0;">eGFR theo CKD-EPI 2021 (không phân biệt chủng tộc)</h3>
+      <button type="button" class="beta-mini-btn" id="betaCkdSyncBtn">↻ Lấy từ hồ sơ bệnh nhân</button>
+    </div>
+    <div class="grid">
+      <div class="field"><label for="bCkdAge">Tuổi (năm, ≥ 18)</label><input id="bCkdAge" type="number" min="18" max="120" step="1" placeholder="vd: 58"><span class="beta-unit-hint">Áp dụng cho người trưởng thành</span></div>
+      <div class="field"><label for="bCkdSex">Giới tính sinh học</label><select id="bCkdSex"><option value="male">Nam</option><option value="female">Nữ</option></select></div>
+      <div class="field"><label for="bCkdScr">Creatinin huyết thanh (<span id="bCkdUnitLbl">μmol/L</span>)</label><input id="bCkdScr" type="number" step="0.01" placeholder="vd: 115 hoặc 1.3"><span class="beta-unit-hint">1 mg/dL = 88,4 μmol/L</span></div>
+      <div class="field"><label for="bCkdUnit">Đơn vị Creatinin</label><select id="bCkdUnit"><option value="umol">μmol/L</option><option value="mg">mg/dL</option></select></div>
+    </div>
+    <div id="bCkdOut" class="beta-out">Nhập tuổi, giới và creatinin (hoặc bấm "Lấy từ hồ sơ bệnh nhân") để tính eGFR.</div>
+    <div class="beta-formula">
+      <strong>Công thức &amp; giải thích:</strong><br />
+      • <code>eGFR = 142 × min(Scr/κ, 1)^α × max(Scr/κ, 1)^−1,200 × 0,9938^Tuổi × (1,012 nếu nữ)</code> (Scr tính bằng mg/dL).<br />
+      • Hệ số: <strong>Nữ</strong> (κ = 0,7; α = −0,241) · <strong>Nam</strong> (κ = 0,9; α = −0,302).<br />
+      • <em>Giải thích:</em> Phiên bản CKD-EPI 2021 bỏ hệ số chủng tộc, chuẩn để phân giai đoạn bệnh thận mạn (G1–G5). Khác với Cockcroft-Gault (mL/phút) thường dùng để hiệu chỉnh liều thuốc, eGFR được chuẩn hóa theo diện tích da 1,73 m².
+    </div>
+  </div>
+
+  <!-- Tool 5: Corticoid Equivalent -->
+  <div id="beta-steroid" class="beta-panel hidden">
+    <h3 style="margin:0 0 8px;">Chuyển đổi liều Corticoid tương đương</h3>
+    <div class="grid">
+      <div class="field"><label for="bStDrug">Thuốc đang dùng (liều chuẩn tương đương)</label><select id="bStDrug">
+        <option value="hydro">Hydrocortison (20 mg)</option>
+        <option value="prednisolone">Prednisolon (5 mg)</option>
+        <option value="prednisone">Prednison (5 mg)</option>
+        <option value="methyl" selected>Methylprednisolon (4 mg)</option>
+        <option value="triam">Triamcinolon (4 mg)</option>
+        <option value="dexa">Dexamethason (0,75 mg)</option>
+      </select></div>
+      <div class="field"><label for="bStDose">Liều hiện tại (mg / ngày hoặc mg / liều)</label><input id="bStDose" type="number" step="0.25" min="0" value="16"><span class="beta-unit-hint">Nhập tổng liều muốn quy đổi bằng mg</span></div>
+    </div>
+    <div id="bStOut" class="beta-out"></div>
+    <div class="beta-formula">
+      <strong>Công thức &amp; giải thích:</strong><br />
+      • <code>Liều thuốc mới (mg) = Liều đang dùng × (Liều chuẩn thuốc mới / Liều chuẩn thuốc đang dùng)</code>.<br />
+      • Tỷ lệ chuẩn kháng viêm: <code>Hydrocortison 20 mg ≈ Prednisolon/Prednison 5 mg ≈ Methylprednisolon/Triamcinolon 4 mg ≈ Dexamethason 0,75 mg</code>.<br />
+      • <em>Giải thích:</em> Bảng chỉ quy đổi hoạt lực kháng viêm glucocorticoid — chưa tính khác biệt về tác dụng giữ muối nước (mineralocorticoid) hay thời gian bán thải (ngắn: Hydrocortison; trung bình: Prednisolon/Methylpred; dài: Dexamethason).
+    </div>
+  </div>
+
+  <details class="ref-details" style="margin-top:14px"><summary>Ghi chú mở rộng cho mục Beta</summary>
+    <p>Mọi công cụ mới thêm vào mục Beta sẽ tiếp tục giữ đúng chuẩn 3 phần (Đơn vị đầu vào rõ ràng · Kết quả &amp; diễn giải · Công thức &amp; giải thích) và tách biệt an toàn khỏi 5 tab chính (<code>f1–f5</code>).</p>
+  </details>
 </div></div>
 </section>
 <div class="foot">iASupport by Dr.DTT · Công cụ tính toán tham khảo · Không thay thế phác đồ, theo dõi hoặc quyết định điều trị.</div>
@@ -1111,4 +1507,367 @@ const originalSync=syncProfile;syncProfile=function(){window.__iaActiveTab=null;
 })();
 </script>
 
+<script id="ia-beta-script">
+(() => {
+  const byId = (id) => document.getElementById(id);
+  const num = (id) => {
+    const v = parseFloat((byId(id)?.value || '').replace(',', '.'));
+    return Number.isFinite(v) ? v : null;
+  };
+  const fmt = (x, d = 1) => Number.isFinite(x) ? Number(x).toFixed(d).replace(/\.0+$/, '') : '—';
+
+  function copyBtnHtml(text) {
+    const safe = String(text || '').replace(/"/g, '&quot;');
+    return `<button type="button" class="beta-mini-btn" data-beta-copy="${safe}">📋 Copy 1 dòng</button>`;
+  }
+
+  function updateUnitLabels() {
+    if (byId('bGluUnitLbl')) byId('bGluUnitLbl').textContent = byId('bGluUnit').value === 'mmol' ? 'mmol/L' : 'mg/dL';
+    if (byId('bAlbUnitLbl')) byId('bAlbUnitLbl').textContent = byId('bAlbUnit').value === 'gl' ? 'g/L' : 'g/dL';
+    if (byId('bCaUnitLbl')) byId('bCaUnitLbl').textContent = byId('bCaUnit').value === 'mmol' ? 'mmol/L' : 'mg/dL';
+    if (byId('bOsGluLbl')) byId('bOsGluLbl').textContent = byId('bOsGluU').value === 'mmol' ? 'mmol/L' : 'mg/dL';
+    if (byId('bOsUreaLbl')) {
+      const m = byId('bOsUreaU').value;
+      byId('bOsUreaLbl').textContent = m === 'urea_mmol' ? 'mmol/L' : 'mg/dL';
+    }
+    if (byId('bCkdUnitLbl')) byId('bCkdUnitLbl').textContent = byId('bCkdUnit').value === 'umol' ? 'μmol/L' : 'mg/dL';
+  }
+
+  function showBetaTab(isBeta) {
+    const panel = byId('beta');
+    if (!panel) return;
+    panel.classList.toggle('hidden', !isBeta);
+    if (isBeta) {
+      ['f1','f2','f3','f4','f5'].forEach(id => byId(id)?.classList.add('hidden'));
+      const mb = byId('activeMissingBox');
+      if (mb) mb.innerHTML = '';
+      const gn = byId('naGuardNotice');
+      if (gn) gn.classList.add('hidden');
+      document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === 'beta'));
+      syncAllFromPatientIfEmpty();
+      updateUnitLabels();
+      recalcAll();
+    }
+  }
+
+  document.addEventListener('click', (e) => {
+    const tab = e.target.closest?.('.tab[data-tab]');
+    if (tab) {
+      if (tab.dataset.tab === 'beta') {
+        e.preventDefault();
+        e.stopPropagation();
+        window.__iaActiveTab = 'beta';
+        showBetaTab(true);
+      } else {
+        byId('beta')?.classList.add('hidden');
+      }
+      return;
+    }
+
+    const sub = e.target.closest?.('[data-beta-tool]');
+    if (sub) {
+      const target = sub.dataset.betaTool;
+      document.querySelectorAll('[data-beta-tool]').forEach(b => b.classList.toggle('active', b === sub));
+      document.querySelectorAll('.beta-panel').forEach(p => p.classList.toggle('hidden', p.id !== 'beta-' + target));
+      return;
+    }
+
+    const cbtn = e.target.closest?.('[data-beta-copy]');
+    if (cbtn) {
+      const txt = cbtn.dataset.betaCopy || '';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).catch(() => {});
+      }
+      const old = cbtn.textContent;
+      cbtn.textContent = '✓ Đã copy';
+      setTimeout(() => { if (cbtn.isConnected) cbtn.textContent = old; }, 1400);
+    }
+  }, true);
+
+  function getActivePatientSafe() {
+    try { if (typeof patient === 'function') return patient(); } catch {}
+    return null;
+  }
+
+  function syncNa(force = false) {
+    const p = getActivePatientSafe();
+    if (!p) return;
+    if (p.na && (force || !byId('bNaMeas').value)) byId('bNaMeas').value = p.na;
+    if (p.na && (force || !byId('bAgNa').value)) byId('bAgNa').value = p.na;
+    if (p.hco && (force || !byId('bAgHco').value)) byId('bAgHco').value = p.hco;
+    if (p.na && (force || !byId('bOsNa').value)) byId('bOsNa').value = p.na;
+  }
+
+  function syncCkd(force = false) {
+    const p = getActivePatientSafe();
+    if (!p) return;
+    try {
+      const a = typeof currentAge === 'function' ? currentAge(p) : null;
+      if (a != null && (force || !byId('bCkdAge').value)) byId('bCkdAge').value = a;
+    } catch {}
+    if (p.sex) {
+      const sx = String(p.sex).toLowerCase().includes('f') || String(p.sex).toLowerCase().includes('nữ') ? 'female' : 'male';
+      byId('bCkdSex').value = sx;
+    }
+    if (p.scr && (force || !byId('bCkdScr').value)) byId('bCkdScr').value = p.scr;
+    if (p.scrUnit) byId('bCkdUnit').value = String(p.scrUnit).toLowerCase().includes('mg') ? 'mg' : 'umol';
+    updateUnitLabels();
+  }
+
+  function syncAllFromPatientIfEmpty() { syncNa(false); syncCkd(false); }
+
+  byId('betaNaSyncBtn')?.addEventListener('click', () => { syncNa(true); calcCorrNa(); });
+  byId('betaAgSyncBtn')?.addEventListener('click', () => { syncNa(true); calcAgCa(); });
+  byId('betaOsmoSyncBtn')?.addEventListener('click', () => { syncNa(true); calcOsmo(); });
+  byId('betaCkdSyncBtn')?.addEventListener('click', () => { syncCkd(true); calcCkdEpi(); });
+
+  // 1. Corrected Na
+  function calcCorrNa() {
+    updateUnitLabels();
+    const out = byId('bNaOut');
+    const na = num('bNaMeas'), glu = num('bGluVal'), unit = byId('bGluUnit').value;
+    if (na == null || glu == null) {
+      out.innerHTML = 'Nhập Na⁺ và đường huyết để nhận kết quả và diễn giải.';
+      return;
+    }
+    const gluMg = unit === 'mmol' ? glu * 18.0182 : glu;
+    const excess100 = Math.max(0, (gluMg - 100) / 100);
+    const katz = na + 1.6 * excess100;
+    const hillier = na + 2.4 * excess100;
+
+    let cls = '';
+    let interp = '';
+    if (katz < 135) {
+      cls = 'warn';
+      interp = `<strong>Diễn giải:</strong> Na⁺ hiệu chỉnh vẫn thấp (&lt; 135 mmol/L) → <strong>hạ Natri máu thực sự</strong> (hoặc phối hợp cả tăng đường huyết và hạ Natri thật). Cần đánh giá nguyên nhân và theo dõi tốc độ bù an toàn.`;
+    } else if (katz > 145) {
+      cls = 'warn';
+      interp = `<strong>Diễn giải:</strong> Na⁺ hiệu chỉnh cao (&gt; 145 mmol/L) → gợi ý <strong>thiếu nước tự do / tăng Natri máu thực sự</strong> do lợi niệu thẩm thấu. Cân nhắc bù dịch nhược trương theo lâm sàng.`;
+    } else {
+      interp = `<strong>Diễn giải:</strong> Na⁺ hiệu chỉnh trong giới hạn bình thường (135–145 mmol/L) → nhiều khả năng <strong>hạ Natri máu giả tạo (chuyển dịch nước)</strong> do tăng đường huyết; ưu tiên kiểm soát đường huyết và bù dịch.`;
+    }
+    if (gluMg > 400) {
+      interp += ' <em>Lưu ý:</em> Đường huyết &gt; 400 mg/dL, nên đối chiếu thêm công thức <strong>Hillier (+2,4)</strong>.';
+    }
+
+    const copyTxt = `Na⁺ đo ${fmt(na,1)} mmol/L, Glucose ${fmt(glu,1)} ${unit==='mmol'?'mmol/L':'mg/dL'} → Na⁺ hiệu chỉnh Katz ${fmt(katz,1)} / Hillier ${fmt(hillier,1)} mmol/L`;
+    out.innerHTML = `
+      <div class="beta-out-head">
+        <span class="beta-big">Katz: ${fmt(katz,1)} · Hillier: ${fmt(hillier,1)} mmol/L</span>
+        ${copyBtnHtml(copyTxt)}
+      </div>
+      <div class="beta-grid-row">
+        <div class="beta-kv"><small>Đường huyết quy đổi</small><strong>${fmt(gluMg,0)} mg/dL (${fmt(gluMg/18.0182,1)} mmol/L)</strong></div>
+        <div class="beta-kv"><small>Katz (+1,6 / 100 mg/dL)</small><strong>${fmt(katz,1)} mmol/L</strong></div>
+        <div class="beta-kv"><small>Hillier (+2,4 / 100 mg/dL)</small><strong>${fmt(hillier,1)} mmol/L</strong></div>
+      </div>
+      <div class="beta-interp ${cls}">${interp}</div>
+    `;
+  }
+
+  // 2. Anion Gap & Corrected Ca
+  function calcAgCa() {
+    updateUnitLabels();
+    const out = byId('bAgOut');
+    const na = num('bAgNa'), cl = num('bAgCl'), hco = num('bAgHco');
+    const albRaw = num('bAlbVal'), albUnit = byId('bAlbUnit').value;
+    const caRaw = num('bCaVal'), caUnit = byId('bCaUnit').value;
+    if (na == null && caRaw == null) {
+      out.innerHTML = 'Nhập Na⁺, Cl⁻, HCO₃⁻ (thêm Albumin và Ca²⁺ nếu có) để phân tích và diễn giải.';
+      return;
+    }
+    const albGdl = albRaw != null ? (albUnit === 'gl' ? albRaw / 10 : albRaw) : null;
+    const albGl = albGdl != null ? albGdl * 10 : null;
+    const cards = [];
+    const interps = [];
+    const parts = [];
+    let isWarn = false;
+
+    if (na != null && cl != null && hco != null) {
+      const ag = na - (cl + hco);
+      let agUse = ag;
+      cards.push(`<div class="beta-kv"><small>Anion Gap đo được (chuẩn 8–12)</small><strong>${fmt(ag,1)} mEq/L</strong></div>`);
+      if (albGdl != null) {
+        agUse = ag + 2.5 * (4 - albGdl);
+        cards.push(`<div class="beta-kv"><small>AG hiệu chỉnh Albumin</small><strong>${fmt(agUse,1)} mEq/L</strong></div>`);
+      }
+
+      if (agUse > 12) {
+        isWarn = true;
+        interps.push(`<strong>Toan chuyển hóa tăng AG</strong> (AG${albGdl!=null?'hc':''} = ${fmt(agUse,1)} &gt; 12 mEq/L): nghĩ tới nhóm nguyên nhân MUDPILES (nhiễm toan ceton, lactate, suy thận, ngộ độc...).`);
+        const deltaAg = agUse - 12;
+        const deltaHco = 24 - hco;
+        if (deltaHco > 0) {
+          const ratio = deltaAg / deltaHco;
+          let rMsg = '';
+          if (ratio < 1) rMsg = 'Gợi ý kèm <strong>toan chuyển hóa không tăng AG</strong> (ví dụ tiêu chảy, toan hóa ống thận).';
+          else if (ratio > 2) rMsg = 'Gợi ý kèm <strong>kiềm chuyển hóa đồng thời</strong> (hoặc tăng HCO₃⁻ mạn bù trừ).';
+          else rMsg = 'Gợi ý <strong>toan chuyển hóa tăng AG đơn thuần</strong>.';
+          cards.push(`<div class="beta-kv"><small>Delta Ratio (ΔAG / ΔHCO₃⁻)</small><strong>${fmt(ratio,2)}</strong></div>`);
+          interps.push(`Delta Ratio = ${fmt(ratio,2)}: ${rMsg}`);
+        }
+      } else if (hco < 22) {
+        interps.push(`<strong>AG bình thường (${fmt(agUse,1)} mEq/L) kèm HCO₃⁻ thấp:</strong> gợi ý toan chuyển hóa tăng Clo / không tăng AG (mất HCO₃⁻ qua tiêu hóa hoặc thận).`);
+      } else {
+        interps.push(`<strong>AG bình thường (${fmt(agUse,1)} mEq/L)</strong> và HCO₃⁻ không giảm.`);
+      }
+      parts.push(`AG ${fmt(ag,1)}${albGdl!=null?` (AGhc ${fmt(agUse,1)})`:''} mEq/L`);
+    }
+
+    if (caRaw != null && albGdl != null) {
+      const caMg = caUnit === 'mmol' ? caRaw * 4.008 : caRaw;
+      const corrCaMg = caMg + 0.8 * (4 - albGdl);
+      const corrCaMmol = caUnit === 'mmol' ? caRaw + 0.02 * (40 - albGl) : corrCaMg / 4.008;
+      cards.push(`<div class="beta-kv"><small>Ca²⁺ hiệu chỉnh Albumin</small><strong>${fmt(corrCaMmol,2)} mmol/L (${fmt(corrCaMg,2)} mg/dL)</strong></div>`);
+      if (corrCaMmol < 2.1) { isWarn = true; interps.push(`<strong>Hạ Calci máu thực sự</strong> (Ca²⁺hc ${fmt(corrCaMmol,2)} &lt; 2,1 mmol/L).`); }
+      else if (corrCaMmol > 2.6) { isWarn = true; interps.push(`<strong>Tăng Calci máu</strong> (Ca²⁺hc ${fmt(corrCaMmol,2)} &gt; 2,6 mmol/L).`); }
+      else interps.push(`<strong>Calci máu hiệu chỉnh bình thường</strong> (${fmt(corrCaMmol,2)} mmol/L).`);
+      parts.push(`Ca²⁺hc ${fmt(corrCaMmol,2)} mmol/L`);
+    }
+
+    if (!cards.length) {
+      out.innerHTML = 'Vui lòng nhập đủ cặp thông số (Na⁺/Cl⁻/HCO₃⁻ hoặc Ca²⁺ + Albumin).';
+      return;
+    }
+    const copyTxt = parts.join(' · ');
+    out.innerHTML = `
+      <div class="beta-out-head"><strong>Kết quả phân tích</strong>${copyBtnHtml(copyTxt)}</div>
+      <div class="beta-grid-row">${cards.join('')}</div>
+      <div class="beta-interp ${isWarn ? 'warn' : ''}">${interps.join('<br />')}</div>
+    `;
+  }
+
+  // 3. Osmolality
+  function calcOsmo() {
+    updateUnitLabels();
+    const out = byId('bOsOut');
+    const na = num('bOsNa'), glu = num('bOsGlu'), urea = num('bOsUrea');
+    if (na == null || glu == null || urea == null) {
+      out.innerHTML = 'Nhập Na⁺, Glucose và Urea/BUN để ước tính và diễn giải.';
+      return;
+    }
+    const gluMmol = byId('bOsGluU').value === 'mg' ? glu / 18.0182 : glu;
+    const uMode = byId('bOsUreaU').value;
+    const ureaMmol = uMode === 'urea_mmol' ? urea : (uMode === 'bun_mg' ? urea / 2.801 : urea / 6.006);
+    const calcOsm = 2 * na + gluMmol + ureaMmol;
+    const meas = num('bOsMeas');
+    const gap = meas != null ? meas - calcOsm : null;
+
+    let cls = '';
+    const msgs = [];
+    if (calcOsm < 275) { cls = 'info'; msgs.push('<strong>Giảm áp lực thẩm thấu máu (&lt; 275 mOsm/kg):</strong> thường gặp trong hạ Natri máu nhược trương (SIADH, thừa dịch, dùng lợi tiểu...).'); }
+    else if (calcOsm > 295) { cls = 'warn'; msgs.push('<strong>Tăng áp lực thẩm thấu máu (&gt; 295 mOsm/kg):</strong> gặp trong mất nước nặng, tăng Natri máu, tăng đường huyết (HHS/DKA) hoặc tăng Urea máu.'); }
+    else msgs.push('<strong>Áp lực thẩm thấu máu bình thường (275–295 mOsm/kg).</strong>');
+
+    if (gap != null) {
+      if (gap > 10) { cls = 'warn'; msgs.push(`<strong>Osmolar Gap tăng (${fmt(gap,1)} &gt; 10 mOsm/kg):</strong> nghi ngờ có chất tan hoạt thẩm thấu không đo được (cồn/ethanol, methanol, ethylene glycol, mannitol...).`); }
+      else msgs.push(`<strong>Osmolar Gap bình thường (${fmt(gap,1)} ≤ 10 mOsm/kg).</strong>`);
+    }
+
+    const copyTxt = `Osm ước tính ${fmt(calcOsm,1)} mOsm/kg${gap!=null?` · Osmolar gap ${fmt(gap,1)}`:''}`;
+    out.innerHTML = `
+      <div class="beta-out-head">
+        <span class="beta-big">${fmt(calcOsm,1)} mOsm/kg</span>
+        ${copyBtnHtml(copyTxt)}
+      </div>
+      <div class="beta-grid-row">
+        <div class="beta-kv"><small>Đánh giá Osm (chuẩn 275–295)</small><strong>${calcOsm < 275 ? 'Giảm' : calcOsm > 295 ? 'Tăng' : 'Bình thường'}</strong></div>
+        ${gap != null ? `<div class="beta-kv"><small>Osmolar Gap (chuẩn ≤ 10)</small><strong>${fmt(gap,1)} mOsm/kg</strong></div>` : ''}
+      </div>
+      <div class="beta-interp ${cls}">${msgs.join('<br />')}</div>
+    `;
+  }
+
+  // 4. CKD-EPI 2021
+  function calcCkdEpi() {
+    updateUnitLabels();
+    const out = byId('bCkdOut');
+    const age = num('bCkdAge'), scrRaw = num('bCkdScr');
+    const sex = byId('bCkdSex').value;
+    const unit = byId('bCkdUnit').value;
+    if (age == null || scrRaw == null || age < 18 || scrRaw <= 0) {
+      out.innerHTML = 'Nhập tuổi (≥ 18) và creatinin huyết thanh &gt; 0 để tính eGFR CKD-EPI 2021.';
+      return;
+    }
+    const scrMg = unit === 'umol' ? scrRaw / 88.4 : scrRaw;
+    const k = sex === 'female' ? 0.7 : 0.9;
+    const a = sex === 'female' ? -0.241 : -0.302;
+    const fSex = sex === 'female' ? 1.012 : 1;
+    const r = scrMg / k;
+    const egfr = 142 * Math.pow(Math.min(r, 1), a) * Math.pow(Math.max(r, 1), -1.2) * Math.pow(0.9938, age) * fSex;
+
+    let stage, desc, cls = '';
+    if (egfr >= 90) { stage = 'G1 (≥ 90)'; desc = 'Bình thường hoặc tăng (nếu không có bằng chứng tổn thương thận khác).'; }
+    else if (egfr >= 60) { stage = 'G2 (60–89)'; desc = 'Giảm nhẹ chức năng lọc cầu thận.'; cls = 'info'; }
+    else if (egfr >= 45) { stage = 'G3a (45–59)'; desc = 'Giảm nhẹ đến trung bình — cân nhắc theo dõi và rà soát thuốc độc thận.'; cls = 'info'; }
+    else if (egfr >= 30) { stage = 'G3b (30–44)'; desc = 'Giảm trung bình đến nặng — cần kiểm tra chỉnh liều thuốc đào thải qua thận.'; cls = 'warn'; }
+    else if (egfr >= 15) { stage = 'G4 (15–29)'; desc = 'Giảm nặng chức năng thận — khuyến cáo theo dõi chuyên khoa Thận.'; cls = 'warn'; }
+    else { stage = 'G5 (&lt; 15)'; desc = 'Suy thận giai đoạn cuối — đánh giá chỉ định điều trị thay thế thận.'; cls = 'warn'; }
+
+    const copyTxt = `eGFR (CKD-EPI 2021) = ${fmt(egfr,1)} mL/phút/1,73m² · Giai đoạn ${stage.replace('&lt;','<')}`;
+    out.innerHTML = `
+      <div class="beta-out-head">
+        <span class="beta-big">${fmt(egfr,1)} mL/phút/1,73 m²</span>
+        ${copyBtnHtml(copyTxt)}
+      </div>
+      <div class="beta-grid-row">
+        <div class="beta-kv"><small>Phân giai đoạn KDIGO</small><strong>${stage}</strong></div>
+        <div class="beta-kv"><small>Creatinin quy đổi</small><strong>${fmt(scrMg,2)} mg/dL (${fmt(scrMg*88.4,0)} μmol/L)</strong></div>
+      </div>
+      <div class="beta-interp ${cls}"><strong>Diễn giải:</strong> ${desc}</div>
+    `;
+  }
+
+  // 5. Corticoid Converter
+  const STEROIDS = [
+    { id: 'hydro', name: 'Hydrocortison', eq: 20, half: 'Ngắn (8–12h)' },
+    { id: 'prednisolone', name: 'Prednisolon', eq: 5, half: 'TB (12–36h)' },
+    { id: 'prednisone', name: 'Prednison', eq: 5, half: 'TB (12–36h)' },
+    { id: 'methyl', name: 'Methylprednisolon', eq: 4, half: 'TB (12–36h)' },
+    { id: 'triam', name: 'Triamcinolon', eq: 4, half: 'TB (12–36h)' },
+    { id: 'dexa', name: 'Dexamethason', eq: 0.75, half: 'Dài (36–54h)' }
+  ];
+  function calcSteroid() {
+    const out = byId('bStOut');
+    const curId = byId('bStDrug').value;
+    const dose = num('bStDose');
+    if (dose == null || dose < 0) {
+      out.innerHTML = 'Nhập liều thuốc hợp lệ (mg).';
+      return;
+    }
+    const base = STEROIDS.find(x => x.id === curId) || STEROIDS[3];
+    const ratio = dose / base.eq;
+    const predEq = ratio * 5;
+    let levelNote = '';
+    if (predEq < 7.5) levelNote = 'Mức liều tương đương <strong>thấp</strong> (&lt; 7,5 mg/ngày Prednisolon).';
+    else if (predEq <= 30) levelNote = 'Mức liều tương đương <strong>trung bình</strong> (7,5–30 mg/ngày Prednisolon).';
+    else levelNote = 'Mức liều tương đương <strong>cao</strong> (&gt; 30 mg/ngày Prednisolon) — lưu ý bảo vệ dạ dày, theo dõi đường huyết và giảm liều từ từ nếu dùng kéo dài.';
+
+    const items = STEROIDS.map(s => `<div class="beta-kv"><small>${s.name} · ${s.half}</small><strong>${fmt(ratio * s.eq, s.eq < 1 ? 2 : 1)} mg</strong></div>`).join('');
+    const copyTxt = `${base.name} ${fmt(dose,1)} mg ≈ Prednisolon ${fmt(predEq,1)} mg ≈ Methylprednisolon ${fmt(ratio*4,1)} mg ≈ Dexamethason ${fmt(ratio*0.75,2)} mg`;
+    out.innerHTML = `
+      <div class="beta-out-head"><strong>Bảng liều tương đương kháng viêm</strong>${copyBtnHtml(copyTxt)}</div>
+      <div class="beta-grid-row">${items}</div>
+      <div class="beta-interp info"><strong>Diễn giải:</strong> ${levelNote}</div>
+    `;
+  }
+
+  function recalcAll() {
+    updateUnitLabels();
+    calcCorrNa();
+    calcAgCa();
+    calcOsmo();
+    calcCkdEpi();
+    calcSteroid();
+  }
+
+  ['bNaMeas','bGluVal','bGluUnit'].forEach(id => byId(id)?.addEventListener('input', calcCorrNa));
+  ['bAgNa','bAgCl','bAgHco','bAlbVal','bAlbUnit','bCaVal','bCaUnit'].forEach(id => byId(id)?.addEventListener('input', calcAgCa));
+  ['bOsNa','bOsGlu','bOsGluU','bOsUrea','bOsUreaU','bOsMeas'].forEach(id => byId(id)?.addEventListener('input', calcOsmo));
+  ['bCkdAge','bCkdSex','bCkdScr','bCkdUnit'].forEach(id => byId(id)?.addEventListener('input', calcCkdEpi));
+  ['bStDrug','bStDose'].forEach(id => byId(id)?.addEventListener('input', calcSteroid));
+  updateUnitLabels();
+  calcSteroid();
+})();
+</script>
 </body></html>

@@ -1,6 +1,286 @@
 <!doctype html>
 <html lang="vi">
 <head>
+<script id="drdtt-idb-engine">
+(() => {
+  const DB_NAME = 'DrDttToolboxDB';
+  const STORE_NAME = 'kv';
+  const DB_VERSION = 1;
+
+  const nativeLS = (() => {
+    try { return window.localStorage; } catch { return null; }
+  })();
+  const proto = window.Storage && window.Storage.prototype;
+  const nativeGet = proto ? proto.getItem : null;
+  const nativeSet = proto ? proto.setItem : null;
+  const nativeRemove = proto ? proto.removeItem : null;
+  const nativeClear = proto ? proto.clear : null;
+  const nativeKey = proto ? proto.key : null;
+
+  // In-memory synchronous cache so all legacy apps & scripts keep working instantaneously
+  const cache = new Map();
+  let db = null;
+  let hasIDB = false;
+
+  // Seed cache immediately from any legacy localStorage items before migration completes
+  if (nativeLS && nativeKey && nativeGet) {
+    try {
+      for (let i = 0; i < nativeLS.length; i++) {
+        const k = nativeKey.call(nativeLS, i);
+        if (k != null) cache.set(k, nativeGet.call(nativeLS, k));
+      }
+    } catch {}
+  }
+
+  function openDB() {
+    return new Promise((resolve) => {
+      if (!window.indexedDB) return resolve(null);
+      try {
+        const req = indexedDB.open(DB_NAME, DB_VERSION);
+        req.onupgradeneeded = () => {
+          const d = req.result;
+          if (!d.objectStoreNames.contains(STORE_NAME)) {
+            d.createObjectStore(STORE_NAME, { keyPath: 'key' });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => resolve(null);
+        req.onblocked = () => resolve(null);
+      } catch {
+        resolve(null);
+      }
+    });
+  }
+
+  function idbGetAll(d) {
+    return new Promise((resolve) => {
+      try {
+        const tx = d.transaction(STORE_NAME, 'readonly');
+        const store = tx.objectStore(STORE_NAME);
+        const req = store.getAll();
+        req.onsuccess = () => resolve(Array.isArray(req.result) ? req.result : []);
+        req.onerror = () => resolve([]);
+      } catch {
+        resolve([]);
+      }
+    });
+  }
+
+  function idbPut(d, key, value) {
+    return new Promise((resolve, reject) => {
+      try {
+        const tx = d.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).put({ key: String(key), value: String(value), updatedAt: Date.now() });
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => reject(tx.error || new Error('Lỗi ghi IndexedDB'));
+        tx.onabort = () => reject(tx.error || new Error('Giao dịch IndexedDB bị hủy'));
+      } catch (e) {
+        reject(e);
+      }
+    });
+  }
+
+  function idbDelete(d, key) {
+    return new Promise((resolve) => {
+      try {
+        const tx = d.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).delete(String(key));
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => resolve(false);
+      } catch {
+        resolve(false);
+      }
+    });
+  }
+
+  function idbClearAll(d) {
+    return new Promise((resolve) => {
+      try {
+        const tx = d.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).clear();
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => resolve(false);
+      } catch {
+        resolve(false);
+      }
+    });
+  }
+
+  // Override Storage.prototype ONLY for window.localStorage (never sessionStorage)
+  if (proto && nativeLS) {
+    proto.getItem = function (k) {
+      if (this === nativeLS) {
+        const sk = String(k);
+        return cache.has(sk) ? cache.get(sk) : null;
+      }
+      return nativeGet.call(this, k);
+    };
+
+    proto.setItem = function (k, v) {
+      if (this === nativeLS) {
+        const sk = String(k);
+        const sv = String(v);
+        cache.set(sk, sv);
+        if (db) {
+          idbPut(db, sk, sv).catch(() => {});
+          // Keep native localStorage completely empty for migrated keys
+          try { nativeRemove.call(nativeLS, sk); } catch {}
+        } else {
+          // If IDB hasn't finished opening yet, wait for readyPromise instead of hitting 5MB limit
+          readyPromise.then(() => {
+            if (db) {
+              idbPut(db, sk, sv).catch(() => {});
+              try { nativeRemove.call(nativeLS, sk); } catch {}
+            } else {
+              try { nativeSet.call(nativeLS, sk, sv); } catch {}
+            }
+          });
+        }
+        return;
+      }
+      return nativeSet.call(this, k, v);
+    };
+
+    proto.removeItem = function (k) {
+      if (this === nativeLS) {
+        const sk = String(k);
+        cache.delete(sk);
+        if (db) idbDelete(db, sk);
+        try { nativeRemove.call(nativeLS, sk); } catch {}
+        return;
+      }
+      return nativeRemove.call(this, k);
+    };
+
+    proto.clear = function () {
+      if (this === nativeLS) {
+        cache.clear();
+        if (db) idbClearAll(db);
+        try { nativeClear.call(nativeLS); } catch {}
+        return;
+      }
+      return nativeClear.call(this);
+    };
+
+    proto.key = function (i) {
+      if (this === nativeLS) {
+        const keys = Array.from(cache.keys());
+        return (i >= 0 && i < keys.length) ? keys[i] : null;
+      }
+      return nativeKey.call(this, i);
+    };
+  }
+
+  const readyPromise = (async () => {
+    db = await openDB();
+    if (!db) {
+      hasIDB = false;
+      window.dispatchEvent(new CustomEvent('drdtt-idb-ready', { detail: { hasIDB: false } }));
+      return false;
+    }
+    hasIDB = true;
+
+    const existingRows = await idbGetAll(db);
+    const idbKeys = new Set();
+    for (const row of existingRows) {
+      if (row && typeof row.key === 'string') {
+        idbKeys.add(row.key);
+        cache.set(row.key, row.value);
+      }
+    }
+
+    // One-time auto-migration: move ALL remaining keys from native localStorage into IndexedDB & clear localStorage
+    const legacyKeys = [];
+    if (nativeLS && nativeKey && nativeGet) {
+      try {
+        for (let i = 0; i < nativeLS.length; i++) {
+          const k = nativeKey.call(nativeLS, i);
+          if (k != null) legacyKeys.push(k);
+        }
+      } catch {}
+    }
+
+    let migratedCount = 0;
+    for (const k of legacyKeys) {
+      try {
+        const val = nativeGet.call(nativeLS, k);
+        if (val != null && !idbKeys.has(k)) {
+          await idbPut(db, k, val);
+          cache.set(k, val);
+          migratedCount++;
+        }
+        // Remove from native localStorage so the 5MB ceiling is freed up
+        nativeRemove.call(nativeLS, k);
+      } catch {}
+    }
+
+    window.dispatchEvent(new CustomEvent('drdtt-idb-ready', {
+      detail: { hasIDB: true, migratedCount, totalKeys: cache.size }
+    }));
+    return true;
+  })();
+
+  window.DrDttIDB = {
+    DB_NAME,
+    ready: () => readyPromise,
+    hasIDB: () => hasIDB,
+    cache,
+    get(key) {
+      const sk = String(key);
+      return cache.has(sk) ? cache.get(sk) : null;
+    },
+    getJSON(key, fallback = null) {
+      try {
+        const raw = this.get(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    },
+    async set(key, value) {
+      await readyPromise;
+      const sk = String(key);
+      const sv = String(value);
+      cache.set(sk, sv);
+      if (db) {
+        await idbPut(db, sk, sv);
+        try { if (nativeLS && nativeRemove) nativeRemove.call(nativeLS, sk); } catch {}
+      } else if (nativeLS && nativeSet) {
+        nativeSet.call(nativeLS, sk, sv);
+      }
+    },
+    async setJSON(key, obj) {
+      return this.set(key, JSON.stringify(obj));
+    },
+    async remove(key) {
+      await readyPromise;
+      const sk = String(key);
+      cache.delete(sk);
+      if (db) await idbDelete(db, sk);
+      try { if (nativeLS && nativeRemove) nativeRemove.call(nativeLS, sk); } catch {}
+    },
+    stats() {
+      let bytes = 0;
+      const perKey = {};
+      for (const [k, v] of cache.entries()) {
+        const sz = new Blob([String(v || '')]).size;
+        bytes += sz;
+        perKey[k] = sz;
+      }
+      const fmt = bytes < 1024
+        ? bytes + ' B'
+        : bytes < 1024 * 1024
+          ? (bytes / 1024).toFixed(1) + ' KB'
+          : (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+      return { count: cache.size, bytes, formatted: fmt, perKey };
+    },
+    buildIframeBridgeTag() {
+      // Runs inside srcdoc iframes so iframe localStorage calls also route directly to parent IndexedDB
+      return '<script id="drdtt-idb-iframe-bridge">(()=>{try{const P=window.parent;if(!P||P===window||!P.DrDttIDB)return;const API=P.DrDttIDB;const ls=window.localStorage;const pr=window.Storage&&window.Storage.prototype;if(!pr||!ls)return;const og=pr.getItem,os=pr.setItem,or=pr.removeItem,oc=pr.clear,ok=pr.key;pr.getItem=function(k){return this===ls?API.get(k):og.call(this,k)};pr.setItem=function(k,v){if(this===ls){API.set(k,v);return}return os.call(this,k,v)};pr.removeItem=function(k){if(this===ls){API.remove(k);return}return or.call(this,k)};pr.clear=function(){if(this===ls){Array.from(API.cache.keys()).forEach(x=>API.remove(x));return}return oc.call(this)};pr.key=function(i){if(this===ls){const a=Array.from(API.cache.keys());return i>=0&&i<a.length?a[i]:null}return ok.call(this,i)}}catch{}})();<\/script>';
+    }
+  };
+})();
+</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#060403">
@@ -1672,20 +1952,25 @@
 
 <style id="drdtt-dual-mode-css">
   .ui-mode-switch {
+    pointer-events: auto !important;
+    position: relative;
+    z-index: 25;
     display: inline-flex;
     align-items: center;
     gap: 2px;
     padding: 2px;
     border-radius: 999px;
-    background: rgba(12, 14, 20, 0.56);
-    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(12, 14, 20, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.28);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
+    touch-action: manipulation;
   }
   .ui-mode-btn {
+    pointer-events: auto !important;
     border: 0;
     background: transparent;
-    color: rgba(241, 245, 249, 0.8);
+    color: rgba(241, 245, 249, 0.82);
     font-size: 11px;
     font-weight: 700;
     padding: 5px 10px;
@@ -1693,6 +1978,33 @@
     cursor: pointer;
     transition: all 0.16s ease;
     white-space: nowrap;
+    touch-action: manipulation;
+  }
+  #uiModeToast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translate(-50%, 16px);
+    z-index: 9999;
+    padding: 9px 16px;
+    border-radius: 999px;
+    background: rgba(15, 18, 26, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #f8fafc;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    white-space: nowrap;
+  }
+  #uiModeToast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
   }
   .ui-mode-btn:hover { color: #fff; }
   .ui-mode-btn.active {
@@ -1707,6 +2019,7 @@
     align-items: center;
     gap: 8px;
     flex-wrap: wrap;
+    pointer-events: auto;
   }
 
   /* Desktop (Bản Web) */
@@ -2252,7 +2565,8 @@
           <button type="button" id="driveListBtn" style="padding:6px 11px; border-radius:999px; border:1px solid rgba(255,255,255,0.25); background:rgba(255,255,255,0.08); color:#fff; font-size:11px; font-weight:700; cursor:pointer;">Chọn bản sao lưu</button>
           <button type="button" id="driveCheckBtn" style="padding:6px 11px; border-radius:999px; border:1px solid rgba(255,255,255,0.25); background:rgba(255,255,255,0.08); color:#fff; font-size:11px; font-weight:700; cursor:pointer;">Kiểm tra đồng bộ</button>
         </div>
-        <div id="driveBackupListWrap" style="display:none; margin-top:10px; max-height:185px; overflow:auto; border-top:1px solid rgba(255,255,255,0.12); padding-top:8px;"></div>
+        <div id="idbStorageInfo" style="margin-top:8px;font-size:11px;color:#93c5fd;background:rgba(30,58,138,0.22);border:1px solid rgba(96,165,250,0.28);padding:6px 10px;border-radius:10px;line-height:1.4;">🗄 Kho lưu trữ: đang khởi tạo IndexedDB...</div>
+      <div id="driveBackupListWrap" style="display:none; margin-top:10px; max-height:185px; overflow:auto; border-top:1px solid rgba(255,255,255,0.12); padding-top:8px;"></div>
       </div>
 
       <div class="games-grid" style="grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));">
@@ -5296,7 +5610,11 @@ const toolboxCountEl = document.getElementById('toolboxCountLabel');
       if (appViewerFrame.dataset.currentApp !== appId) {
         if (EMBEDDED_APP_DOCS && EMBEDDED_APP_DOCS[appId]) {
           appViewerFrame.removeAttribute('src');
-          appViewerFrame.srcdoc = EMBEDDED_APP_DOCS[appId];
+          const rawDoc = EMBEDDED_APP_DOCS[appId];
+          const bridgeTag = window.DrDttIDB ? window.DrDttIDB.buildIframeBridgeTag() : '';
+          appViewerFrame.srcdoc = (bridgeTag && rawDoc.includes('<head>'))
+            ? rawDoc.replace('<head>', '<head>' + bridgeTag)
+            : (bridgeTag + rawDoc);
         } else {
           appViewerFrame.removeAttribute('srcdoc');
           appViewerFrame.src = app.url;
@@ -5771,12 +6089,14 @@ const toolboxCountEl = document.getElementById('toolboxCountLabel');
   const CFG_KEY = 'drdtt_drive_sync_cfg';
   const META_KEY = 'drdtt_drive_sync_meta';
 
+  const IDB = () => window.DrDttIDB;
+
   const getCfg = () => {
     try {
-      const saved = JSON.parse(localStorage.getItem(CFG_KEY) || '{}');
+      const saved = IDB() ? IDB().getJSON(CFG_KEY, {}) : JSON.parse(localStorage.getItem(CFG_KEY) || '{}');
       return {
-        webAppUrl: saved.webAppUrl || DEFAULT_GAS_URL,
-        token: saved.token || ''
+        webAppUrl: (saved && saved.webAppUrl) || DEFAULT_GAS_URL,
+        token: (saved && saved.token) || ''
       };
     } catch {
       return { webAppUrl: DEFAULT_GAS_URL, token: '' };
@@ -5788,6 +6108,14 @@ const toolboxCountEl = document.getElementById('toolboxCountLabel');
     if (!el) return;
     el.textContent = text;
     if (bg) el.style.background = bg;
+  };
+
+  const updateStorageInfo = () => {
+    const el = document.getElementById('idbStorageInfo');
+    if (!el || !IDB()) return;
+    const st = IDB().stats();
+    const label = IDB().hasIDB() ? 'IndexedDB (không giới hạn 5 MB)' : 'Bộ nhớ dự phòng';
+    el.textContent = `🗄 Kho lưu trữ: ${label} · Đang lưu ${st.formatted} (${st.count} mục dữ liệu)`;
   };
 
   const notify = (msg, ok = true) => {
@@ -5828,11 +6156,19 @@ const toolboxCountEl = document.getElementById('toolboxCountLabel');
     return json;
   }
 
-  function collectToolboxBackup() {
-    const read = (k) => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch { return null; } };
+  async function collectToolboxBackup() {
+    if (IDB()) await IDB().ready();
+    const read = (k) => {
+      try {
+        return IDB() ? IDB().getJSON(k, null) : JSON.parse(localStorage.getItem(k) || 'null');
+      } catch {
+        return null;
+      }
+    };
     return {
       format: 'drdtt-toolbox-backup',
-      version: 1,
+      version: 2,
+      storage: 'indexeddb',
       exportedAt: new Date().toISOString(),
       apps: {
         iasupport: read('iasupportdrdtd_v1'),
@@ -5873,62 +6209,73 @@ const toolboxCountEl = document.getElementById('toolboxCountLabel');
     return { merged: Array.from(map.values()), added, updated, skipped };
   }
 
-  function applyBackupMerge(data) {
+  async function applyBackupMerge(data) {
+    if (IDB()) await IDB().ready();
     const apps = (data && data.apps) ? data.apps : {};
     const summary = [];
 
     if (apps.iasupport && Array.isArray(apps.iasupport.patients)) {
       let cur = { year: apps.iasupport.year || new Date().getFullYear(), patients: [] };
-      try { cur = JSON.parse(localStorage.getItem('iasupportdrdtd_v1') || 'null') || cur; } catch {}
+      try {
+        cur = (IDB() ? IDB().getJSON('iasupportdrdtd_v1', null) : JSON.parse(localStorage.getItem('iasupportdrdtd_v1') || 'null')) || cur;
+      } catch {}
       const r = mergePatients(cur.patients, apps.iasupport.patients);
-      localStorage.setItem('iasupportdrdtd_v1', JSON.stringify({ ...apps.iasupport, ...cur, patients: r.merged }));
+      await IDB().setJSON('iasupportdrdtd_v1', { ...apps.iasupport, ...cur, patients: r.merged });
       summary.push(`iASupport (+${r.added} BN mới, ${r.updated} cập nhật, ${r.skipped} trùng)`);
     }
     if (apps.todieutri && typeof apps.todieutri === 'object') {
-      localStorage.setItem('ttd_library_v4', JSON.stringify(apps.todieutri));
+      await IDB().setJSON('ttd_library_v4', apps.todieutri);
       summary.push('Tờ điều trị');
     }
     if (Array.isArray(apps.mukbang)) {
-      localStorage.setItem('mukbang-local-menu-v1', JSON.stringify(apps.mukbang));
+      await IDB().setJSON('mukbang-local-menu-v1', apps.mukbang);
       summary.push(`Mukbang (${apps.mukbang.length} món)`);
     }
     if (apps['iv-rate'] && typeof apps['iv-rate'] === 'object') {
-      localStorage.setItem('iv_rate_converter_v1', JSON.stringify(apps['iv-rate']));
+      await IDB().setJSON('iv_rate_converter_v1', apps['iv-rate']);
       summary.push('IV Rate');
     }
     forceReloadOpenAppFrame();
+    updateStorageInfo();
     return summary.join(' · ') || 'Không có dữ liệu hợp lệ để gộp';
   }
 
-  // Init inputs
-  const cfg = getCfg();
   const urlInp = document.getElementById('gasUrlInput');
   const tokInp = document.getElementById('gasTokenInput');
-  if (urlInp) urlInp.value = cfg.webAppUrl;
-  if (tokInp && cfg.token) tokInp.value = cfg.token;
+
+  function syncCfgInputs() {
+    const c = getCfg();
+    if (urlInp) urlInp.value = c.webAppUrl;
+    if (tokInp && c.token) tokInp.value = c.token;
+  }
+
+  syncCfgInputs();
 
   document.getElementById('gasTokenToggle')?.addEventListener('click', () => {
     if (!tokInp) return;
     tokInp.type = tokInp.type === 'password' ? 'text' : 'password';
   });
 
-  document.getElementById('driveSaveCfgBtn')?.addEventListener('click', () => {
+  document.getElementById('driveSaveCfgBtn')?.addEventListener('click', async () => {
     const webAppUrl = (urlInp?.value || '').trim();
     const token = (tokInp?.value || '').trim();
     if (!webAppUrl || !token) {
       notify('Vui lòng nhập đầy đủ Web App URL và SECRET_TOKEN.', false);
       return;
     }
-    localStorage.setItem(CFG_KEY, JSON.stringify({ webAppUrl, token }));
-    notify('Đã lưu kết nối Google Drive trên thiết bị này.', true);
+    await IDB().setJSON(CFG_KEY, { webAppUrl, token });
+    updateStorageInfo();
+    notify('Đã lưu kết nối Google Drive vào IndexedDB trên thiết bị này.', true);
     setBadge('Đã lưu cấu hình', 'rgba(59,130,246,0.35)');
   });
 
   document.getElementById('driveBackupBtn')?.addEventListener('click', async () => {
     try {
       setBadge('Đang sao lưu...', 'rgba(59,130,246,0.35)');
-      const res = await callGas('backup', { data: collectToolboxBackup() });
-      localStorage.setItem(META_KEY, JSON.stringify({ fileId: res.fileId, hash: res.hash, updatedAt: res.updatedAt }));
+      const payload = await collectToolboxBackup();
+      const res = await callGas('backup', { data: payload });
+      await IDB().setJSON(META_KEY, { fileId: res.fileId, hash: res.hash, updatedAt: res.updatedAt });
+      updateStorageInfo();
       setBadge('Đã đồng bộ ✓', 'rgba(16,185,129,0.35)');
       notify(`Đã sao lưu lên Drive: ${res.fileName}`, true);
     } catch (e) {
@@ -5941,10 +6288,11 @@ const toolboxCountEl = document.getElementById('toolboxCountLabel');
     try {
       setBadge('Đang tải...', 'rgba(59,130,246,0.35)');
       const res = await callGas('restore', fileId ? { fileId } : {});
-      const info = applyBackupMerge(res.data);
-      localStorage.setItem(META_KEY, JSON.stringify({ fileId: res.fileId, hash: res.hash, updatedAt: res.updatedAt }));
+      const info = await applyBackupMerge(res.data);
+      await IDB().setJSON(META_KEY, { fileId: res.fileId, hash: res.hash, updatedAt: res.updatedAt });
+      updateStorageInfo();
       setBadge('Đã gộp ✓', 'rgba(16,185,129,0.35)');
-      notify(`Đã gộp từ ${res.fileName}: ${info}`, true);
+      notify(`Đã gộp vào IndexedDB từ ${res.fileName}: ${info}`, true);
     } catch (e) {
       setBadge('Lỗi', 'rgba(239,68,68,0.35)');
       notify(e.message, false);
@@ -6016,8 +6364,7 @@ const toolboxCountEl = document.getElementById('toolboxCountLabel');
         if (!silent) notify('Thư mục Drive chưa có file sao lưu nào.', true);
         return;
       }
-      let localMeta = null;
-      try { localMeta = JSON.parse(localStorage.getItem(META_KEY) || 'null'); } catch {}
+      const localMeta = IDB() ? IDB().getJSON(META_KEY, null) : null;
       const isNewer = !localMeta || localMeta.hash !== res.latest.hash;
       if (isNewer) {
         setBadge('Drive có bản mới!', 'rgba(245,158,11,0.45)');
@@ -6044,9 +6391,20 @@ const toolboxCountEl = document.getElementById('toolboxCountLabel');
 
   document.getElementById('driveCheckBtn')?.addEventListener('click', () => checkSync(false));
 
-  if (cfg.webAppUrl && cfg.token) {
-    setTimeout(() => checkSync(true), 1200);
-  }
+  window.addEventListener('drdtt-idb-ready', () => {
+    syncCfgInputs();
+    updateStorageInfo();
+  });
+
+  (async () => {
+    if (IDB()) await IDB().ready();
+    syncCfgInputs();
+    updateStorageInfo();
+    const c = getCfg();
+    if (c.webAppUrl && c.token) {
+      setTimeout(() => checkSync(true), 1200);
+    }
+  })();
 })();
 </script>
 
@@ -6075,11 +6433,33 @@ const toolboxCountEl = document.getElementById('toolboxCountLabel');
     }
   }
 
+  let toastTimer = null;
+  function showModeToast(mode) {
+    let el = document.getElementById('uiModeToast');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'uiModeToast';
+      el.setAttribute('role', 'status');
+      el.setAttribute('aria-live', 'polite');
+      document.body.appendChild(el);
+    }
+    el.textContent = mode === 'mobile'
+      ? '📱 Đã chuyển sang Bản Điện thoại (Mobile)'
+      : '💻 Đã chuyển sang Bản Web (Desktop)';
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
+  }
+
   document.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-set-ui-mode]');
+    const btn = e.target.closest ? e.target.closest('[data-set-ui-mode]') : null;
     if (!btn) return;
-    applyUiMode(btn.getAttribute('data-set-ui-mode'), true);
-  });
+    e.preventDefault();
+    e.stopPropagation();
+    const targetMode = btn.getAttribute('data-set-ui-mode');
+    applyUiMode(targetMode, true);
+    showModeToast(targetMode);
+  }, true);
 
   applyUiMode(getInitialMode(), false);
 })();
